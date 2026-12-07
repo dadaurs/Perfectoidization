@@ -19,3 +19,11 @@ Source: *Functions on Tate modules and their perfectizations* (project PDF), §9
   $x\in I_n \iff \operatorname{ord}_n(x)\ge p^n$ and $\operatorname{ord}_{n-1}(x)\ge p^{n-1}-n$.
   Comparison with Frobenius stages (§7.1): $K_{n,1}=\{\operatorname{ord}_n\ge p^n\}$, and $I_{n-1}\subset K_{n-1,1}\subset I_n\subset K_{n,1}$.
 * Plan: (a) prove $\operatorname{ord}_1(x^\lambda)=\sum_i\lfloor p\lambda_i\rfloor$ and monomiality; (b) show $I_n$, $n\ge2$, depends on $G$ beyond $g$; (c) compute exactly for $G=\mu_{p^\infty}^g$ where the Breuil–Kisin envelope is explicit.
+
+### 2026-12-07 (cont.)
+* **Result:** $\mu_{p^\infty}$ settled. $\beta(M)=M+\lfloor (M-1)/(p-1)\rfloor$ is proved by hand (Lemma 3.1 / Prop. 3.2) and machine-checked. $I_n=x^{1-1/p+1/p^n}A$, and $\operatorname{gr}_n$ is free of rank one over $A/(x^{(p-1)/p^n})$.
+* **Result:** $\operatorname{gr}_1=\mathfrak a^p$ for every $G$; for $g\ge2$ it is not free on its monomial generators.
+* **Surprise:** for $\mu^g$, $g\ge2$, $n\ge2$, $I_n$ is *not monomial*. Binomials $x^\mu(x_1^{(p-1)/p^k}-x_2^{(p-1)/p^k})$ enter. Mechanism: $x^{p-1}\equiv-u^p$ at leading order (cf. $(\zeta_p-1)^{p-1}\sim-p$).
+* **Dead end:** a Gauss-type valuation on $k((u))\langle T^{1/p^\infty}\rangle$ does not compute $\operatorname{ord}_B$; it is negative on integral elements such as $w^{(1)}$. Integrality is forced by the torsion relations, not by a monomial valuation.
+* **Blocked:** general one-dimensional height $h$ (Lubin–Tate) and the Lubin–Tate duals. These need an exact relation $T=pf(T)$ in $R$ modulo $p^2$ for $\delta(f)$. Obtained: $f\equiv-T^{1/q}-pT^{1/q^2}\pmod{p^2}$ for $[p](Y)=pY+Y^q$, $h\ge2$, but the envelope computation was not run. The natural guess $\beta_q(M)=\lceil qM/(q-1)\rceil-1$ is **unverified**.
+* **Open:** full generator set of $I_n$ for $\mu^g$; $H^0(Q_n\otimes\mathbf F_p)$.
