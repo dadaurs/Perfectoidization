@@ -11,9 +11,9 @@ By Lemma 1.1, $\rho$ followed by $S\hookrightarrow\operatorname{Map}_{\mathrm{ct
 1. **The step that fails is the implication "Katz injective $\Rightarrow I_n=0$".** Injectivity of the Katz morphism says $J=0$. The ideals $I_n$ are not subgroups of $J/pJ$: they exhaust $M$, and
 $$0\to J/pJ\to M\xrightarrow{\ \beta\ }H^1(\mathcal K)[p]\to0,\qquad H^1(\mathcal K)=S/\rho(R)$$
 (paper, (13)). For $\mu_{p^\infty}$ one has $J=0$, so $\beta$ embeds $M$, and every $I_n$, into the $p$-torsion of the cokernel of $\rho$. Nonzero $I_n$ is therefore not a kernel element. It says that $\rho(R)$ is not $p$-saturated in $S$.
-2. **For $\mu_{p^\infty}$ the nonvanishing of $M$ is elementary** (Proposition 2.1, which uses only Prop. 10.1 of the paper and valuations of roots of unity). For instance $f=(Z^{1/p^2}-1)^{p^2-p+1}$ is not in $pR$, yet every value of $\rho(f)$ has valuation $>1$. So the Katz morphism is injective without being strict: its image is not closed.
-3. **Audit of the earlier computation.** Criterion (10) is re-derived in §3 from the paper's description of the chart complex (9). The order function $\beta$ of the earlier notes is re-proved in §4. A cross-check against the geometric criterion is in §5. No error was found in the ideals $I_n$ stated for $\mu_{p^\infty}$.
-4. **What has to be corrected is the interpretation of the result**, not the ideals themselves. §6 gives the corrected description: the integral graded pieces in degree $0$, the reduced graded pieces with their Bockstein classes, and the induced filtration on $J/pJ$, which is zero for $\mu_{p^\infty}$, as injectivity requires.
+2. **For $\mu_{p^\infty}$ the nonvanishing of $M$ is elementary** (Proposition 2.1, which uses only Prop. 10.1 of the paper and valuations of roots of unity). For instance $f=(Z^{1/p^2}-1)^{p^2-p+1}$ is not in $pR$, yet every value of $\rho(f)$ has valuation $>1$; so $\rho(R)$ is not $p$-saturated in $S$. The norm elements $\nu_N=\sum_{j<p^N}Z^{j/p^N}$ satisfy $\nu_N\equiv x^{1-1/p^N}\not\equiv0$ and $\rho(\nu_N)=p^N\mathbf 1_{p^NT}$, so the Katz morphism is injective but not bounded below, and its image is not closed (Corollary 2.3). This is Fresnel–de Mathan's "injective mais non bicontinue" (§7).
+3. **Audit of the earlier computation.** Criterion (10) is re-derived in §3 from the definitions in §9.1–9.3 of the paper. The order function $\beta$ of the earlier notes is re-proved in §4. In §5, $\bigcup_nI_n$ is checked against the geometric criterion (Prop. 10.1) for $\mu_{p^\infty}^2$, which is the case where nothing is monomial. No error was found in the ideals $I_n$ stated for $\mu_{p^\infty}$. Smaller errors and overstatements found in the earlier notes, none of which affects $\mu_{p^\infty}$, are listed in §8.
+4. **What has to be corrected is the interpretation of the result**, not the ideals themselves. §6 gives the corrected description: the integral graded pieces in degree $0$, the reduced graded pieces with their Bockstein classes, and the induced filtration on $J/pJ$, which is zero for $\mu_{p^\infty}$, as injectivity requires. For $\mu_{p^\infty}^g$, $g\ge2$, the paper asserts $J\neq0$ (Example 5.3, Cor. 8.2). There the kernel part is nonzero already for $n=1$ (§6.4).
 
 ## 1. Where the implication fails
 
@@ -51,7 +51,7 @@ For $N\ge2$, $1-1/p^N\ge c_2$, so $x^{1-1/p^N}\in I_2$: the first nonzero reduce
 
 ## 3. Criterion (10) re-derived
 
-Work on the geometric chart $(A_{\inf}(\mathcal O_{\mathbf C_p}),(\xi))$, $\xi=[p^\flat]-p$, with $\Delta$ the relative prismatic cohomology, $t_j=\varphi^j(\xi)$, $s=\varphi^{-1}(\xi)$, $N_i=\{z\in\Delta:\varphi(z)\in\xi^i\Delta\}$, $B=\Delta/p$, $d=\xi\bmod p$. We take from §9.3–9.4 of the paper the following two inputs.
+Work on the geometric chart $(A_{\inf}(\mathcal O_{\mathbf C_p}),(\xi))$, $\xi=[p^\flat]-p$, with $\Delta$ the relative prismatic cohomology, $t_j=\varphi^j(\xi)$, $s=\varphi^{-1}(\xi)$, $N_i=\{z\in\Delta:\varphi(z)\in\xi^i\Delta\}$, $B=\Delta/p$, $d=\xi\bmod p$. The following two facts are the chart description of §9.3.
 
 * **(C1)** The chart value of $C_n=R\Gamma(V_n,P_{pn})$ is the discrete, $p$-torsion-free module $N_{pn}/t_{n-1}N_{pn}$ (untwisted coordinates).
 * **(C2)** The scalar map $R\to C_n$ is the composite $R\to E_{n-1}\to C_n$. On the chart it is $x\mapsto s^{pn}\varphi^{n-1}(z)$, where $z\in\Delta$ lifts the Hodge–Tate image of $x$: the first map is $x\mapsto\varphi^{n-1}(z)\bmod t_{n-1}$, and $P_0\to P_{pn}$ is multiplication by $s^{pn}$.
@@ -67,7 +67,9 @@ $$x\in I_n\iff z^{p^n}\in d^{p^n}B\ \text{ and }\ z^{p^{n-1}}\in d^{p^{n-1}-n}B.
 
 **Consistency checks.** (a) $K_{n-1,1}\subset I_n\subset K_{n,1}$, so the $I_n$ are nested and $\bigcup_nI_n=K_{\infty,1}=M$, matching §7.1 and Prop. 10.1. (b) For $n=1$ the second condition is empty, and Prop. 9.4 ($I_1=\mathfrak a^p$) is recovered for $\mu_{p^\infty}^g$ from $\beta(m)=m$ for $m<p$ (§4).
 
-So (10) is a correct consequence of (C1)–(C2). The audit did not re-prove (C1)–(C2) from the Cartier–Witt stack. Check (a), together with §5, is evidence that they are right, at least as far as the union of the $I_n$ is concerned.
+**Derivation of (C1)–(C2) from §9.1–9.3 (untwisting).** Since $\varphi$ is bijective on $A_{\inf}$, $z\mapsto z\otimes1$ identifies $\Delta$ with $\varphi^*\Delta$. Under this identification the linearised Frobenius becomes $\varphi$, and $a\in A_{\inf}$ acts on $\varphi^*\Delta$ through $\varphi^{-1}(a)$. Hence $\operatorname{Fil}^i_N\varphi^*\Delta$ corresponds to $N_i$, and the transition $P_{i-1}\to P_i$ (multiplication by $\xi$ on the twisted side) becomes multiplication by $s$; so $P_0\to P_b$ is multiplication by $s^b$. Restriction to $V_m=\{t_m=0\}$ gives $N_i/t_{m-1}N_i$, because $t_m$ acts as $t_{m-1}$. On the other side, $E_m$ corresponds to $\Delta/t_m$, with $E_{m-1}\to E_m$ given by $\varphi$ and $C_m\to E_m$ by $\varphi(-)/\xi^{pm}$. As a check, the composite $E_{m-1}\to C_m\to E_m$ is $z\mapsto\varphi(s^{pm}z)/\xi^{pm}=\varphi(z)$, as it must be, and the description recovers (9). This gives (C1) and (C2). Discreteness and $p$-torsion-freeness of $N_b/t_{m-1}N_b$ follow because $t_{m-1}$ is regular on $N_b$ and $d$ is regular on $N_b/p\subset B$. The derivation was carried out independently by a second check and agrees with the paper.
+
+**Not re-proved.** The stack-level inputs: that $P_i$ and $V_m$ pull back to the atlas as stated, and discreteness on the higher Čech levels (Lemma 9.3).
 
 ## 4. The order function on the Breuil–Kisin chart
 
@@ -85,7 +87,20 @@ For $\lambda\in\Lambda$, $(x^\lambda)^{p^k}=x^My_\rho$ in $B=\widehat\bigoplus_\
 
 ## 5. Numerical cross-check against Prop. 10.1
 
-*(in progress)*
+For $\mu_{p^\infty}$ the cross-check is Proposition 2.1, which is a proof. The informative case is $G=\mu_{p^\infty}^2$, where neither $M$ nor $I_n$ ($n\ge2$) is spanned by monomials. Let $V_N=\operatorname{span}\{x^{l/p^N}\}\subset A$ ($l\in\{0,\dots,p^N-1\}^2$). Two subspaces were computed independently:
+
+* $I_n\cap V_N$, from (10) and the expansions in the mod-$p$ Breuil–Kisin envelope (the conditions $\operatorname{ord}_k\ge j$ are $\mathbf F_p$-linear, since Frobenius is additive);
+* $M\cap V_N$, from Prop. 10.1, with exact valuations at all points of $\mu_{p^N}^2$ computed in $\mathbf Z_p[\zeta_{p^N}]$.
+
+| $p$ | $N$ | $\dim V_N$ | $\dim M\cap V_N$ | $\dim I_n\cap V_N$ |
+|---|---|---|---|---|
+| 3 | 2 | 81 | 58 | $I_1$: 27, $I_2$: 56, $I_3$: 58 |
+| 3 | 3 | 729 | 591 | $I_3$: 579, $I_4$: 591 |
+| 5 | 2 | 625 | 462 | $I_2$: 435, $I_3$: 462 |
+
+In every case $I_n\cap V_N\subset M\cap V_N$, and $I_{N+1}\cap V_N=M\cap V_N$. So the prismatic computation reproduces the geometric kernel exactly, including its non-monomial part. Scripts: `scratchpad/run/crosscheck_fast.py`, `check5.py` of the audit session; not committed. The order formula was also re-run: $\beta$ agrees for $p=3$, $M<27$ and $p=5$, $M<25$.
+
+An independent upper bound confirms $\beta$: each $t\in T$ gives a map of prisms $\Delta\to A_{\inf}$ which modulo $p$ sends $u\mapsto p^\flat$ and $x\mapsto\varepsilon^\flat-1$, of valuation $p/(p-1)$. Hence $\beta(M)\le\lfloor pM/(p-1)\rfloor$. The formula $\beta(M)=\lceil pM/(p-1)\rceil-1$ meets this bound exactly when $(p-1)\nmid M$.
 
 ## 6. Corrected description of the graded pieces
 
@@ -117,7 +132,8 @@ on $T=T_p\mu_{p^\infty}(\mathcal O_{\mathbf C_p})$. One has $\operatorname{ann}_
 
 * The ideals $I_n$ and the order computations there are unchanged.
 * §0 of that file ("reading adopted": graded pieces in degree $0$ := $I_n/I_{n-1}$) conflated the two parts of §6.2. The correct statement for $\mu_{p^\infty}$ is Theorem 6.1. Its kernel part is $0$, and its graded pieces lie entirely in the $p$-torsion of $\operatorname{coker}(\rho)$.
-* For $\mu_{p^\infty}^g$ ($g\ge2$), the description of the $I_n$ there (monomial test and non-monomial binomials) is unaffected. If $J=0$ for $\mu_{p^\infty}^g$, the same reading applies: $\operatorname{gr}_n=\operatorname{gr}_n^{\beta}$.
+* For $\mu_{p^\infty}^g$ ($g\ge2$), the description of the $I_n$ there (monomial test and non-monomial binomials) is unaffected; see §8 for the precise status. Here, however, the paper asserts $J\neq0$ over $\mathbf Z_p$ (Example 5.3 for $\mu_{p^\infty}^2$, Cor. 8.2 for $g>1$, $e\le p-1$). By Prop. 11.1 the socle classes $s_r=\prod_ix_i^{1-p^{-r}}$ lie in $\bar J\cap I_1$ for $r\gg0$. So for $g\ge2$ the kernel part $\operatorname{gr}_1^J$ is nonzero, and $\operatorname{gr}_n$ mixes kernel and cokernel classes. Separating them requires the Bockstein, which has not been computed.
+* $\operatorname{gr}_n=I_n/I_{n-1}$ is the associated graded of the filtration induced on $M$. It is not $H^0(Q_n\otimes^L\mathbf F_p)\cong H^1(Q_n)[p]$. By the exact sequence of §9.5 the two differ by $\ker\big(H^1(D_{n-1}\otimes^L\mathbf F_p)\to H^1(D_n\otimes^L\mathbf F_p)\big)$. They agree for $n=1$, since $D_0=R[-2]$. For $n\ge2$ the difference has not been computed, so all freeness statements here concern $\operatorname{gr}_n$ only.
 
 ## 7. Literature on the injectivity statement
 
@@ -128,3 +144,22 @@ on $T=T_p\mu_{p^\infty}(\mathcal O_{\mathbf C_p})$. One has $\operatorname{ann}_
 * **The image is not closed.** 1978 paper, Proposition 7 (pp. 250–251): for coefficients of nonzero different, the image is dense in the closed subalgebra of Galois-equivariant functions but different from it. The transform is "injective et continue mais non bicontinue". This is the analytic form of Corollary 2.3 above, and the reason the reduced ideals $I_n$, which live in $(S/\rho(R))[p]$, are nonzero.
 * **Terminology.** In Ardakov–Berger (arXiv:2301.13650, Def. 3.3.4) and Berger (*Galois measures and the Katz map*, arXiv:2504.20558, Def. 2.2, Thm. B), the Katz map is $\hat U(G)\to C^0_{\mathrm{Gal}}(T_pH,\mathcal O_{\mathbf C_p})$ for a formal group $G$ with Cartier dual $H$. Berger proves injectivity in height two over unramified $K$. Neither paper discusses closedness or saturation of the image.
 * **Cokernel with respect to all continuous functions.** $\ker\big(A\to\operatorname{Map}_{\mathrm{cts}}(T,\mathcal O_{\mathbf C_p}/p)\big)=x^{1-1/p}A$, which strictly contains $M=\bigoplus_{\lambda>1-1/p}\mathbf F_px^\lambda$. The difference is the common-residue condition defining $S$ (Remark 2.3). No reference computing either cokernel was found.
+
+## 8. Errata to `diagonal-graded-pieces.md` and the log
+
+None of the following affects the $\mu_{p^\infty}$ results.
+
+1. **Reading of "graded pieces in degree 0"** (§0 there). See §6.2 and §6.4 above: $\operatorname{gr}_n$ mixes kernel and cokernel classes, and it differs from $H^0(Q_n\otimes^L\mathbf F_p)$ for $n\ge2$.
+2. **Non-monomiality for $\mu_{p^\infty}^g$ was proved there only for $p=3$** (by machine). It holds for all $p\ge3$ and $n\ge2$.
+
+   **Proposition 8.1.** Let $g\ge2$, $p\ge3$, $n\ge2$, and $m=p^n-p^{n-1}-p$. Then
+   $$x_1^{1/p^n}x_2^{(m+p-1)/p^n}-x_1^{p/p^n}x_2^{m/p^n}\in I_n,$$
+   while neither monomial lies in $I_n$.
+
+   *Proof.* Write $\ell(M)$ for the leading term of $x^M$ (Prop. 4.2). Then $\beta(M+p-1)=\beta(M)+p$ and $\ell(M+p-1)=-\ell(M)$. At stage $n$ both monomials sit in the slot $\rho=0$ and have exponent pairs $(1,m+p-1)$ and $(p,m)$. Their orders are $1+\beta(m)+p$ and $(p+1)+\beta(m)$, and their leading terms are $-\ell(1)\otimes\ell(m)$ in both cases. Since $\beta(m)=p^n-p-2$, each monomial has order $p^n-1<p^n$, and the difference has order $\ge p^n$. At stage $n-1$ the exponent pairs are $(1/p,\,m'+\tfrac{p-1}p)$ and $(1,m')$ with $m'=p^{n-1}-p^{n-2}-1$. These lie in different slots, with orders $\beta(m')=p^{n-1}-2$ and $1+\beta(m')$, both $\ge p^{n-1}-n$. Now apply (10). $\square$
+
+   For $p=3$, $n=2$ this is the example $x^{(1,5)/9}-x^{(3,3)/9}$ of the earlier notes. The audit confirmed it by machine for $(p,n)=(5,2),(3,3)$.
+3. **The "Consequently" in Prop. 4.2 there is too broad.** The leading-term cancellation only explains binomials whose monomials have order exactly $p^n-1$. For example $x^{(2,4)/9}-x^{(4,2)/9}\in I_2$ ($p=3$) has monomials of order $7$ and needs a second cancellation. That membership is machine-verified only.
+4. **"$\operatorname{gr}_n$ is not spanned by monomials".** This follows for $n=2$, because $I_1=\mathfrak a^p$ is monomial. For $n\ge3$, $I_{n-1}$ is itself non-monomial, so the statement needs an argument that was not given.
+5. **Log entry "$x^{p-1}\equiv-u^p$ at leading order" is wrong.** $x^{p-1}$ has order $p-1$ with leading term $\bar w_0^{\,p-1}$. The correct statement is $x^{M+p-1}\equiv-u^px^M$ at leading order for $M\ge1$.
+6. **The citation [BS, Ex. 7.9] needs one more line.** $\Delta_{P/\mathfrak S}=\mathfrak S\langle Z^{1/p^\infty}\rangle$ for $P=\mathbf Z_p\langle Z^{1/p^\infty}\rangle$, because the completed cotangent complex of $P$ over $\mathbf Z_p$ vanishes.
