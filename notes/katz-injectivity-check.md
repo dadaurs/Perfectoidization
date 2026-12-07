@@ -100,6 +100,15 @@ For $\mu_{p^\infty}$ the cross-check is Proposition 2.1, which is a proof. The i
 
 In every case $I_n\cap V_N\subset M\cap V_N$, and $I_{N+1}\cap V_N=M\cap V_N$. So the prismatic computation reproduces the geometric kernel exactly, including its non-monomial part. Scripts: `scratchpad/run/crosscheck_fast.py`, `check5.py` of the audit session; not committed. The order formula was also re-run: $\beta$ agrees for $p=3$, $M<27$ and $p=5$, $M<25$.
 
+**Second, independent cross-check** (separate code; $M$ via $\mathbf F_p$-linear conditions $f(t)\bmod p\,\mathfrak m_t$ at Galois-orbit representatives, spot-checked against exact norms):
+
+* $g=1$, $p=3$ ($N\le3$) and $p=5$ ($N\le3$): $M\cap A_N$ is spanned by the $x^\lambda$ with $\lambda>1-1/p$ (dimensions $0,2,8$ and $0,4,24$). The envelope computation gives $I_1=0$ and $I_n\cap A_N=x^{c_n}A\cap A_N$, and $M\cap A_N=I_N\cap A_N$.
+* $g=2$, $p=3$, $N=2$: the same dimensions $27,56,58$ for $I_1,I_2,I_3$ and $58$ for $M$, with $I_3\cap A_2=M\cap A_2$. The monomials in $M$ are exactly those with $\lambda_1+\lambda_2>1-1/p$ ($53$ of them). Modulo monomials, $M\cap A_2$ has basis (exponents in units of $1/9$)
+$$x^{(1,5)}-x^{(5,1)},\quad x^{(3,3)}-x^{(5,1)},\quad x^{(2,4)}-x^{(4,2)},\quad x^{(1,4)}-x^{(3,2)}+x^{(4,2)}-x^{(5,1)},\quad x^{(2,3)}-x^{(4,1)}-x^{(4,2)}+x^{(5,1)}.$$
+The first three lie in $I_2$. The last two enter only at $n=3$. So for $g=2$, unlike $g=1$, the level-$N$ part of $M$ is not exhausted by $I_N$.
+* $g=2$, $p=3$, $N=3$: $\dim M\cap A_3=591$ ($539$ monomials, again $\lambda_1+\lambda_2>2/3$). $p=5$, $N=2$: $\dim=462$ ($394$ monomials). These agree with the table above. The $I_n$ at $p=3$, $N=3$ were not rerun in this second check.
+* Raising the $u$-adic precision of the repository scripts from $60$ to $150$ changes nothing.
+
 An independent upper bound confirms $\beta$: each $t\in T$ gives a map of prisms $\Delta\to A_{\inf}$ which modulo $p$ sends $u\mapsto p^\flat$ and $x\mapsto\varepsilon^\flat-1$, of valuation $p/(p-1)$. Hence $\beta(M)\le\lfloor pM/(p-1)\rfloor$. The formula $\beta(M)=\lceil pM/(p-1)\rceil-1$ meets this bound exactly when $(p-1)\nmid M$.
 
 ## 6. Corrected description of the graded pieces
