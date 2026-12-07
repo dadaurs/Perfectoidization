@@ -27,3 +27,11 @@ Source: *Functions on Tate modules and their perfectizations* (project PDF), §9
 * **Dead end:** a Gauss-type valuation on $k((u))\langle T^{1/p^\infty}\rangle$ does not compute $\operatorname{ord}_B$; it is negative on integral elements such as $w^{(1)}$. Integrality is forced by the torsion relations, not by a monomial valuation.
 * **Blocked:** general one-dimensional height $h$ (Lubin–Tate) and the Lubin–Tate duals. These need an exact relation $T=pf(T)$ in $R$ modulo $p^2$ for $\delta(f)$. Obtained: $f\equiv-T^{1/q}-pT^{1/q^2}\pmod{p^2}$ for $[p](Y)=pY+Y^q$, $h\ge2$, but the envelope computation was not run. The natural guess $\beta_q(M)=\lceil qM/(q-1)\rceil-1$ is **unverified**.
 * **Open:** full generator set of $I_n$ for $\mu^g$; $H^0(Q_n\otimes\mathbf F_p)$.
+
+### 2026-12-07 (review, after the objection "Katz is injective for $\mu_{p^\infty}$")
+* **Objection examined:** for $\mu_{p^\infty}$ the Katz morphism $R\to\operatorname{Map}_{\mathrm{cts}}(T,\mathcal O_{\mathbf C_p})$ is injective (Fresnel–de Mathan), i.e. $J=0$; this was read as contradicting $I_n=x^{c_n}A\neq0$.
+* **Finding:** the implication "$J=0\Rightarrow I_n=0$" is false. $\bigcup_nI_n=M=H^0(\mathcal K\otimes^L\mathbf F_p)$ and $0\to J/pJ\to M\to H^1(\mathcal K)[p]\to0$ with $H^1(\mathcal K)=S/\rho(R)$ ((13) of the paper). With $J=0$, the $I_n$ embed via the Bockstein into the $p$-torsion of the *cokernel* of the Katz morphism.
+* **Elementary confirmation (no prismatic input):** $M=\bigoplus_{\lambda>1-1/p}\mathbf F_px^\lambda$ for $\mu_{p^\infty}$, from Prop. 10.1 and $v_p(\zeta_{p^m}-1)=1/(p^{m-1}(p-1))$. Norm elements $\nu_N=\sum_{j<p^N}Z^{j/p^N}$ satisfy $\nu_N\equiv x^{1-1/p^N}$ and $\rho(\nu_N)=p^N\mathbf 1_{p^NT}$: Katz is injective but not bounded below (image not closed).
+* **Re-derived:** criterion (10) from the chart description (C1)–(C2) of §9.3 (Lemma 3.1/Prop. 3.2 of `katz-injectivity-check.md`); the order function $\beta$ (Prop. 4.2 there). No error found in the stated $I_n$ for $\mu_{p^\infty}$.
+* **Not re-proved:** the chart identifications (C1)–(C2) themselves (value of $C_n$ on the $A_{\inf}$ chart and the scalar map); only consistency checks.
+* Running: independent audit of (10), numerical cross-check of $\bigcup_nI_n$ against Prop. 10.1 for $\mu$ and $\mu^2$, literature check on Fresnel–de Mathan.

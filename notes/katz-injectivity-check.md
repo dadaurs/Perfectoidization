@@ -1,0 +1,92 @@
+# The reduced diagonal ideals and injectivity of the Katz morphism
+
+*Status: working document (review of [`diagonal-graded-pieces.md`](diagonal-graded-pieces.md)). Prompted by the objection that for $G=\mu_{p^\infty}$ the Katz morphism is injective (Fresnel–de Mathan), which seems to contradict $I_n\neq0$. The log is in [`diagonal-filtration-log.md`](diagonal-filtration-log.md).*
+
+Notation as in the paper. $K/\mathbf Q_p$ unramified, $G$ connected, $R$ the ring of the formal Tate module, $A=R/p$, $S=H^0(X^{\mathrm{pfd}},\mathcal O)$, $\rho\colon R\to S$, and
+$$\mathcal K=\operatorname{fib}\big(R\to R\Gamma(X^{\mathrm{pfd}},\mathcal O)\big),\qquad J=H^0(\mathcal K)=\ker\rho,\qquad M=H^0(\mathcal K\otimes^{L}\mathbf F_p).$$
+By Lemma 1.1, $\rho$ followed by $S\hookrightarrow\operatorname{Map}_{\mathrm{cts}}(T,\mathcal O_{\mathbf C_p})$, $T=T_pG(\mathcal O_{\mathbf C_p})$, has the same kernel $J$. We call $R\to\operatorname{Map}_{\mathrm{cts}}(T,\mathcal O_{\mathbf C_p})$ the Katz morphism. The reduced diagonal ideals are $I_n=H^0(D_n\otimes^L\mathbf F_p)\subset A$ (§9.5).
+
+## 0. Verdict
+
+1. **The step that fails is the implication "Katz injective $\Rightarrow I_n=0$".** Injectivity of the Katz morphism says $J=0$. The ideals $I_n$ are not subgroups of $J/pJ$: they exhaust $M$, and
+$$0\to J/pJ\to M\xrightarrow{\ \beta\ }H^1(\mathcal K)[p]\to0,\qquad H^1(\mathcal K)=S/\rho(R)$$
+(paper, (13)). For $\mu_{p^\infty}$ one has $J=0$, so $\beta$ embeds $M$, and every $I_n$, into the $p$-torsion of the cokernel of $\rho$. Nonzero $I_n$ is therefore not a kernel element. It says that $\rho(R)$ is not $p$-saturated in $S$.
+2. **For $\mu_{p^\infty}$ the nonvanishing of $M$ is elementary** (Proposition 2.1, which uses only Prop. 10.1 of the paper and valuations of roots of unity). For instance $f=(Z^{1/p^2}-1)^{p^2-p+1}$ is not in $pR$, yet every value of $\rho(f)$ has valuation $>1$. So the Katz morphism is injective without being strict: its image is not closed.
+3. **Audit of the earlier computation.** Criterion (10) is re-derived in §3 from the paper's description of the chart complex (9). The order function $\beta$ of the earlier notes is re-proved in §4. A cross-check against the geometric criterion is in §5. No error was found in the ideals $I_n$ stated for $\mu_{p^\infty}$.
+4. **What has to be corrected is the interpretation of the result**, not the ideals themselves. §6 gives the corrected description: the integral graded pieces in degree $0$, the reduced graded pieces with their Bockstein classes, and the induced filtration on $J/pJ$, which is zero for $\mu_{p^\infty}$, as injectivity requires.
+
+## 1. Where the implication fails
+
+**Lemma 1.1.** (i) $\bigcup_nI_n=M$. (ii) There is an exact sequence $0\to J/pJ\to M\xrightarrow{\beta}H^1(\mathcal K)[p]\to0$, with $H^1(\mathcal K)=S/\rho(R)$ and $\beta(\bar f)=[\rho(f)/p]$. (iii) $\beta$ is $A$-linear.
+
+*Proof.* (i) is stated in §9.5 of the paper; it also follows from (10), since (10) gives $K_{n-1,1}\subset I_n\subset K_{n,1}$ (see [`diagonal-graded-pieces.md`](diagonal-graded-pieces.md), Lemma 1.1), and $\bigcup_mK_{m,1}=K_{\infty,1}=H^0(\mathcal K/p)$ by §7.1. (ii) is the long exact sequence of $\mathcal K\xrightarrow{p}\mathcal K\to\mathcal K\otimes^L\mathbf F_p$ together with $H^0(\mathcal K)=J$ and $H^1(\mathcal K)=S/\rho(R)$; see (13). (iii) For $r\in R$, $\rho(rf)/p=\rho(r)\rho(f)/p$, and the target is killed by $p$. $\square$
+
+**Corollary 1.2.** If $J=0$, then $\beta\colon M\to(S/\rho(R))[p]$ is an isomorphism of $A$-modules. In particular, for every $n$, $\beta$ identifies $I_n$ with an $A$-submodule of $(S/\rho(R))[p]$ and $\operatorname{gr}_n=I_n/I_{n-1}$ with $\beta(I_n)/\beta(I_{n-1})$.
+
+So the injectivity of the Katz morphism is equivalent to $J/pJ=0$, i.e. to $M\cap\ker\beta=0$. It says nothing against $M\neq0$.
+
+## 2. $\mu_{p^\infty}$ by hand
+
+Let $G=\mu_{p^\infty}$ over $\mathbf Z_p$, $R=\mathbf Z_p\langle Z^{1/p^\infty}\rangle/(Z-1)$, and $x^{1/p^m}=Z^{1/p^m}-1\bmod p$, so that $A=\mathbf F_p[x^{1/p^\infty}]/(x)$ with basis $x^\lambda$, $\lambda\in\Lambda=\mathbf Z[1/p]\cap[0,1)$. A point $t\in T$ is a compatible system $(\varepsilon_m)_{m\ge0}$ of $p^m$-th roots of unity with $\varepsilon_0=1$, and $\rho(Z^{j/p^m})(t)=\varepsilon_m^j$. Recall $v_p(\zeta-1)=1/(p^{m-1}(p-1))$ for $\zeta$ of exact order $p^m\ge p$.
+
+**Proposition 2.1.** $M=\bigoplus_{\lambda>1-1/p}\mathbf F_p\,x^\lambda$.
+
+*Proof.* Fix $N$ and $\bar f=\sum_\lambda c_\lambda x^\lambda$ with $\lambda\in p^{-N}\mathbf Z\cap[0,1)$, $c_\lambda\in\mathbf F_p$. Lift it to $f=\sum_\lambda[c_\lambda]f_\lambda$ with $f_\lambda=(Z^{1/p^N}-1)^{p^N\lambda}$. By Prop. 10.1, $\bar f\in M$ iff $f(0)\in p\mathbf Z_p$ and $v_p(f(t)-f(0))>1$ for every point $t$ of $\mu_{p^N}$. Now $f(0)=[c_0]$. At a point where $Z^{1/p^N}\mapsto\zeta$ has exact order $p^m$, $1\le m\le N$,
+$$v_p\big(f_\lambda(\zeta)\big)=\frac{p^{N-m+1}\lambda}{p-1}.$$
+For fixed $m$ these numbers are pairwise distinct as $\lambda$ varies, so $v_p(f(\zeta))=\min_{c_\lambda\ne0,\ \lambda>0}p^{N-m+1}\lambda/(p-1)$ when $c_0=0$. The minimum over $m$ is attained at $m=N$. Hence $\bar f\in M$ iff $c_0=0$ and $p\lambda/(p-1)>1$ for every $\lambda$ with $c_\lambda\ne0$, i.e. iff $\bar f$ is supported on $\{\lambda>1-1/p\}$. $\square$
+
+**Corollary 2.2.** For $n\ge2$ put $c_n=1-\frac1p+\frac1{p^n}$ and $f_n=(Z^{1/p^n}-1)^{p^nc_n}\in R$. Then $f_n\notin pR$, but $\rho(f_n)\in pS$. Hence $\beta(x^{c_n})=[\rho(f_n)/p]$ is a nonzero element of $(S/\rho(R))[p]$.
+
+*Proof.* $f_n\bmod p=x^{c_n}\neq0$, and $x^{c_n}\in M=\ker(A\to S/p)$ by Proposition 2.1 (or by the proof of Prop. 10.1, which identifies $M$ with $\ker(A\to S/p)$). So $\rho(f_n)=ps$ with $s\in S$. If $s=\rho(r)$, then $f_n-pr\in J=0$, contradicting $f_n\notin pR$. $\square$
+
+**Corollary 2.3 (the norm elements).** Let $\nu_N=\sum_{j=0}^{p^N-1}Z^{j/p^N}\in R$, $N\ge1$. Then
+$$\nu_N\equiv x^{1-1/p^N}\pmod p,\qquad \rho(\nu_N)=p^N\cdot\mathbf 1_{p^NT}.$$
+In particular $\nu_N\notin pR$ while $\rho(\nu_N)\in p^{N-1}S$. So the Katz morphism of $\mu_{p^\infty}$, although injective, is not bounded below: $\rho(R)[1/p]$ is not closed in $\operatorname{Map}_{\mathrm{cts}}(T,\mathbf C_p)$, and $S/\rho(R)$ has elements of every order $p^{N-1}$.
+
+*Proof.* With $y=Z^{1/p^N}$, $\nu_N=(y^{p^N}-1)/(y-1)\equiv(y-1)^{p^N-1}\pmod p$, which is $x^{1-1/p^N}$. At $t\in T$, $\rho(\nu_N)(t)=\sum_j\varepsilon_N^{\,j}$, which is $p^N$ if $\varepsilon_N=1$ (i.e. $t\in p^NT$) and $0$ otherwise. The function $p\cdot\mathbf 1_{p^NT}$ has values in $p\mathcal O_{\mathbf C_p}$, so it has the common residue $0$ and lies in $S$ (Prop. 10.1 and its proof). The last sentence follows from the open mapping theorem, since $\|\rho(\nu_N)\|_{\sup}=|p|^N$ while $\nu_N$ has a unit coefficient; and the class of $p\cdot\mathbf 1_{p^NT}=\rho(\nu_N)/p^{N-1}$ has order $p^{N-1}$ in $S/\rho(R)$ by the argument of Corollary 2.2. $\square$
+
+For $N\ge2$, $1-1/p^N\ge c_2$, so $x^{1-1/p^N}\in I_2$: the first nonzero reduced diagonal ideal already contains the reductions of all the norm elements.
+
+**Remark 2.3.** The kernel of the reduction $A\to\operatorname{Map}_{\mathrm{cts}}(T,\mathcal O_{\mathbf C_p}/p)$ of the Katz morphism is larger than $M$: it contains $x^{1-1/p}=(Z^{1/p}-1)^{p-1}\bmod p$, whose values are $(\zeta_p-1)^{p-1}\in p\,\mathcal O_{\mathbf C_p}$ at generators of $T$ and $0$ elsewhere. This element is not in $M$, because $\rho(f)/p$ has residue $-1$ at generators and $0$ at the other points, so it does not have a common residue.
+
+## 3. Criterion (10) re-derived
+
+Work on the geometric chart $(A_{\inf}(\mathcal O_{\mathbf C_p}),(\xi))$, $\xi=[p^\flat]-p$, with $\Delta$ the relative prismatic cohomology, $t_j=\varphi^j(\xi)$, $s=\varphi^{-1}(\xi)$, $N_i=\{z\in\Delta:\varphi(z)\in\xi^i\Delta\}$, $B=\Delta/p$, $d=\xi\bmod p$. We take from §9.3–9.4 of the paper the following two inputs.
+
+* **(C1)** The chart value of $C_n=R\Gamma(V_n,P_{pn})$ is the discrete, $p$-torsion-free module $N_{pn}/t_{n-1}N_{pn}$ (untwisted coordinates).
+* **(C2)** The scalar map $R\to C_n$ is the composite $R\to E_{n-1}\to C_n$. On the chart it is $x\mapsto s^{pn}\varphi^{n-1}(z)$, where $z\in\Delta$ lifts the Hodge–Tate image of $x$: the first map is $x\mapsto\varphi^{n-1}(z)\bmod t_{n-1}$, and $P_0\to P_{pn}$ is multiplication by $s^{pn}$.
+
+**Lemma 3.1.** $\Delta/N_i$ is $p$-torsion-free, and $N_i/p\subset B$ equals $\{y\in B:y^p\in d^iB\}$.
+
+*Proof.* $\varphi$ induces an injection $\Delta/N_i\hookrightarrow\Delta/\xi^i$, and $\Delta/\xi^i$ is $p$-torsion-free, so $\Delta/N_i$ is $p$-torsion-free and $N_i/p\hookrightarrow B$. If $z\in N_i$ then $\bar z^p\in d^iB$. Conversely let $y^p\in d^iB$ and lift $y$ to $z$. Then $\varphi(z)\equiv pw\pmod{\xi^i}$ for some $w\in\Delta/\xi^i$. The cokernel of $\varphi\colon\Delta/N_i\to\Delta/\xi^i$ has a finite filtration with graded pieces $\xi^j(\Delta/\xi)/\operatorname{Fil}^{\mathrm{conj}}_j$, $j<i$ [BS, Thm. 12.2]. These are successive extensions of conjugate graded pieces, which are divided powers of the (free) conormal module over the $p$-torsion-free Hodge–Tate ring. Hence the cokernel is $p$-torsion-free, so $w=\varphi(v)\bmod\xi^i$ for some $v\in\Delta$. Then $\varphi(z-pv)\in\xi^i\Delta$, i.e. $z-pv\in N_i$, and $y$ is the reduction of $z-pv$. $\square$
+
+**Proposition 3.2 (criterion (10)).** Assume (C1) and (C2). For $x\in A$ with lift $z\in B$ of its Hodge–Tate image,
+$$x\in I_n\iff z^{p^n}\in d^{p^n}B\ \text{ and }\ z^{p^{n-1}}\in d^{p^{n-1}-n}B.$$
+
+*Proof.* By (C1), $H^0(C_n\otimes^L\mathbf F_p)$ on the chart is $(N_{pn}/p)/d^{p^{n-1}}(N_{pn}/p)$, since $t_{n-1}\equiv d^{p^{n-1}}$. As $H^0(C_n)$ is $p$-torsion-free on the chart, $I_n=\ker\big(A\to H^0(C_n\otimes^L\mathbf F_p)\big)$, and by descent the global $H^0$ injects into the chart value. Modulo $p$, $s^p\equiv\xi$, so $s^{pn}\equiv d^n$, and $\varphi^{n-1}(z)\equiv z^{p^{n-1}}$. By (C2), $x\in I_n$ iff $d^nz^{p^{n-1}}=d^{p^{n-1}}y$ for some $y\in N_{pn}/p$. Since $p^{n-1}\ge n$ and $d$ is regular on $B$, this says $z^{p^{n-1}}=d^{p^{n-1}-n}y$. By Lemma 3.1 the remaining condition $y^p\in d^{pn}B$ is equivalent, after multiplying by the regular element $d^{p^n-pn}$, to $z^{p^n}\in d^{p^n}B$. $\square$
+
+**Consistency checks.** (a) $K_{n-1,1}\subset I_n\subset K_{n,1}$, so the $I_n$ are nested and $\bigcup_nI_n=K_{\infty,1}=M$, matching §7.1 and Prop. 10.1. (b) For $n=1$ the second condition is empty, and Prop. 9.4 ($I_1=\mathfrak a^p$) is recovered for $\mu_{p^\infty}^g$ from $\beta(m)=m$ for $m<p$ (§4).
+
+So (10) is a correct consequence of (C1)–(C2). The audit did not re-prove (C1)–(C2) from the Cartier–Witt stack. Check (a), together with §5, is evidence that they are right, at least as far as the union of the $I_n$ is concerned.
+
+## 4. The order function on the Breuil–Kisin chart
+
+Let $\mathfrak S=\mathbf Z_p[[u]]$, $E=u-p$, $\varphi(u)=u^p$, $\varphi(Z)=Z^p$, $B_0=\mathfrak S[Z]\{(Z-1)/E\}^\wedge/p$, $w_0=(Z-1)/E$, $w_1=\delta(w_0)$, $x=Z-1$.
+
+**Lemma 4.1.** In $B_0$: $x=uw_0$ and $w_0^p=u(\eta w_0+u^{p-1}w_1)$ with $\eta\equiv-1\pmod u$; and $\bar w_0^{\,j}\neq0$ in $B_0/u$ for $j\le p-1$.
+
+*Proof.* From $\delta(ab)=a^p\delta(b)+b^p\delta(a)+p\delta(a)\delta(b)$ and $\varphi(E)=E^p+p\delta(E)$ we get $\delta(Ew_0)=\varphi(E)w_1+\delta(E)w_0^p=\delta(x)$. Modulo $p$: $\varphi(E)\equiv u^p$, $\delta(E)=(u^p-p-(u-p)^p)/p\equiv-1$, and $\delta(x)=((1+x)^p-1-x^p)/p\equiv x\varepsilon(x)$ with $\varepsilon(0)=1$. Thus $w_0^p=u^pw_1-uw_0\,\varepsilon(uw_0)$. The last claim is the conjugate filtration on $B_0/u$, whose $j$-th graded piece is $\Gamma^j$ of the conormal line spanned by $\bar w_0$; there $\bar w_0^{\,j}=j!\,\gamma_j(\bar w_0)\neq0$ for $j<p$. $\square$
+
+**Proposition 4.2.** $\beta(M):=\max\{j:x^M\in u^jB_0\}$ equals $M+\lfloor(M-1)/(p-1)\rfloor$ for $M\ge1$, and the leading term is $x^M/u^{\beta(M)}\equiv(-1)^a\bar w_0^{\,r+1}$, where $M-1=(p-1)a+r$, $0\le r\le p-2$.
+
+*Proof.* This is Prop. 3.2 of the earlier notes; the proof there was checked line by line. With $\mathfrak b=w_0B_0+u^{p-2}w_1B_0$ one has $w_0^{p-1}\mathfrak b\subset u\mathfrak b$ (this uses $p\ge3$), and induction gives $w_0^{1+(p-1)a}\equiv\eta^au^aw_0\pmod{u^{a+1}\mathfrak b}$. Multiplying by $w_0^r$ and using Lemma 4.1 gives order exactly $a$ for $w_0^M$, and $x^M=u^Mw_0^M$ with $u$ regular. $\square$
+
+For $\lambda\in\Lambda$, $(x^\lambda)^{p^k}=x^My_\rho$ in $B=\widehat\bigoplus_\rho y_\rho B_0$, where $p^k\lambda=M+\rho$. So $\operatorname{ord}_k(x^\lambda)=\beta(\lfloor p^k\lambda\rfloor)$, and Theorem 3.3 of the earlier notes follows from Proposition 3.2: $I_1=0$ and $I_n=x^{c_n}A$ for $n\ge2$. Its consistency with Proposition 2.1 is the identity $\bigcup_n\{\lambda\ge c_n\}=\{\lambda>1-1/p\}$.
+
+## 5. Numerical cross-check against Prop. 10.1
+
+*(in progress)*
+
+## 6. Corrected description of the graded pieces
+
+*(in progress)*
