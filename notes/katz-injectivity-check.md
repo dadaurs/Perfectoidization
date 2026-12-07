@@ -89,4 +89,32 @@ For $\lambda\in\Lambda$, $(x^\lambda)^{p^k}=x^My_\rho$ in $B=\widehat\bigoplus_\
 
 ## 6. Corrected description of the graded pieces
 
-*(in progress)*
+### 6.1 Integral, degree 0
+
+For every $G$ and every $n$, $H^0(D_n)=0$ and $H^0(Q_n)=0$. Indeed the chart complex (9) is concentrated in degree one (Lemma 9.3), and global $H^0$ injects into its chart value. No finite stage sees $J$ in degree $0$; $J$ only appears in the limit, as $J\simeq T_p\operatorname{colim}_mH^1(F_m)$ (§9.4). For $\mu_{p^\infty}$ this is consistent with $J=0$.
+
+### 6.2 Reduced pieces: the kernel part and the cokernel part
+
+Put $\bar J=J/pJ\subset M$ and $\operatorname{Fil}_n\bar J=\bar J\cap I_n=\ker(\beta|_{I_n})$. Since $\beta(I_{n-1})\to\beta(I_n)$ is injective, the snake lemma gives an exact sequence of $A$-modules
+$$0\to\operatorname{gr}_n^{J}\to\operatorname{gr}_n\to\operatorname{gr}_n^{\beta}\to0,\qquad \operatorname{gr}_n^{J}=\operatorname{Fil}_n\bar J/\operatorname{Fil}_{n-1}\bar J,\quad \operatorname{gr}_n^{\beta}=\beta(I_n)/\beta(I_{n-1}).$$
+The first term is the part of the $n$-th graded piece that comes from the kernel of the Katz morphism. The last term lies in the $p$-torsion of the cokernel $S/\rho(R)$, modulo the previous stage. The earlier notes computed the middle term $\operatorname{gr}_n$ and did not separate the two.
+
+### 6.3 The case $G=\mu_{p^\infty}$
+
+**Theorem 6.1.** Let $G=\mu_{p^\infty}$ over $\mathbf Z_p$ and $c_n=1-1/p+1/p^n$. Then:
+
+1. $\operatorname{gr}_n^{J}=0$ for all $n$.
+2. $I_1=0$ and, for $n\ge2$, $I_n=x^{c_n}A$. The Bockstein restricts to an isomorphism of $A$-modules $I_n\xrightarrow{\sim}A\sigma_n\subset(S/\rho(R))[p]$, where $\sigma_n$ is the class of the function
+$$t\longmapsto\frac{(\varepsilon_n(t)-1)^{\,p^n-p^{n-1}+1}}{p}$$
+on $T=T_p\mu_{p^\infty}(\mathcal O_{\mathbf C_p})$. One has $\operatorname{ann}_A(\sigma_n)=(x^{1/p-1/p^n})$ and $x^{(p-1)/p^n}\sigma_n=\sigma_{n-1}$, with $\sigma_1=0$.
+3. Consequently $\operatorname{gr}_n=\operatorname{gr}_n^{\beta}=A\sigma_n/A\sigma_{n-1}$ is free of rank one over $A/(x^{(p-1)/p^n})$ on $\sigma_n$, the Bockstein image of $x^{c_n}$.
+
+*Proof.* (1) holds because $J=0$ by injectivity of the Katz morphism. (2) The description of $I_n$ is Theorem 3.3 of the earlier notes, re-checked in §§3–4 (it assumes (C1)–(C2)). By Corollary 1.2, $\beta$ is injective on $M$. Corollary 2.2 identifies $\beta(x^{c_n})$ with $\sigma_n$. The annihilator of $x^{c_n}$ in $A$ is $(x^{1-c_n})$, and $x^{(p-1)/p^n}x^{c_n}=x^{c_{n-1}}$, with $x^{c_1}=x=0$. (3) follows from (1), (2) and §6.2. $\square$
+
+**Remark 6.2.** Every nonzero element of $\operatorname{gr}_n$ is a class that does not lift to $J$. This is the only content of the earlier result, and it is what Fresnel–de Mathan's injectivity predicts. The paper itself records this phenomenon in Example 10.4: for the dual of the unramified quadratic Lubin–Tate group, $J=0$ while $M\neq0$, "so this class gives a nonzero Bockstein".
+
+### 6.4 What changes in `diagonal-graded-pieces.md`
+
+* The ideals $I_n$ and the order computations there are unchanged.
+* §0 of that file ("reading adopted": graded pieces in degree $0$ := $I_n/I_{n-1}$) conflated the two parts of §6.2. The correct statement for $\mu_{p^\infty}$ is Theorem 6.1. Its kernel part is $0$, and its graded pieces lie entirely in the $p$-torsion of $\operatorname{coker}(\rho)$.
+* For $\mu_{p^\infty}^g$ ($g\ge2$), the description of the $I_n$ there (monomial test and non-monomial binomials) is unaffected. If $J=0$ for $\mu_{p^\infty}^g$, the same reading applies: $\operatorname{gr}_n=\operatorname{gr}_n^{\beta}$.

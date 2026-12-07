@@ -1,5 +1,7 @@
 # Graded pieces of the diagonal filtration in degree 0
 
+*Review (2026-12-07): see [`katz-injectivity-check.md`](katz-injectivity-check.md). The ideals $I_n$ below are not contradicted by the injectivity of the Katz morphism for $\mu_{p^\infty}$: they live in $M=H^0(\mathcal K\otimes^L\mathbf F_p)$, and for $\mu_{p^\infty}$ the Bockstein embeds them into the $p$-torsion of the cokernel $S/\rho(R)$, not into $J/pJ$. The reading of "graded pieces in degree 0" in §0 is corrected in §6 of that file.*
+
 *Status: working document. Results marked **(proved)** have complete proofs below, conditional only on the criterion (10) of the source paper. Results marked **(machine-verified)** were checked with the scripts in `scripts/`. See the log for blocked routes.*
 
 ## 0. Setting and the question
