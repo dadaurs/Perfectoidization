@@ -1,28 +1,36 @@
-"""Check that the leading terms (x^M / u^beta(M)) mod u, M < p^(J+1), are linearly independent
-in B_0/u (coordinates = basis prod wbar_j^{e_j}), and that beta(M) = M + floor((M-1)/(p-1))."""
+"""Check the rank-one order formula and compute the rank of the leading terms."""
+
 import sys
-from beta import setup, expand
-p = int(sys.argv[1]); J = int(sys.argv[2])
-ws, basis = setup(p, J)
-rows = []
-for M in range(1, p**(J+1)):
-    co = expand({M: {0: 1}}, basis, p)
-    b = min(min(c) for c in co.values() if c)
-    assert b == M + (M-1)//(p-1), (M, b)
-    rows.append({d: c.get(b, 0) % p for d, c in co.items() if c.get(b, 0) % p})
-# rank over F_p
-import copy
-piv = {}
-rank = 0
-for r in rows:
-    r = dict(r)
-    while r:
-        d = max(r)
-        if d in piv:
-            pr = piv[d]; f = r[d] * pow(pr[d], p-2, p) % p
-            for k, v in pr.items():
-                r[k] = (r.get(k, 0) - f*v) % p
-            r = {k: v for k, v in r.items() if v}
-        else:
-            piv[d] = r; rank += 1; break
-print('p=%d: formula ok for M<%d; leading terms rank %d of %d' % (p, p**(J+1), rank, len(rows)))
+
+from beta import expand, setup
+
+
+def leading_rank(p, J):
+    _, basis = setup(p, J)
+    pivots = {}
+    for M in range(1, p**(J + 1)):
+        coefficients = expand({M: {0: 1}}, basis, p)
+        order = min(min(c) for c in coefficients.values())
+        assert order == M + (M - 1) // (p - 1), (M, order)
+        row = {d: c[order] for d, c in coefficients.items() if order in c}
+        while row:
+            d = max(row)
+            if d not in pivots:
+                pivots[d] = row
+                break
+            pivot = pivots[d]
+            factor = row[d] * pow(pivot[d], -1, p)
+            for k, value in pivot.items():
+                coefficient = (row.get(k, 0) - factor * value) % p
+                if coefficient:
+                    row[k] = coefficient
+                else:
+                    row.pop(k, None)
+    return len(pivots)
+
+
+if __name__ == "__main__":
+    p, J = map(int, sys.argv[1:])
+    count = p**(J + 1)
+    rank = leading_rank(p, J)
+    print(f"p={p}: formula ok for M<{count}; leading terms rank {rank} of {count - 1}")
