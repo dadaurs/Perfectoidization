@@ -1,6 +1,6 @@
 # Q1. The graded pieces in terms of the cotangent complex
 
-Status (updated): **proofs are in [Q1-proofs.md](Q1-proofs.md).** 1.1, 1.2 and 1.5 (every one-dimensional $G$) are proved; 1.4 is proved for $n=2$ and $g=1$; 1.6 is proved for $n=2$; 1.3 is false as stated and is replaced by Conjecture 3.2 there. $K$ unramified, $G$ connected of dimension $g$, $\omega=\omega_G$, $L_{R/\mathcal O_K}=(\omega\otimes R)[1]$ (Lemma 2.2). On the Breuil–Kisin chart $B=\Delta/p$, $d=u$, and $B/d=\overline\Delta_R/p$ carries the conjugate filtration with
+Status (updated): **proofs are in [Q1-proofs.md](Q1-proofs.md).** 1.1, 1.2 and 1.5 (every one-dimensional $G$) are proved; 1.4 is proved for every $G$ and $n$; 1.6 is proved for $n=2$; 1.3 is false as stated and is replaced by Conjecture 3.2 there. $K$ unramified, $G$ connected of dimension $g$, $\omega=\omega_G$, $L_{R/\mathcal O_K}=(\omega\otimes R)[1]$ (Lemma 2.2). On the Breuil–Kisin chart $B=\Delta/p$, $d=u$, and $B/d=\overline\Delta_R/p$ carries the conjugate filtration with
 $$\operatorname{gr}^{\rm conj}_j(B/d)=\Gamma^j_A(\omega\otimes A),\qquad \operatorname{Fil}^{\rm conj}_0=A .$$
 $T^j(V)=\operatorname{im}(\operatorname{Sym}^jV\to\Gamma^jV)$ is the truncated symmetric power (degree $j$ part of $\operatorname{Sym}V/(v^p)$); $T^j(V)=0$ for $j>(p-1)\operatorname{rk}V$. $F=F_A$, $\mathfrak a=\ker F$. Losses and Frobenius stages as in [Q2](Q2-stages-and-vanishing.md).
 

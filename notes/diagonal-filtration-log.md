@@ -58,3 +58,4 @@ Source: *Functions on Tate modules and their perfectizations* (project PDF), §9
 * $n=2$ for every $G$: $I_2=K_{2,1}\cap\mathfrak a^{p-2}$; symbols are $\mathfrak a$-adic symbols in $T^{p-i}(\omega)$, conjugate degree $p-i$.
 * **Every one-dimensional $G$:** $\overline{[x]/p}=-x^{1/q}\cdot$unit, so the Lubin–Tate computation applies: $I_n=x^{1-1/q+1/(qp^{n-1})}A$ and $\operatorname{gr}_n\cong F^{n-1}_*(\operatorname{Ann}(\mathfrak p^{p-1})\otimes\Gamma^{p-1}\omega)$.
 * Correction: $\operatorname{gr}_n$ contains the tail $K_{n-1,1}/I_{n-1}$ (weights $L_n,L_{n+1},\dots$ of (8)). Blocked: homogeneity of $w_{i,k}$, $k\ge3$ (Sen grading).
+* (evening) Sen congruence (Q1, 1.4) proved for every $G$ and $n$: a derivation $\Theta$ of $B=\Delta/p$ with $\Theta(u)=u$, $\Theta(T^\alpha)=0$, $\Theta^p=\Theta$, from Fable's identity $D\varphi=p\varphi D$ for $D=u\partial_u$, made rigorous on the free $\delta$-ring (Theorem 5.1 of Q1-proofs).
