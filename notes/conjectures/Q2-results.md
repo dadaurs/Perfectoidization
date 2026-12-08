@@ -6,7 +6,7 @@ Companion to [Q2](Q2-stages-and-vanishing.md). Notation as there and in [the gra
 
 | | Statement | Status |
 |---|---|---|
-| 2.1 | $\operatorname{loss}_n\le 2g-1$ | **Open.** Reduced to level $n$ (Lemma 1), so each stage is a finite computation; complete for $g=2$, $(p,n)=(3,2),(3,3),(5,2)$. The uniform Cartier form of the bound is **false** (Proposition 3). No counterexample in the extremal family $\mathbb G_k$. |
+| 2.1 | $\operatorname{loss}_n\le 2g-1$ | **False** ([Q2-bounded-loss-refuted](Q2-bounded-loss-refuted.md), checked in §5): $\Lambda_2(p,2)\ge\frac{p+1}2$ for odd $p$, and $\Lambda_2(7,2)=4$, $\Lambda_3(5,2)\ge8$, $\Lambda_4(3,2)\ge6$. Hence $I_n\ne K_{n,1}$ at $(p,n)=(7,2),(5,3),(3,4)$. Exact for $g=2$: $\Lambda_2(3)=2$, $\Lambda_3(3)=3$, $\Lambda_2(5)=3$ (Lemma 1). Whether $\Lambda_n\to\infty$ is reduced to $\beta_2(\mathbb G_k)\ge(k+1)p^k$, which is open. |
 | 2.2 | lower bound $\operatorname{ord}_n\ge\beta(\lfloor p^nw\rfloor)-3(g-1)$ | **False** (Theorem 2): the deficiency is unbounded, even for canonical lifts; $\{w\ge1\}\not\subseteq K_{n,1}$ for every $n\ge1$. The upper bound stands. |
 | 2.3 | $M\cap V_N\subseteq I_{N+1}$ | Open. Equivalent to a statement on integral polynomials (Remark 4); data unchanged. |
 | 2.4 | $\operatorname{gr}_n\neq0$, $n\ge2$ | $\operatorname{gr}_1$ part proved (Prop. 9.4). Stable under products (Remark 5). General $G$ open. |
@@ -81,6 +81,27 @@ At $m=9$ the same pair gives $6=9-3$. So 2.1 holds in this family only because t
 
 **Remark 5 (2.4).** $\operatorname{gr}_1=\mathfrak a^p$ is $0$ iff $g=1$ by Prop. 9.4. If $G=G'\times G''$, the inclusion and projection make $R_{G'}$ a retract of $R_G$ compatibly with $D_n$, so $\operatorname{gr}_n(G')$ is a direct summand of $\operatorname{gr}_n(G)$. Hence $\operatorname{gr}_n\ne0$ for $n\ge2$ for products with a factor $\mu_{p^\infty}$ or the Lubin–Tate law $[p](Y)=pY+Y^q$. For a general $G$ the ring $B$ mod $u^{p^n}$ depends on $G$ beyond $B/u=\mathrm{dR}_{A/k}$, and no general argument is available.
 
+## 5. The refutation of 2.1, checked
+
+[Q2-bounded-loss-refuted.md](Q2-bounded-loss-refuted.md) refutes 2.1 by multiplying line products with monomials. I checked its statements as follows.
+
+* **Theorem 1.2** ($\beta_2(\mathbb G_1)=2p+1$, $p$ odd). The lower-bound proof was checked line by line. Lemma 1.1, the identity $p\tilde\Psi_1(q,q^c)=p(q-1)^p\delta([c]_q)$, and the Lagrange step in $\mathbf Z[q^{\pm1},[m]_q^{-1}][Y]$ all hold; the interpolation identity holds in the fraction field, hence in that subring. The values agree with §2: $7$ ($p=3$) and $11$ ($p=5$).
+* **Lemma 2.1, Proposition 2.2** (evaluation on the thickenings $D_J$). Checked. One correction: in the proof of 2.2, the values $y_\rho(z)$ are not units, since $z_i^{1/q}-1$ has positive valuation. They do lie in $\mathcal O_K$, and integrality is all the argument uses.
+* **Corollary 2.3** ($s_i(k)\le p^i(i+1+\frac1{p-1})$, $i\le\min(k,p-1)$). The valuation count was redone. Every entry of the table in §2 within this range satisfies the bound: $s_1=6,7\le7$ and $s_2=30\le31$ for $p=3$; $s_1=10,11\le11$ and $s_2=80\le81$ for $p=5$.
+* **The counterexamples of its §3.** I rebuilt them independently with `SlotRing` (my own construction of the element, not `loss_counterexample.py`):
+
+| $p$ | $n$ | $H$ | $\beta_2(H)$ | $\min_s\beta_2(C_sH)$ | $\operatorname{loss}_n(H^{1/p^n})$ |
+|---|---|---|---|---|---|
+| 7 | 2 | $\mathbb G_1^3x_1^4$ | $49$ | $3$ | $4$ |
+| 5 | 3 | $\mathbb G_2x_1^{19}x_2^{18}$ | $\ge126$ | $17$ | $8$ |
+| 3 | 4 | $\mathbb G_2x_1^{17}x_2^{17}$ | $81$ | $21$ | $6$ |
+
+**Corrections to §§1–3 above.** "No counterexample in the extremal family $\mathbb G_k$" is true for the pure roots $\mathbb G_k^{1/p^m}$ only; products with monomials give the counterexamples. Proposition 3 stands, and in hindsight it marks where 2.1 breaks. The "next computation" in the log is superseded.
+
+**The missing lower bound $\beta_2(\mathbb G_k)\ge(k+1)p^k$.** Known: $k=1$ ($2p+1$, proved); $k=2$ ($30\ge27$, $80\ge75$, computed); $k=3$, $p=3$: computation pending (cap $135$). One route fails. Write $P_k(q,Y)=\prod_{b<p^k}(q^b-Y)$, so that $\mathbb G_k=\pm P_k(Z_1,Z_2)\,P_{k-1}(Z_2^p,Z_1)$. Grouping $b=b'+p^{k-1}c$ and using $\prod_{c<p}(X-\zeta^c)=X^p-1$ modulo $\Phi_p(Z_1^{p^{k-1}})=\Phi_{p^k}(Z_1)\equiv x_1^{(p-1)p^{k-1}}$, and the same in the second factor with $Z_2$, gives
+$$\mathbb G_k\equiv\pm\,\mathbb G_{k-1}^{\,p}\pmod{p,\ x_1^{(p-1)p^{k-1}},\ x_2^{(p-1)p^{k-1}}}$$
+in $\mathbf Z[Z_1,Z_2]$. The congruence alone does not give the bound: $\beta_2(\mathbb G_1^p)=p(2p+1)+p+1$ ($25$ for $p=3$, $61$ for $p=5$, computed) is smaller than $\beta_2(\mathbb G_2)$ ($30$, $80$). The leading terms of $\mathbb G_1^p$ are cancelled by the error terms, exactly as $\bar\Theta$ enters Theorem 1.2. A proof has to control those terms to order $(k+1)p^k$. That is the $k$-fold version of the $\delta([c]_q)$ identity, the step Fable left open. I did not find it in this pass.
+
 ## Log
 
 * **Refuted** 2.2 (lower bound, all forms tried: any lift, canonical lift, and the inclusion form). Mechanism: a monomial alone in its slot at stage $j$ keeps $\operatorname{ord}_j\le1$ while $w$ is large.
@@ -88,4 +109,6 @@ At $m=9$ the same pair gives $6=9-3$. So 2.1 holds in this family only because t
 * **Refuted** the uniform Cartier form of 2.1 (Proposition 3).
 * **Dead end.** Bounding the Nygaard jump of leading terms: in $B_0$, $\operatorname{ord}(w_1^p)=1$ with leading term $-\bar w_0$, so Frobenius shifts digits down, but after cancellation leading terms leave $\operatorname{span}\{\bar w_0^e\}$ and the jump is not bounded by $2gp-1$ (jump $12$ at $p=3$).
 * **Dead end.** "Bounded loss for all of $B$": the defect between $\operatorname{ord}_u$ and the spectral order is unbounded on $B$ (elements $\prod_j w_j^{e_j}$ with many high digits), so 2.1 must use that $z$ lifts an element of $A$.
-* **Open, next computation.** $\Lambda_4(3,2)$ needs the $6561$-dimensional $V_4$; $\Lambda_3(5,2)$ needs $V_3$ of dimension $15625$.
+* **Refuted** 2.1 itself (Q2-bounded-loss-refuted; checked in §5): losses $4$, $8$, $6$ at $(p,n)=(7,2),(5,3),(3,4)$.
+* **Dead end.** Induction on $k$ via $\mathbb G_k\equiv\pm\mathbb G_{k-1}^p$: Frobenius gains only $p+1$ ($\beta_2(\mathbb G_1^p)=25,61<30,80$), so the error terms carry the order.
+* **Correction** to Fable's Proposition 2.2: $y_\rho(z)\in\mathcal O_K$, not units (harmless).

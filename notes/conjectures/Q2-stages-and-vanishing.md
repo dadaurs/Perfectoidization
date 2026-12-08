@@ -1,6 +1,6 @@
 # Q2. Which stages vanish; the diagonal ideals against the Frobenius stages
 
-Status: **2.1 is proved for monomials and open in general (reduced to level $n$; see [Q2-results](Q2-results.md)); the lower bound in 2.2 is false (Q2-results, Theorem 2); 2.3–2.4 are open; 2.5 collects what is known about vanishing.** Notation of [the graded-pieces note](../diagonal-graded-pieces.md): $\operatorname{ord}_k(x)=\max\{j\le p^k:z^{p^k}\in d^jB\}$, $K_{n,1}=\{\operatorname{ord}_n\ge p^n\}$ the Frobenius stage (§7.1), and by (10)
+Status: **2.1 is false ([Q2-bounded-loss-refuted](Q2-bounded-loss-refuted.md), checked in [Q2-results](Q2-results.md) §5); the lower bound in 2.2 is false (Q2-results, Theorem 2); 2.3–2.4 are open; 2.5 collects what is known about vanishing.** Notation of [the graded-pieces note](../diagonal-graded-pieces.md): $\operatorname{ord}_k(x)=\max\{j\le p^k:z^{p^k}\in d^jB\}$, $K_{n,1}=\{\operatorname{ord}_n\ge p^n\}$ the Frobenius stage (§7.1), and by (10)
 $$I_n=\{x\in K_{n,1}:\ \operatorname{ord}_{n-1}(x)\ge p^{n-1}-n\},\qquad K_{n-1,1}\subseteq I_n\subseteq K_{n,1}.$$
 For $x\in K_{n,1}\smallsetminus K_{n-1,1}$ call $\operatorname{loss}_n(x)=p^{n-1}-\operatorname{ord}_{n-1}(x)\ge1$. Thus $I_n=\{x\in K_{n,1}:\operatorname{loss}_n(x)\le n\}$. $w$ is the line order of [Q4](Q4-mod-p-fibre.md).
 
@@ -60,7 +60,7 @@ For every connected $G$ over unramified $K$: $\operatorname{gr}_1=0$ iff $g=1$, 
 ## Log
 
 * **Refuted.** The lower bound of 2.2 and the inclusion $\{w\ge c_n+\kappa/p^n\}\subseteq K_{n,1}$: roots of the line products $\mathbb G_k$ ([Q2-results](Q2-results.md), §2).
-* **Refuted.** The uniform Cartier form of 2.1 (Q2-results, Proposition 3); 2.1 itself survives all tests.
+* **Refuted.** The uniform Cartier form of 2.1 (Q2-results, Proposition 3), and 2.1 itself: $\Lambda_2(p,2)\ge\frac{p+1}2$, losses $8$, $6$ at $(p,n)=(5,3),(3,4)$ ([Q2-bounded-loss-refuted](Q2-bounded-loss-refuted.md)).
 
 * **Refuted.** "$I_n=K_{n,1}$ for all $n$" (true for $g=1$): fails for $\mu^2$, $p=5$, $n=2$.
 * **Refuted.** "$K_{n,1}=\{w\ge c_n\}$": fails for $\mu^2$, $p=3$, $n=2$ ($56\ne58$).
