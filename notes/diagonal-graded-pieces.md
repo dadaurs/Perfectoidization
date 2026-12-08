@@ -112,4 +112,4 @@ Minimal generators of the monomial subideals for $p=3$, $g=2$ (exponents in unit
 
 * The full generator set for $I_n$ for $\mu_{p^\infty}^g$, $g\ge2$.
 * The cokernel of $\operatorname{gr}_n\to H^0(Q_n\otimes^L\mathbf F_p)$ in higher degrees.
-* The calculation for general $G$, including the higher-dimensional Lubin–Tate duals. For the one-dimensional law $[p](Y)=pY+Y^q$ over an unramified base, see [the explicit calculation](lubin-tate-diagonal-ideals.md).
+* The calculation for general $G$. For the one-dimensional law $[p](Y)=pY+Y^q$ over an unramified base, see [the explicit calculation](lubin-tate-diagonal-ideals.md). For the Cartier dual of an unramified Lubin–Tate group of degree $d$, [the Lubin–Tate dual note](lt-dual-diagonal-filtration.md) computes the orders of all monomials for $p\ge d$ and the monomial part of every $I_n$. It gives the complete answer for $d=2$, and non-monomial classes in $\operatorname{gr}_2$ for $d=3$ and every $p\ge3$.
