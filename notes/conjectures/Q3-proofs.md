@@ -10,7 +10,7 @@ Companion to [Q3](Q3-katz-kernel.md). Notation of [Q4](Q4-mod-p-fibre.md) and of
 | 3.2.1 monomials, socle classes, $J\ne0$ iff $g\ge2$ | **Proved** (Corollary 2.1), for every $p$ and $g\ge2$. |
 | 3.2.2 $\bar J\not\subseteq I_1$ | **Proved** (Proposition 4.3, $c=1$); no chart input needed for $I_1$. |
 | 3.3 dichotomy on $I_1$ | **Proved** (Theorem 3.3), with an elementary proof that $T^p(\mathbf F_p^g)$ is irreducible. Which alternative holds is **open**. |
-| 3.4 $\bar J=\mathcal R^+$ | **Open.** Partial: the strict symbol of $j\in J$ is an explicit floor sum (Proposition 5.2); it is linear when $j$ has moderate decay (Proposition 5.4). The obstruction to (a) is invisible modulo $p^2$ (§6). |
+| 3.4 $\bar J=\mathcal R^+$ | **Open; not decidable by the present methods** (§7). Proved: $\bar J\cap\mathcal R^+=F_A(\bar J)$ ([carry-sum note](Q3-carry-sum.md), checked here), so 3.4 $\iff[p]^*J=J\iff$ the strict symbols vanish exactly on $J$. All kernel elements constructed so far lie in $\ker[p]^*$, so they cannot test it. The obstruction to (a) is invisible modulo $p^2$ (§6). |
 | 3.5 $\operatorname{gr}^J_n\ne0$ | **Partial.** $\bar J\not\subseteq I_c$ for every $c$ (Proposition 4.3), so $\operatorname{gr}^J_n\ne0$ for infinitely many $n$; uses the chart description (C1)–(C2). The exact stage of the elements used is open. |
 
 ## 0. Setting
@@ -149,7 +149,7 @@ So 3.4 ($\subseteq$) is equivalent to the vanishing modulo $p$ of the **carry su
 $$\sum_{\gamma\in\Gamma_N}c_\gamma\lfloor t\cdot\tilde\gamma\rfloor=t\cdot m_N-\sum_{\rho\in p^{-N}\mathbf Z/\mathbf Z}\tilde\rho\sum_{\gamma\in\Gamma_N,\,t\cdot\gamma=\rho}c_\gamma ,$$
 and each inner sum equals minus the tail $\sum_{\gamma\notin\Gamma_N,\,t\cdot\gamma=\rho}c_\gamma\in p^{N+1}\mathbf Z_p$. So $\Lambda_j(t)\equiv t\cdot m_N\pmod p$. Taking $t=e_i$ shows $m_N\in\mathbf Z_p^g$, so $\Lambda_j\bmod p$ is linear. $\square$
 
-**The precise missing step for 3.4 ($\subseteq$).** Show that $\sum_\gamma c_\gamma\mathbf 1[\tilde\gamma_1+\tilde\gamma_2\ge1]\equiv0\pmod p$ for every $c\in J(\mu^2)$, without a decay hypothesis. This is the general case: every primitive $t\in\mathbf Z^2_{\ge0}$ is a sum $u+v$ of a $\mathbf Z$-basis with nonnegative entries (Farey mediants), so by induction on $t_1+t_2$ and Proposition 5.3, $\Lambda_j\bmod p$ is linear as soon as the carry sum vanishes for all such bases $(u,v)$. For a basis, the substitution $\gamma\mapsto(u\cdot\gamma,v\cdot\gamma)$ is an automorphism of $\Gamma$ preserving $J$, and it turns the carry sum of $(u,v)$ into the displayed one. Equivalently: give a meaning modulo $p$ to the divergent "first moment" $\sum_\gamma c_\gamma\tilde\gamma$ of a Katz-kernel element. Elements of $J$ cannot have arbitrarily fast decay ($J\cap A_N=0$ and inverse Fourier transform on $\Gamma_N$ give $|c_\gamma|\le p^{gM}\sup_{\gamma'\notin\Gamma_M}|c_{\gamma'}|$ for $\gamma\in\Gamma_N$, $M\ge N$), but nothing known excludes the decay of Proposition 5.4.
+**The precise missing step for 3.4 ($\subseteq$).** Show that $\sum_\gamma c_\gamma\mathbf 1[\tilde\gamma_1+\tilde\gamma_2\ge1]\equiv0\pmod p$ for every $c\in J(\mu^2)$, without a decay hypothesis. This is the general case: every primitive $t\in\mathbf Z^2_{\ge0}$ is a sum $u+v$ of a $\mathbf Z$-basis with nonnegative entries (Farey mediants), so by induction on $t_1+t_2$ and Proposition 5.3, $\Lambda_j\bmod p$ is linear as soon as the carry sum vanishes for all such bases $(u,v)$. For a basis, the substitution $\gamma\mapsto(u\cdot\gamma,v\cdot\gamma)$ is an automorphism of $\Gamma$ preserving $J$, and it turns the carry sum of $(u,v)$ into the displayed one. Equivalently: give a meaning modulo $p$ to the divergent "first moment" $\sum_\gamma c_\gamma\tilde\gamma$ of a Katz-kernel element. Elements of $J$ cannot have arbitrarily fast decay ($J\cap A_N=0$ and inverse Fourier transform on $\Gamma_N$ give $|c_\gamma|\le p^{gM}\sup_{\gamma'\notin\Gamma_M}|c_{\gamma'}|$ for $\gamma\in\Gamma_N$, $M\ge N$), but nothing known excludes the decay of Proposition 5.4. By §7, this congruence for all $j\in J$ is equivalent to the exact vanishing $\Lambda_j=0$ for all $j\in J$.
 
 ## 6. The obstruction to (a) modulo $p^2$
 
@@ -161,6 +161,28 @@ $\bar J\subseteq\operatorname{Im}(M(p^s)\to M(p))$ for every $s$, and $x\in\oper
 
 **Computed** (`scripts/bockstein_divisibility.py`): a solution $\bar g$ exists at level $N=3$ for $p=3$ and at level $N=2$ for $p=2$, but not at level $N\le2$ for $p=3,5$. The same pattern holds for the two elements $x_1^{(p-1)/p}x_2^{1/p+1/p^2}$ and $x_1^{(p-1)/p+1/p^2}x_2^{1/p}$, which lie in $\mathfrak mI_1\subseteq\bar J$. **So $\beta(\bar x)$ is divisible by $p$: the dichotomy is not decided modulo $p^2$**, and the lifts need a higher level than the element itself.
 
+## 7. Frobenius reformulation of 3.4 (from [Q3-carry-sum](Q3-carry-sum.md))
+
+The carry-sum note proves the following; I checked each step against §§1, 3, 5 here.
+
+* **Scaling.** For $j\in J$, $\Lambda_{[p]^*j}=p\Lambda_j$, and $\Lambda_{\pi_1j}(t_1,t_2)=\Lambda_j(pt_1,t_2)$, where $\pi_1\colon Z_1^{\gamma_1}Z_2^{\gamma_2}\mapsto Z_1^{p\gamma_1}Z_2^{\gamma_2}$ is restriction to $H=\{t_1\in p\mathbf Z_p\}$. Proof: $\widetilde{p\gamma}=p\tilde\gamma-\lfloor p\tilde\gamma\rfloor$, and the correction is a ridge function summed against vanishing line sums.
+* **Gluing (its Prop. 2.2).** $\pi_1(J)=\{j'\in J:\ \Lambda_{j'}(1,pu)\equiv0\ (p)\ \forall u\}$. This is Remark 3.4 made exact. Through $R=C'\times_{A'}C$, $j'$ extends to $J$ iff its $C$-component has the form $\varpi\psi$ with $\psi$ of constant residue, and $\psi(u)\equiv\Lambda_{j'}(1,pu)$ by Proposition 5.2. The input beyond §1 is $C_{\rm perfd}=\{\psi\in C(\mathbf Z_p,\mathcal O_\infty):\psi\bmod\mathfrak m\ \text{constant}\}$. Surjectivity and the root-closure description are as in Lemma 1.3. Injectivity into functions follows as in Lemma 1.1 of the paper, after base change along the faithfully flat $\mathcal O_\infty\to\mathcal O_{\mathbf C_p}$.
+* **Theorem.** $[p]^*J=J^{\rm lin}:=\{j:\Lambda_j\equiv0\ (p)\}$, hence
+$$F_A(\bar J)=\bar J\cap\mathcal R^+ ,\qquad \bar J/(\bar J\cap\mathcal R^+)\cong J/[p]^*J\cong\{\phi\in\rho(R):\phi|_{pT}=0\}/\rho(y_{e_1}R+y_{e_2}R).$$
+* **Equivalences.** $\bar J\subseteq\mathcal R^+$ $\iff$ $F_A(\bar J)=\bar J$ $\iff$ $[p]^*J=J$ $\iff$ $\Lambda_j=0$ in $\mathbf Z_p$ for all $j\in J$. Alternative (a) holds iff some $j'\in J$ has $\Lambda_{j'}(1,pu)\equiv-u\pmod p$.
+
+**Additions.**
+
+1. Every element $y_a\tilde c$ of Theorem 1.4 satisfies $[p]^*(y_a\tilde c)=(W_a^p-1)[p]^*\tilde c=0$, so $\Lambda=0$ and $\mathfrak L\subseteq F_A(\bar J)$. The ideal generated by these elements is again killed by $[p]^*$. So **every kernel element constructed so far lies in $J\cap\ker[p]^*=J\cap(y_{e_1},y_{e_2})$**, and 3.4 is equivalent to $J=(J\cap\ker[p]^*)+[p]^*J$. A refutation needs a construction of kernel elements that is not killed by $[p]^*$. A proof must show that such elements generate $J$ modulo $[p]^*J$.
+2. **The case $r=1$ of the socle, integrally.** $\Phi_{e_1}\Phi_{e_2}$ reduces to $s_1=x_1^{(p-1)/p}x_2^{(p-1)/p}$, and $\rho(\Phi_{e_1}\Phi_{e_2})=p^2\mathbf 1_{pT}$. For $p$ odd, $s_1\in\mathfrak mI_1\subseteq\bar J$ (Corollary 2.1), hence **$p\cdot\mathbf 1_{pT}\in\rho(R)$ for $p$ odd**. For $p=2$, $s_1=x_1^{1/2}x_2^{1/2}$ generates $I_1/\mathfrak mI_1$. Since $\rho(1+Z_1^{1/2})=2\cdot\mathbf 1_{\{t_1\ \rm even\}}$ and $\operatorname{GL}_2(\mathbf Z_2)$ permutes the nonzero cosets of $2T$:
+$$p=2:\qquad\text{(a)}\iff 2\cdot\mathbf 1_{2T}\in\rho(R)\iff 2\cdot\mathbf 1_{c+2T}\in\rho(R)\ \text{for one (every) coset }c .$$
+
+**Can 3.4 be settled with these reformulations? No, not as they stand.** The reasons:
+* The gluing criterion is self-similar. Deciding whether a symbol of level $k$ occurs reduces to the same question at level $k+1$, so no finite stage terminates the argument.
+* $J=T_p(Q_\infty)$ sees only the divisible part of the countable $p$-group $Q_\infty$. Any finite computation (mod $p^n$, level $N$) sees at best the Ulm subgroups. The carry-sum note's numerics show that classes with nonlinear symbol do lift to the mod $p^n$ Radon kernels for the $n$ reached. A proof would need an exact (not mod $p^n$) identity on $J$; a disproof would need a new source of kernel elements outside $\ker[p]^*$.
+
+The precise open statement is: *is every $\phi\in\rho(R)$ vanishing on $pT$ of the form $\rho(y_{e_1}a+y_{e_2}b)$?* For $p=2$, alternative (a) is the special question *is $2\cdot\mathbf 1_{2T}\in\rho(R)$?*
+
 ## Log
 
 * **Done.** Theorem 1.4 written out. The sketch's step "(ii) as in Prop. 10.1" was replaced by Lemma 1.2 together with the root-closure argument of Lemma 1.3. Only the inclusion $\{w_a>1-\frac1p\}\subseteq J_C/p$ is needed, not its converse.
@@ -169,6 +191,8 @@ $\bar J\subseteq\operatorname{Im}(M(p^s)\to M(p))$ for every $s$, and $x\in\oper
 * **Blocked (3.4).** The strict symbol of $j\in J$ is a floor sum whose linearity is a statement about a divergent first moment (§5). The decay criterion covers only $j\in A_N+p^{N+1}R$.
 * **Blocked ((a)/(b) via $M(p^2)$).** The obstruction vanishes modulo $p^2$ (§6). Testing modulo $p^3$ needs linear algebra over $\mathbf Z/p^3$ in $\mathbf Z_p[\zeta_{p^N}]$ at level $N\ge4$ ($6561$ unknowns for $p=3$); not attempted.
 * **Blocked (3.5, all $n$).** No upper bound on the stage of $j_c$; numerically $\mathfrak L_3\subseteq I_2$ at $p=3$.
+* **2026-12-08, evening.** Incorporated the carry-sum note (§7). Its Theorem 3.1 ($F_A(\bar J)=\bar J\cap\mathcal R^+$) and the equivalences were checked; the one extra input (constant-residue description of $C_{\rm perfd}$) is justified as in Lemma 1.1 of the paper. New here: all constructed kernel elements lie in $\ker[p]^*$. For $p$ odd, $p\mathbf 1_{pT}\in\rho(R)$. For $p=2$, the dichotomy is the question $2\mathbf 1_{2T}\in\rho(R)$.
+* **Blocked (3.4), final for now.** The question is self-similar under gluing along $H$, and only the divisible part of $Q_\infty$ matters, so neither finite computation nor the reformulations decide it. It is recorded as open, not as a missing lemma.
 * **Open dependency.** §4 uses (C1)–(C2) of the Katz note, which are derived there from §9.1–9.3 of the paper; §§1–3, 5, 6 do not.
 
 ## References
