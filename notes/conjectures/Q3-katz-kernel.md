@@ -1,6 +1,6 @@
 # Q3. Seeing the kernel of the Katz map directly when $\dim G\ge2$
 
-Status: **3.1–3.3 are statements with complete proof sketches, to be written out and checked; 3.4–3.5 are conjectures.** $G=\mu_{p^\infty}^g$ over $\mathbf Z_p$, notation of [Q4](Q4-mod-p-fibre.md): $P$, $A=P/(x)$, $\iota_a$, $\operatorname{ord}_a$, $w$. $J=\ker\rho$, $\bar J=J/pJ\subset M\subset A$, $\mathfrak m\subset A$ the augmentation ideal, $T=\mathbf Z_p^g$.
+Status: **3.1–3.3 are proved, with full proofs in [Q3-proofs](Q3-proofs.md) (2026-12-08); 3.4 is open (partial results there); 3.5 is proved for infinitely many $n$ (all $n$ open).** $G=\mu_{p^\infty}^g$ over $\mathbf Z_p$, notation of [Q4](Q4-mod-p-fibre.md): $P$, $A=P/(x)$, $\iota_a$, $\operatorname{ord}_a$, $w$. $J=\ker\rho$, $\bar J=J/pJ\subset M\subset A$, $\mathfrak m\subset A$ the augmentation ideal, $T=\mathbf Z_p^g$.
 
 The mechanism: for $g=1$ the Tate module is a single line and $J=0$. For $g\ge2$ the complement of a hyperplane $\{a\cdot t\in p\mathbf Z_p\}$ in $T$ is a tower over the *perfectoid* base $\mathbf Z_p^{\rm cyc}$, where every class of the mod $p$ fibre lifts to the kernel; multiplying by a function vanishing on the hyperplane glues such a kernel element to $0$.
 
@@ -52,3 +52,4 @@ For $g\ge2$, $\operatorname{gr}_n^J\ne0$ for every $n\ge1$; for $g=1$, $\operato
 * **Blocked.** Deciding 3.3(a)/(b) by restriction to lines: all restrictions of $\mathbf 1_{p\mathbf Z_p}(t_1)(\zeta_p^{t_2}-1)$ to lines lie in $\rho(R(\mu))$, so lines give no obstruction.
 * **Blocked.** Conditional expectation $R\to A_N$ (restriction of coefficients) does not commute with $\rho$ on $J$ (Haar averages are unbounded), so finite-level truncation cannot decide membership in $\rho(R)$.
 * **Remark.** $J=(J_{\mathcal O_{\mathbf C_p}})^{G_{\mathbf Q_p}}$ and $S/\rho(R)$ is, up to bounded torsion, $H^1(G_{\mathbf Q_p},J_{\mathcal O_{\mathbf C_p}})$. For $g=1$ the module $J_{\mathcal O_{\mathbf C_p}}\ne0$ has no invariants under any open subgroup.
+* **2026-12-08 ([Q3-proofs](Q3-proofs.md)).** 3.2 proved (input: [BS, Thm. 7.4] and Ishizuka's description $C_{\rm perfd}=(C^{\rm rc})^\wedge$). Socle classes $s_r\in\bar J$ for all $r\ge1$ except $(g,p,r)=(2,2,1)$. 3.3 proved, with an elementary irreducibility proof. Axis lemma: $\bar J\not\subseteq I_c$ for all $c$. Strict symbol of $j\in J$ is the floor sum $\sum c_\gamma\lfloor t\cdot\tilde\gamma\rfloor$, linear under moderate decay. $\beta(x_1^{(p-1)/p}x_2^{1/p})$ is divisible by $p$ (computed), so (a)/(b) is not decided modulo $p^2$.
