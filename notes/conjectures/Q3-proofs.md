@@ -183,6 +183,48 @@ $$p=2:\qquad\text{(a)}\iff 2\cdot\mathbf 1_{2T}\in\rho(R)\iff 2\cdot\mathbf 1_{c
 
 The precise open statement is: *is every $\phi\in\rho(R)$ vanishing on $pT$ of the form $\rho(y_{e_1}a+y_{e_2}b)$?* For $p=2$, alternative (a) is the special question *is $2\cdot\mathbf 1_{2T}\in\rho(R)$?*
 
+### 7.1 The numerical check at $p=2$
+
+The carry-sum note (§4, commit a31fa48) records $\dim\big(F_A(\mathcal R_{N'})\cap\mathbf F_2[\Gamma_2]\big)=0,1,3,3,3$ for $N'=3,\dots,7$. Here $\dim\mathcal R_2^+=\dim\mathfrak L_2=5$ (`branch_kernel.py 2 2`, `strict_radon.py 2 2`). Since $\mathfrak L\subseteq\bar J\cap\mathcal R^+$, the theorem gives $\mathcal R_2^+\subseteq F_A(\bar J)\subseteq F_A(\mathcal R)$, so the count must eventually reach $5$. The question was whether the stall at $3$ contradicts the theorem.
+
+**Answer: no.** The proof is correct as far as I can check, the count is correct, and the expectation that $5$ is reached by $N'\approx6$–$7$ was unfounded.
+
+**Recheck of the proof.** I went through each step again, with $p=2$ in mind (there $\varpi=\zeta_2-1=-2$).
+* The scaling and transport identities hold coefficientwise. The correction term is a ridge function summed against vanishing line sums; this is valid for infinite sums because $c_\gamma\to0$.
+* The fibre product $R=R/yR\times_{A'}C$. Levelwise, in $\mathbf Z_p[T]/(T^{p^n}-1)$, one has $yR\cap\Phi R=(y\Phi)=0$ and $(y)+(\Phi)=(y,p)$. Moreover $R_1/\Phi R_1=\mathcal O_\infty$ is already complete, so no completion is needed in the second factor.
+* $J=J\times_{A'}J_C$. The image of $J_C$ in $C/\varpi C$ is $\ker(C/\varpi\to C_{\rm perfd}/\varpi)$, by surjectivity of $C\to C_{\rm perfd}$.
+* $\psi(u)\equiv\Lambda_{j'}(1,pu)$ by Proposition 5.2: evaluating at $Z^{1/p^n}=\zeta_{p^{n+1}}$ and at $Z^{1/p^n}=1$ agree modulo $\mathfrak m$.
+* Lemma 2.1: $C_N$ is local with residue field $\mathbf F_p$, and the root closure of $C_N$ in $C_N[1/p]=\prod_u\mathbf Q_p(\zeta_{p^N})$ consists of the constant-residue functions.
+
+No gap appeared.
+
+**No level bound.** The theorem gives no bound on the level of a preimage $\bar\jmath$. The preimage comes from two gluings. Their $C$-components are preimages under $C\to C_{\rm perfd}$ of functions $\psi$, which are themselves known only through $j'$ modulo $p^2$; at $p=2$ the $C$-component is needed modulo $4$ to obtain $j\bmod2$.
+
+Truncation does not give a bound either. The map $E_K\colon\sum c_\gamma Z^\gamma\mapsto\sum_{\gamma\in\Gamma_K}c_\gamma Z^\gamma$ satisfies $E_K[p]^*=[p]^*E_{K+1}$, but it does not preserve $J$: one has $J\cap\mathbf Z_p[\Gamma_K]=0$, since $\rho$ is injective on finite group rings. So "5 by $N'\approx7$" was a heuristic, not a consequence of the theorem.
+
+**Lemma 7.1 (reduction).** Let $c$ be a class of level $k$, and let $b_0$ be its Frobenius root with all exponents $<\frac12$. Then $c\in F_A(\mathcal R_{N'})$ iff there are $f',g'\in\mathbf F_2[\Gamma_{N'-1}]$ with
+$$[t_1\ \text{odd}]\;t_*f'+[t_2\ \text{odd}]\;t_*g'=\Theta_c(t)\quad\text{in }\mathbf F_2[\mathbf Q_2/\mathbf Z_2]\ \text{for all primitive }t,\qquad \Theta_c(t)(\delta)=(t_*b_0)(\delta/2),\ \ \delta/2\in[0,\tfrac12).$$
+
+*Proof.* $F_A^{-1}(c)=b_0+\mathfrak a$ with $\mathfrak a=(y_1,y_2)$, $y_i=Z_i^{1/2}-1$, and $t_*(y_1f+y_2g)=(Z^{1/2}-1)\big([t_1\text{ odd}]t_*f+[t_2\text{ odd}]t_*g\big)$. In $\mathbf F_2[\mathbf Q_2/\mathbf Z_2]$, the equation $(Z^{1/2}-1)h=v$ is solvable iff $F(v)=0$. Its solution $h$ is unique modulo $\operatorname{Ann}(Z^{1/2}-1)=\ker F$, and $F(h)(\delta)=v(\delta/2)$. Apply $F$, which commutes with $t_*$ and maps $\mathbf F_2[\Gamma_{N'}]$ onto $\mathbf F_2[\Gamma_{N'-1}]$. $\square$
+
+The reduced system at $N'$ has the size of the Radon system at $N'-1$, so $N'=8$ takes 26 s. It reproduces the carry-sum values for $N'\le7$.
+
+**Computed** (`scripts/frobenius_reduced.py`, `scripts/frobenius_tail.py`).
+1. For $5\le N'\le8$, $F_A(\mathcal R_{N'})\cap\mathbf F_2[\Gamma_2]$ is the span of the three monomials of degree $>1$: $x_1^{1/2}x_2^{3/4}$ and $x_1^{3/4}x_2^{1/2}$ from $N'=5$, and $x_1^{3/4}x_2^{3/4}$ from $N'=4$. **The count at $N'=8$ is still $3$.**
+2. The two missing classes are
+   $$m=x_1^{1/4}x_2^{3/4}+x_1^{1/2}x_2^{1/2}=\bar y_{e_2}\cdot x_1^{1/4}\big(x_1^{1/4}+x_2^{1/4}\big)\in\mathfrak L_2$$
+   and its mirror. Both are of degree $1$ with zero symbol.
+3. $m$ is tied to one monomial of level $3$. Indeed $m=e+x_1^{2/8}x_2^{7/8}+x_1^{3/8}x_2^{7/8}+\big(x_1^{4/8}x_2^{6/8}+x_1^{6/8}x_2^{6/8}+x_1^{6/8}x_2^{7/8}+x_1^{7/8}x_2^{7/8}\big)$ with $e\in F_A(\mathcal R_7)$. The bracket lies in $F_A(\mathcal R_5)$, and $x_1^{3/8}x_2^{7/8}\in F_A(\mathcal R_8)$. Hence, **for $N'\ge8$: $m\in F_A(\mathcal R_{N'})\iff x_1^{1/4}x_2^{7/8}\in F_A(\mathcal R_{N'})$.** That monomial lies in $\bar J\cap\mathcal R^+$ by Corollary 2.1, independently of the theorem.
+4. Level-3 monomials of degree $>1$ (21 of them, all in $\bar J\cap\mathcal R^+$ by Corollary 2.1) enter $F_A(\mathcal R_{N'})$ in three groups:
+   * at $N'=5$: the twelve with both exponents $\ge\frac12$ and one of them $\ge\frac34$;
+   * at $N'=8$: $(3,7),(5,5),(7,3)$;
+   * not by $N'=8$: the six of degree $9/8$, i.e. $(2,7),\dots,(7,2)$.
+
+   So the entry level grows as $|\lambda|-1$ decreases, and the level-2 test inherits the slowest case. The same holds for degree-one classes at other levels: their first entries are at level $5$ for $N'=6$, level $4$ for $N'=6$, and level $3$ for $N'=7$ (`scripts/frobenius_profile.py`).
+5. (`scripts/frobenius_partial.py`) The partial Frobenius $F_1\colon Z_1^{\gamma_1}Z_2^{\gamma_2}\mapsto Z_1^{2\gamma_1}Z_2^{\gamma_2}$ behaves as Proposition 2.2 predicts already at small $N'$: from $N'=5$ on, $F_1(\mathcal R_{N'})\cap\mathbf F_2[\Gamma_2]$ is the span of the six monomials of degree $\ge1$, i.e. the part of $\mathcal R_2$ with $\sigma(1,2u)\equiv0$. The count is $5$ at $N'=3,4$.
+
+**Conclusion.** The level-7 count does not contradict Theorem 3.1. The test measures the depth of Frobenius preimages. From $N'=8$ on it is equivalent to the same test for $x_1^{1/4}x_2^{7/8}$, an element of $\bar J\cap\mathcal R^+$ by Corollary 2.1, which is not yet in $F_A(\mathcal R_8)$. To refute the theorem numerically one would need an obstruction valid at every level, namely functions $G$ on $\Gamma_{N'-1}$ with $G\circ[2]$ in the span of line indicators of $\Gamma_{N'}$ and $\langle G,m\rangle\ne0$, for all $N'$. None is known. Theorem 3.1 therefore rests on its proof, which survives the recheck above.
+
 ## Log
 
 * **Done.** Theorem 1.4 written out. The sketch's step "(ii) as in Prop. 10.1" was replaced by Lemma 1.2 together with the root-closure argument of Lemma 1.3. Only the inclusion $\{w_a>1-\frac1p\}\subseteq J_C/p$ is needed, not its converse.
@@ -193,6 +235,12 @@ The precise open statement is: *is every $\phi\in\rho(R)$ vanishing on $pT$ of t
 * **Blocked (3.5, all $n$).** No upper bound on the stage of $j_c$; numerically $\mathfrak L_3\subseteq I_2$ at $p=3$.
 * **2026-12-08, evening.** Incorporated the carry-sum note (§7). Its Theorem 3.1 ($F_A(\bar J)=\bar J\cap\mathcal R^+$) and the equivalences were checked; the one extra input (constant-residue description of $C_{\rm perfd}$) is justified as in Lemma 1.1 of the paper. New here: all constructed kernel elements lie in $\ker[p]^*$. For $p$ odd, $p\mathbf 1_{pT}\in\rho(R)$. For $p=2$, the dichotomy is the question $2\mathbf 1_{2T}\in\rho(R)$.
 * **Blocked (3.4), final for now.** The question is self-similar under gluing along $H$, and only the divisible part of $Q_\infty$ matters, so neither finite computation nor the reformulations decide it. It is recorded as open, not as a missing lemma.
+* **2026-12-08, night (§7.1).** Rechecked Theorem 3.1 of the carry-sum note against the level-7 count ($3$, not $5$). There is no contradiction.
+  * The proof survives a second step-by-step check.
+  * The theorem gives no level bound for preimages.
+  * The test reduces exactly to a branch-Radon system one level lower (Lemma 7.1), which reached $N'=8$; the count is still $3$.
+  * From $N'=8$ on, the missing class $x_1^{1/4}x_2^{3/4}+x_1^{1/2}x_2^{1/2}$ enters exactly when the monomial $x_1^{1/4}x_2^{7/8}$ does. That monomial is in $\bar J\cap\mathcal R^+$ by Corollary 2.1 and is not in $F_A(\mathcal R_8)$.
+  * Verdict: inconclusive at accessible levels.
 * **Open dependency.** §4 uses (C1)–(C2) of the Katz note, which are derived there from §9.1–9.3 of the paper; §§1–3, 5, 6 do not.
 
 ## References
