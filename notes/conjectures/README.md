@@ -13,4 +13,6 @@ Follow-up on a stuck proof step: [Q3-carry-sum.md](Q3-carry-sum.md) (the half $J
 
 Follow-up on a stuck proof step: [Q2-bounded-loss-refuted.md](Q2-bounded-loss-refuted.md) (2.1 is false: $\Lambda_2(p,2)\ge\frac{p+1}2$, and losses $8$, $6$ at $(p,n)=(5,3),(3,4)$; evaluation bound on thickened Tate modules). Scripts: `loss_counterexample.py`, `slot_orders.py`.
 
+Follow-up on a stuck proof step: [Q1-sen-homogeneity.md](Q1-sen-homogeneity.md) (the envelope generators $\delta^k(F_i/E)$ are homogeneous for all $k$, by the Euler derivation $u\partial_u$ with $D\varphi=p\varphi D$; hence the Sen congruence 1.4 for all $n$ and all $G$). Script: `sen_derivation_check.py`.
+
 Scripts (all for $\mu^2_{p^\infty}$): `radon.py`, `radon_hilbert.py`, `dickson_check.py` (Q4); `branch_kernel.py`, `strict_radon.py`, `kernel_stages.py` (Q3); `stage_vs_diagonal.py`, `sandwich.py` (Q2); `symbol_degrees.py` (Q1).

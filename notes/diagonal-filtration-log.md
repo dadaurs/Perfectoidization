@@ -66,3 +66,8 @@ Source: *Functions on Tate modules and their perfectizations* (project PDF), §9
 * **New tool:** evaluation on the thickenings $D_J=\{\epsilon^t(1+\eta):v(\eta)\ge p^J\}$ of the Tate module: $w_j$ is integral on $D_J$ for $j\le J$ (Witt coordinates of $([z]-1)/E$), so $\operatorname{ord}_B(F)\le v(F(z))$ when $v(F(z))<p^{J+1}$. Gives $s_i(k)\le p^i(i+1+\frac1{p-1})$, matching the table of Q2-results up to $1$.
 * **Dead end:** the same bound as an estimate for products with non-$p$-power exponents ($\operatorname{ord}_B(\mathbb G_3^{2/3})=61$ against $81$, $p=3$).
 * **Open:** $\beta_2(\mathbb G_k)\ge(k+1)p^k$ for $k\ge2$ (would give $\Lambda_{k+1}(p,2)>\frac{p-2}{p-1}p^{k-1}-1$); closed form of the ideals $\{\beta_2\ge m\}$, $m>p$.
+
+## 2026-12-08 (stuck step of Q1, 1.4)
+
+* **Proved** ([Q1-sen-homogeneity.md](conjectures/Q1-sen-homogeneity.md)): Lemma 5.2 of Q1-proofs for every $k$. The derivation $D=u\partial_u$ of $\mathfrak S\langle T^{1/p^\infty}\rangle[\varphi^j(E)^{-1}]$ satisfies $D\varphi=p\varphi D$, so $D(\delta x)=\varphi(Dx)-x^{p-1}Dx$; with $D(F/E)\equiv-F/E$ this gives $D(\delta^k(F/E))\equiv0\pmod p$ for $k\ge1$. Hence $B$ is $\mathbf Z/p$-graded with all $w_{i,k}$ homogeneous, and the Sen congruence $j\equiv-i$ holds for all $n$ and all $G$ (via Lemma 5.1 of Q1-proofs).
+* **Superseded route:** gradings of $\mathfrak S$ making $E$ homogeneous, and expansions of $\delta(E)$ modulo $p^{k+1}$.
