@@ -6,6 +6,8 @@ For $x\in K_{n,1}\smallsetminus K_{n-1,1}$ call $\operatorname{loss}_n(x)=p^{n-1
 
 ## 2.1 Conjecture (bounded loss)
 
+**Update 2026-12-08: false.** See [Q2-bounded-loss-refuted.md](Q2-bounded-loss-refuted.md): $\Lambda_2(p,2)\ge\frac{p+1}2$ for odd $p$ (so the bound $2g-1$ fails at stage $2$ for $p\ge7$), and $\operatorname{loss}_3\ge8$ for $p=5$, $\operatorname{loss}_4\ge6$ for $p=3$; in particular $I_n\ne K_{n,1}$ at $(p,n)=(7,2),(5,3),(3,4)$. The statement below is kept for the record; the monomial case and the data are correct.
+
 For $G$ of dimension $g$ and every $n\ge1$: $\operatorname{loss}_n(x)\le2g-1$ for all $x\in K_{n,1}$. Consequently
 $$I_n=K_{n,1}\quad\text{for all }n\ge2g-1,$$
 so from stage $2g-1$ on the reduced diagonal filtration is the Frobenius-stage filtration $K_{n,1}=\ker(A\to B_n/p)$ and the second condition of (10) is void.
