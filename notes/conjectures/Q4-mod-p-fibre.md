@@ -1,6 +1,6 @@
 # Q4. A combinatorial description of the mod $p$ fibre of the Katz map
 
-Status: **4.1–4.3 are easy statements to be written out; 4.4 is the conjecture.** Notation of the paper (§9–§11) and of [the Katz note](../katz-injectivity-check.md). Throughout $K=\mathbf Q_p$ and $G=\mu_{p^\infty}^g$ unless said otherwise; $M=H^0(\mathcal K\otimes^L\mathbf F_p)=\ker(A\to S/p)$ is the mod $p$ fibre.
+Status: **4.1–4.4 are proved** in [Q4-mod-p-fibre-proofs.md](Q4-mod-p-fibre-proofs.md) (4.2 for every connected $G$ over unramified $K$; 4.4 via the key inequality $w(f)\le\operatorname{ord}f+\gamma(v_{L_2}(\operatorname{in}f))$). 4.5 remains open. *Original status:* 4.1–4.3 easy statements to be written out; 4.4 the conjecture. Notation of the paper (§9–§11) and of [the Katz note](../katz-injectivity-check.md). Throughout $K=\mathbf Q_p$ and $G=\mu_{p^\infty}^g$ unless said otherwise; $M=H^0(\mathcal K\otimes^L\mathbf F_p)=\ker(A\to S/p)$ is the mod $p$ fibre.
 
 ## Setting
 
