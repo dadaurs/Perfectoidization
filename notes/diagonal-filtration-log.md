@@ -51,3 +51,11 @@ Source: *Functions on Tate modules and their perfectizations* (project PDF), §9
 * **Result (sketch complete):** for $\mu^2$ every monomial of degree $>1$ lies in $J/pJ$, by the semiperfectoid tower over $\{a\cdot t\in\mathbf Z_p^\times\}$; $J/pJ\not\subseteq I_1$.
 * **Refuted:** $I_n=K_{n,1}$ for all $n$ ($\mu^2$, $p=5$, $n=2$: $435$ against $451$); $K_{n,1}=\{w\ge c_n\}$; $\operatorname{codim}\mathcal R\cap V_N=\binom{p+1}2^N$.
 * **Open:** whether $x_1^{(p-1)/p}x_2^{1/p}$ lifts to $J$ (dichotomy 3.3 of Q3).
+
+## 2026-12-08 (stuck step of Q3, 3.4)
+
+* **Proved** ([Q3-carry-sum.md](conjectures/Q3-carry-sum.md)): $[p]^*J=\{j\in J:\ \bar j\in\{w>1\}\}$, i.e. $F_A(J/pJ)=J/pJ\cap\{w>1\}$; the carry sums vanish exactly on every $j\in J$ killed by some $[p^n]^*$ (all branch elements).
+* **Reduced, not proved:** $J/pJ\subseteq\{w>1\}$ iff $F_A(J/pJ)=J/pJ$ iff $[p]^*J=J$ iff the carry sums vanish exactly on $J$.
+* **Blocked:** any argument using line sums modulo a fixed $p^n$. Nonlinear classes lift to the mod $p^n$ Radon kernel ($p=2$: $x_1^{1/2}x_2^{1/2}$ lifts modulo $2^n$ at level $2n-1$, $n=2,3$; $p=3$: two classes of level $2$ lift modulo $9$ at level $3$).
+* **Open:** whether the symbol module $\Sigma=J/[p]^*J$ vanishes; evidence at $p=2$ points to $\Sigma\ne0$ (alternative (a)).
+
