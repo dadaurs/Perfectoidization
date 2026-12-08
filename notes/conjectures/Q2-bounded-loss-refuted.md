@@ -11,7 +11,7 @@ Companion to [Q2](Q2-stages-and-vanishing.md) and to `Q2-results.md` (branch `cl
 | Thm 1.2 | $\beta_2(\mathbb G_1)=2p+1$ for every odd $p$ | **Proved** |
 | Cor 1.3 | $\Lambda_2(p,2)\ge\frac{p+1}2$; so 2.1 fails at stage $2$ for every $p\ge7$ | **Proved**; equality for $p=3,5,7$ by exhaustion at level $2$ |
 | Prop 2.2 | $\operatorname{ord}_B(F)\le v(F(z))$ for $z$ in the $J$-th thickening of the Tate module | **Proved** |
-| §3 | $\operatorname{loss}_3\ge8$ for $p=5$; $\operatorname{loss}_4\ge6$ for $p=3$; $\operatorname{loss}_2=4$ for $p=7$ | **Computed** (explicit elements, `scripts/loss_counterexample.py`); $\beta_2(H)\ge p^n$ also follows from additivity and $\beta_2(\mathbb G_2)$ |
+| §3 | $\operatorname{loss}_3\ge8$ for $p=5$; $\operatorname{loss}_4\ge6$ and $\operatorname{loss}_5\ge11$ for $p=3$; $\operatorname{loss}_2=4$ for $p=7$ | **Computed** (explicit elements, `scripts/loss_counterexample.py`); $\beta_2(H)\ge p^n$ also follows from additivity and $\beta_2(\mathbb G_2)$ |
 | §4 | $\Lambda_n(p,2)\to\infty$ with $n$ for each $p$ | **Open**; reduced to $\beta_2(\mathbb G_k)\ge(k+1)p^k$, $k\ge2$ |
 
 The ideals $J_m=\{\beta_2\ge m\}$ are not described in closed form. What is obtained is a method for each direction: lower bounds by congruences modulo $\Phi_p(Z_1)$ (§1), upper bounds by evaluation (§2). Together they locate the loss: it is the jump $\tfrac1p\beta_2(H)-\min_s\beta_2(C_sH)$ of a line product, which is about $p^{k-1}$ for $\mathbb G_k$ and is not bounded.
@@ -80,7 +80,7 @@ which is $<\beta(p^{i+1})$ for $i\le p-1$. $\square$
 
 ## 3. Counterexamples at stages $3$ and $4$
 
-For $H\in k[x_1,x_2]$ put $f=H^{1/p^n}$; then $\operatorname{ord}_n(f)=\min(p^n,\beta_2(H))$ and $\operatorname{ord}_{n-1}(f)=\min\big(p^{n-1},\min_s\beta_2(C_sH)\big)$ (Q2-results, Lemma 1). Take $H=\mathbb G_k\,x_1^{m_1}x_2^{m_2}$; then $\beta_2(H)\ge\beta_2(\mathbb G_k)+\beta(m_1)+\beta(m_2)$, with $\beta_2(\mathbb G_2)=30,80$ for $p=3,5$ (Q2-results) and $\beta_2(\mathbb G_1)=2p+1$.
+For $H\in k[x_1,x_2]$ put $f=H^{1/p^n}$; then $\operatorname{ord}_n(f)=\min(p^n,\beta_2(H))$ and $\operatorname{ord}_{n-1}(f)=\min\big(p^{n-1},\min_s\beta_2(C_sH)\big)$ (Q2-results, Lemma 1). Take $H=\mathbb G_k\,x_1^{m_1}x_2^{m_2}$; then $\beta_2(H)\ge\beta_2(\mathbb G_k)+\beta(m_1)+\beta(m_2)$, with $\beta_2(\mathbb G_2)=30,80$ for $p=3,5$ (Q2-results), $\beta_2(\mathbb G_3)=120$ for $p=3$ (`3 0 124 0 3:1:0`) and $\beta_2(\mathbb G_1)=2p+1$.
 
 | $p$ | $n$ | $H$ | $\beta_2(H)$ | $\min_s\beta_2(C_sH)$ | $\operatorname{loss}_n(f)$ |
 |---|---|---|---|---|---|
@@ -89,20 +89,21 @@ For $H\in k[x_1,x_2]$ put $f=H^{1/p^n}$; then $\operatorname{ord}_n(f)=\min(p^n,
 | 5 | 3 | $\mathbb G_2x_1^{19}x_2^{18}$ | $126\ \ (\ge80+23+22)$ | $17$ | $8$ |
 | 3 | 4 | $\mathbb G_2x_1^{22}x_2^{13}$ | $82\ \ (\ge30+32+19)$ | $22$ | $5$ |
 | 3 | 4 | $\mathbb G_2x_1^{17}x_2^{17}$ | $81$ | $21$ | $6$ |
+| 3 | 5 | $\mathbb G_3x_1^{42}x_2^{41}$ | $\ge243\ \ (\ge120+62+61)$ | $70$ | $11$ |
 
 The fourth column is the computed value, with the additive lower bound in brackets where it already reaches $p^n$; the fifth column is computed (`scripts/loss_counterexample.py`, e.g. `5 0 127 19,18 2:1:0` and `5 1 26 19,18 2:1:0`). For the second row Proposition 2.2 gives independently $\min_s\beta_2(C_sH)\le\frac15\big(56.25+46.25\big)=20.5$ (level $1$, $z=(\epsilon,1+\eta)$). For $(p,n)=(7,2)$ the exhaustive method of `stage_vs_diagonal.py` gives $\dim K_{2,1}\cap V_2=1755$ and $\dim\{\operatorname{loss}_2\le i\}\cap V_2=1029,1365,1594,1722,1755$ for $i=0,\dots,4$: a $33$-dimensional space of classes has loss $4$, and $\Lambda_2(7,2)=4=\frac{p+1}2$ by Lemma 1 of Q2-results.
 
 **Consequences.**
 
-1. 2.1 fails for $(p,n)=(7,2),(5,3),(3,4)$, and at stage $2$ for all $p\ge7$.
-2. $I_n=\{f\in K_{n,1}:\operatorname{loss}_n(f)\le n\}$ is strictly smaller than $K_{n,1}$ at $(p,n)=(7,2)$, $(5,3)$, $(3,4)$ (losses $4,8,6$). So the second condition of (10) is not void from stage $2g-1$ on; for $p=3$ the first stage where it is not void is $n=4$ (it is void for $n\le3$ by $\Lambda_2(3)=2$, $\Lambda_3(3)=3$).
+1. 2.1 fails for $(p,n)=(7,2),(5,3),(3,4),(3,5)$, and at stage $2$ for all $p\ge7$.
+2. $I_n=\{f\in K_{n,1}:\operatorname{loss}_n(f)\le n\}$ is strictly smaller than $K_{n,1}$ at $(p,n)=(7,2)$, $(5,3)$, $(3,4)$, $(3,5)$ (losses $4,8,6,11$). So the second condition of (10) is not void from stage $2g-1$ on; for $p=3$ the first stage where it is not void is $n=4$ (it is void for $n\le3$ by $\Lambda_2(3)=2$, $\Lambda_3(3)=3$).
 3. The last bullet of 2.5 ("only the weights $L_1,\dots,L_{2g-1}$ contribute to $\operatorname{gr}_n$") loses its support.
 
 ## 4. The mechanism, and what is missing
 
 For $H=\mathbb G_k\cdot(\text{monomial})$ the loss is governed by the **jump** of the line product,
-$$\operatorname{jump}_k=\tfrac1p\beta_2(\mathbb G_k)-s_{k-1}(k),\qquad\operatorname{jump}_1=1+\tfrac1p,\quad\operatorname{jump}_2=p+1\ (p=3,5),$$
-since a monomial factor changes $\beta_2(H)$ and $p\min_s\beta_2(C_sH)$ by nearly the same amount (its own loss is $<2$ per variable, Q2 2.1) and may be chosen to bring $\beta_2(H)$ up to $p^n$ whenever $\beta_2(\mathbb G_k)\le p^n$. The table has losses $\operatorname{jump}_k$ plus the monomial contribution: $4$ at $p=3$, $k=2$ gives $5$–$6$; $6$ at $p=5$, $k=2$ gives $6$–$8$.
+$$\operatorname{jump}_k=\tfrac1p\beta_2(\mathbb G_k)-s_{k-1}(k),\qquad\operatorname{jump}_1=1+\tfrac1p,\quad\operatorname{jump}_2=p+1\ (p=3,5),\quad\operatorname{jump}_3=10\ (p=3),$$
+since a monomial factor changes $\beta_2(H)$ and $p\min_s\beta_2(C_sH)$ by nearly the same amount (its own loss is $<2$ per variable, Q2 2.1) and may be chosen to bring $\beta_2(H)$ up to $p^n$ whenever $\beta_2(\mathbb G_k)\le p^n$. The table has losses $\operatorname{jump}_k$ plus the monomial contribution: $4$ at $p=3$, $k=2$ gives $5$–$6$; $6$ at $p=5$, $k=2$ gives $6$–$8$; $10$ at $p=3$, $k=3$ gives $11$.
 
 **Proposition 4.1 (conditional).** Let $2\le k\le p-2$ and suppose $\beta_2(\mathbb G_k)\ge(k+1)p^k$. Then
 $$\Lambda_{k+1}(p,2)\ >\ \frac{p-2}{p-1}\,p^{k-1}-1 .$$
@@ -117,7 +118,7 @@ For $p=5$, $k=2$ the hypothesis holds ($80\ge75$) and the bound is $\Lambda_3(5,
 
 So the whole question of the growth of $\Lambda_n$ is reduced to:
 
-> **Missing lower bound.** $\beta_2(\mathbb G_k)\ge(k+1)p^k$ for $k\ge2$. Known: $k=1$ (Theorem 1.2, where $\beta_2=2p+1$); $k=2$, $p=3,5$ by computation ($3p^2+p$). The upper bound $\beta_2(\mathbb G_k)\le(k+1)p^k+p^{k-1}+\dots+1$ holds for $k\le p-1$ (Corollary 2.3).
+> **Missing lower bound.** $\beta_2(\mathbb G_k)\ge(k+1)p^k$ for $k\ge2$. Known: $k=1$ (Theorem 1.2, where $\beta_2=2p+1$); $k=2$, $p=3,5$ by computation ($3p^2+p$); $k=3$, $p=3$ by computation ($120=4p^3+p^2+p$). The upper bound $\beta_2(\mathbb G_k)\le(k+1)p^k+p^{k-1}+\dots+1$ holds for $k\le p-1$ (Corollary 2.3).
 
 **Route.** The proof of Theorem 1.2 uses the congruence $F_p\equiv Y^p-1$ modulo $\Phi_p(q)$ and its $p$-derivative. For $F_{p^k}=\prod_{b<p^k}(Y-q^b)$ one has the $k+1$ congruences $F_{p^k}\equiv(Y^{p^j}-1)^{p^{k-j}}$ modulo $\Phi_{p^j}(q)$, $0\le j\le k$, and $\Phi_{p^j}(q)\equiv x_1^{p^{j-1}(p-1)}$; the factor $x_1^{p^{k-1}}$ of $\mathbb G_k/F_{p^k}$ is what makes the interpolation denominators integral. The expected statement is that $\mathbb G_k$ lies in the ideal generated by the $u^{c(n_1)+c(n_2)}W_{n_1}W_{n_2}$ with $c(n_1)+c(n_2)\ge(k+1)p^k$, $c(n)=\sum_je_j(j+1)p^j$ the $u$-exponent of the leading coefficient of $W_n$. The step not done is the iterated ($k$-fold) $p$-derivative of these congruences, i.e. the analogue of the identity $p\tilde\Psi_1(q,q^c)=p(q-1)^p\delta([c]_q)$ for $\delta^j$, $j\le k$.
 
@@ -131,7 +132,7 @@ So the whole question of the growth of $\Lambda_n$ is reduced to:
 * The evaluation bound (Proposition 2.2) and the bound $s_i(k)\le p^i(i+1+\frac1{p-1})$ for $i\le\min(k,p-1)$ (Corollary 2.3).
 * Conditionally on $\beta_2(\mathbb G_k)\ge(k+1)p^k$: $\Lambda_{k+1}(p,2)>\frac{p-2}{p-1}p^{k-1}-1$ for $2\le k\le p-2$ (Proposition 4.1).
 
-**Computed.** The table of §3: losses $8$ at $(p,n)=(5,3)$ and $6$ at $(3,4)$; hence $I_n\ne K_{n,1}$ there.
+**Computed.** The table of §3: losses $8$ at $(p,n)=(5,3)$, $6$ at $(3,4)$ and $11$ at $(3,5)$; hence $I_n\ne K_{n,1}$ there. $\beta_2(\mathbb G_3)=120$ for $p=3$, so the values $2p+1$, $3p^2+p$, $4p^3+p^2+p$ of $\beta_2(\mathbb G_k)$, $k=1,2,3$, are within $2$ of $p^k(k+1+\frac1{p-1})$, the bound of Corollary 2.3 ($k\le p-1$).
 
 **Replacement for 2.1 (conjectural).** $\Lambda_2(p,2)=\frac{p+1}2$ for odd $p$ (true for $p=3,5,7$), and $\Lambda_n(p,2)\to\infty$ as $n\to\infty$ for every $p\ge3$, of the order of $p^{n-1}/n$. For $g=2$ and $p\ge5$: $I_n\ne K_{n,1}$ for all $n\ge2$.
 
