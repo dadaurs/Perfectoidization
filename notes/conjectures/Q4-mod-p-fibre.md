@@ -57,5 +57,5 @@ The initial forms should lie in the ideal of the union of the $\mathbf F_p$-rati
 
 ## Log
 
-* **Dead end.** The guess $\operatorname{codim}\mathcal R\cap V_N=\binom{p+1}2^N$ (true for $N\le2$, $p$ odd) fails: for $p=2$ the codimensions are $3,9,30,96,318$, and 4.4 predicts $240\ne216$ for $(3,3)$ (computation pending).
+* **Dead end.** The guess $\operatorname{codim}\mathcal R\cap V_N=\binom{p+1}2^N$ (true for $N\le2$, $p$ odd) fails: for $p=2$ the codimensions are $3,9,30,96,318$, and for $(3,3)$ it is $240\ne216$, as 4.4 predicts. For $(3,3)$ both Hilbert functions agree with 4.4 as well: $V_3/M$ has $h=(1,\dots,12,12,12,12,8,8,4,4)$ and $V_3/\mathcal R$ has $h=(1,\dots,15,12^{8},8,8,4,4)$, which brings the count to 20 cases.
 * **Dead end.** $\{w\ge c_n\}$ with $c_n=1-1/p+1/p^n$ is not the Frobenius stage $K_{n,1}$: for $(p,N)=(3,2)$, $\dim\{w\ge c_2\}\cap V_2=58$ but $\dim K_{2,1}\cap V_2=56$. Only $K_{n,1}\subseteq\{w\ge c_n\}$ holds (functoriality along $\iota_a$).
