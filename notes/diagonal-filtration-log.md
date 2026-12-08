@@ -51,3 +51,10 @@ Source: *Functions on Tate modules and their perfectizations* (project PDF), §9
 * **Result (sketch complete):** for $\mu^2$ every monomial of degree $>1$ lies in $J/pJ$, by the semiperfectoid tower over $\{a\cdot t\in\mathbf Z_p^\times\}$; $J/pJ\not\subseteq I_1$.
 * **Refuted:** $I_n=K_{n,1}$ for all $n$ ($\mu^2$, $p=5$, $n=2$: $435$ against $451$); $K_{n,1}=\{w\ge c_n\}$; $\operatorname{codim}\mathcal R\cap V_N=\binom{p+1}2^N$.
 * **Open:** whether $x_1^{(p-1)/p}x_2^{1/p}$ lifts to $J$ (dichotomy 3.3 of Q3).
+
+### 2026-12-08 (Q1 proofs)
+
+* [Q1-proofs.md](conjectures/Q1-proofs.md): presentation $R=P_0/(T_i-pf_i)$ and envelope chart for **every** $G$; $\operatorname{ord}_1=\min(p,v_{\mathfrak a})$, so $I_1=\mathfrak a^p$ with $\mathfrak a$-adic pieces $T^j$ of the Frobenius untwist of $\omega\otimes A$.
+* $n=2$ for every $G$: $I_2=K_{2,1}\cap\mathfrak a^{p-2}$; symbols are $\mathfrak a$-adic symbols in $T^{p-i}(\omega)$, conjugate degree $p-i$.
+* **Every one-dimensional $G$:** $\overline{[x]/p}=-x^{1/q}\cdot$unit, so the Lubin–Tate computation applies: $I_n=x^{1-1/q+1/(qp^{n-1})}A$ and $\operatorname{gr}_n\cong F^{n-1}_*(\operatorname{Ann}(\mathfrak p^{p-1})\otimes\Gamma^{p-1}\omega)$.
+* Correction: $\operatorname{gr}_n$ contains the tail $K_{n-1,1}/I_{n-1}$ (weights $L_n,L_{n+1},\dots$ of (8)). Blocked: homogeneity of $w_{i,k}$, $k\ge3$ (Sen grading).

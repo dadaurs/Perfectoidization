@@ -61,3 +61,109 @@ This lies in $\operatorname{Fil}_{j_0}$, and its class in $\operatorname{gr}_{j_
 (4) A change of lift $z\mapsto z+ub$ changes $z^p/u^p$ by $b^p$, which lies in $\operatorname{Fil}_0$ modulo $u$ by Lemma 0.2(3). The formula for $Y$ in (1) with $j_0=p$ gives $\sigma_1(x)=\sum_{|\nu(\lambda)|=p}c_\lambda^p x^{\pi(\lambda)}\bar w^{\nu(\lambda)}$, which vanishes iff $x\in\mathfrak a^{p+1}$, and equals the image of $\sum c_\lambda x^{\pi(\lambda)/p}\xi^{\nu(\lambda)}\in T^p(N)$ under (3). Since $x^{\pi}$, $\pi\in\Lambda^g$, is a $k$-basis of $A$, the image is $A\cdot\{\bar w^\nu\}=T^p_A(\omega\otimes A)$. $\square$
 
 So $\operatorname{gr}_1$ is a function of the cotangent complex: it is $\mathfrak a^p$, whose associated graded is $\bigoplus_{j\ge p}T^j$ of the Frobenius untwist of $\omega\otimes A$, and its leading piece is $F_*T^p(\omega\otimes A)$ inside $\operatorname{gr}_p$ of the Hodge–Tate cohomology.
+
+## 2. Symbol maps for $n\ge2$ (Proposition 1.2)
+
+For $n\ge2$ and $0\le i\le p^{n-1}$ put $K_n^{(i)}=\{x\in K_{n,1}:\operatorname{ord}_{n-1}(x)\ge p^{n-1}-i\}$. Thus $K_n^{(0)}=K_{n-1,1}$, $K_n^{(n)}=I_n$, and $K_n^{(i)}\smallsetminus K_n^{(i-1)}$ is the set of $x\in K_{n,1}$ of loss exactly $i$. Let
+$$\bar N_j=\operatorname{im}\big(\{y\in B:y^p\in u^jB\}\to B/u\big),$$
+the image of the reduced Nygaard step $N_j/p$ (§9.5 of the paper) in the Hodge–Tate cohomology $B/u=\bar\Delta_R/p$.
+
+**Proposition 2.1.** For $n\ge2$ and $1\le i\le p^{n-1}$ the map
+$$\sigma_{n,i}\colon K_n^{(i)}/K_n^{(i-1)}\longrightarrow B/u,\qquad x\longmapsto z^{p^{n-1}}/u^{\,p^{n-1}-i}\bmod u,$$
+is well defined (independent of the lift $z$), additive, injective, and $F^{n-1}$-semilinear: $\sigma_{n,i}(ax)=F^{n-1}(a)\,\sigma_{n,i}(x)$. Its image lies in $\bar N_{pi}$.
+
+*Proof.* By definition $z^{p^{n-1}}\in u^{p^{n-1}-i}B$. Replacing $z$ by $z+ub$ adds $u^{p^{n-1}}b^{p^{n-1}}$, which becomes $u^ib^{p^{n-1}}\in uB$ after division, as $i\ge1$; $u$ is regular, so division is unambiguous. Additivity and semilinearity follow from $(z+z')^{p^{n-1}}=z^{p^{n-1}}+z'^{p^{n-1}}$ and $(\tilde az)^{p^{n-1}}=\tilde a^{p^{n-1}}z^{p^{n-1}}$, where $\tilde a^{p^{n-1}}\bmod u$ is the Hodge–Tate image of $a^{p^{n-1}}$. The kernel consists of the $x$ with $z^{p^{n-1}}\in u^{p^{n-1}-i+1}B$, i.e. $K_n^{(i-1)}$. Finally $y=z^{p^{n-1}}/u^{p^{n-1}-i}$ satisfies $y^p=z^{p^n}/u^{p^n-pi}\in u^{pi}B$ because $x\in K_{n,1}$. $\square$
+
+**Remark 2.2 (Hodge level).** Under the de Rham comparison, reduced modulo $p$ and composed with $b\mapsto b\otimes1\in\varphi^*B/u$, the Nygaard step $N_j/p$ maps into $H_j=\operatorname{Fil}^j_{\rm Hod}D_{\rm cris}$ [BL, Cor. 5.2.8]; this is the argument of the proof of Prop. 9.4 in the paper. Hence $\operatorname{im}\sigma_{n,i}\subseteq F^{n-1}_*H_{pi}$ after this identification. This is the precise sense of "Hodge–Tate cohomology mod $p$ of Hodge level $pi$". It is not sharp: for monomials of $\mu^g$ the sharp condition is the one recorded at the end of [Q1](Q1-cotangent-complex.md).
+
+**Remark 2.3 (the full filtration of $\operatorname{gr}_n$; correction to Q1).** By Lemma 1.1 of the graded-pieces note, $I_{n-1}\subseteq K_{n-1,1}\subseteq I_n$. So $\operatorname{gr}_n=I_n/I_{n-1}$ contains the *tail* $K_{n-1,1}/I_{n-1}$, which Q1, 1.2 omitted. For $n\ge3$ it is filtered by the loss at stage $n-1$: with $K_{n-1}^{(m)}$ as above (for $n-1$), $K_{n-1}^{(n-1)}=I_{n-1}$ and $K_{n-1}^{(p^{n-2})}=K_{n-1,1}$, and the pieces $K_{n-1}^{(m)}/K_{n-1}^{(m-1)}$, $m\ge n$, embed by $\sigma_{n-1,m}$ into $F^{n-2}_*\bar N_{pm}$. Altogether $\operatorname{gr}_n$ has the filtration
+$$0\subseteq\underbrace{K^{(n)}_{n-1}/I_{n-1}\subseteq K^{(n+1)}_{n-1}/I_{n-1}\subseteq\cdots\subseteq K_{n-1,1}/I_{n-1}}_{\text{stage }n-1,\ \text{loss }m\ge n}\ \subseteq\ \underbrace{K_n^{(1)}/I_{n-1}\subseteq\cdots\subseteq K_n^{(n)}/I_{n-1}}_{\text{stage }n,\ \text{loss }i\le n}=\operatorname{gr}_n,$$
+each step embedding Frobenius-semilinearly into $\bar N_{pm}$, resp. $\bar N_{pi}$. The tail is nonzero in general: for $\mu^2$, $p=5$, it is $16$-dimensional in level $2$ at $n=3$ ($451-435$, Q2 data). Under the bounded-loss conjecture (Q2, 2.1) the tail vanishes for $n\ge2g$ and only $i\le2g-1$ occur; for $n=2$ the tail is $K_{1,1}/I_1=0$ by Theorem 1.1.
+
+**Theorem 2.4 (the second piece, every $G$).** For $0\le i\le p$, $K_2^{(i)}=K_{2,1}\cap\mathfrak a^{p-i}$. Hence
+$$I_2=K_{2,1}\cap\mathfrak a^{p-2},\qquad\operatorname{gr}_2=(K_{2,1}\cap\mathfrak a^{p-2})/\mathfrak a^p,$$
+and the symbol filtration of $\operatorname{gr}_2$ is the $\mathfrak a$-adic one: $0\subseteq(K_{2,1}\cap\mathfrak a^{p-1})/\mathfrak a^p\subseteq\operatorname{gr}_2$. For $i=1,2$ the symbol $\sigma_{2,i}$ is the restriction to $K_{2,1}\cap\mathfrak a^{p-i}$ of the $\mathfrak a$-adic symbol
+$$\mathfrak a^{p-i}\to\mathfrak a^{p-i}/\mathfrak a^{p-i+1}=T^{p-i}(N)\xrightarrow{1.1(3)}T^{p-i}_A(\omega\otimes A)\subset\operatorname{gr}^{\rm conj}_{p-i},$$
+and its values lie in $\operatorname{Fil}_{p-i}$ with nonzero image in $\operatorname{gr}_{p-i}$. In particular every symbol at $n=2$ has conjugate degree exactly $j=p-i$ (so $i+j=p$), and lies in the truncated symmetric power $A\otimes T^{p-i}(\omega)$.
+
+*Proof.* By Theorem 1.1(1), $\operatorname{ord}_1(x)\ge p-i$ iff $v_{\mathfrak a}(x)\ge p-i$. The symbol is $Y\bmod u$ in the proof of Theorem 1.1(1) with $j_0=p-i$, namely $\sum_{|\nu(\lambda)|=p-i}c_\lambda^px^{\pi(\lambda)}\bar w^{\nu(\lambda)}$, whose class in $\operatorname{gr}_{p-i}$ is nonzero. $\square$
+
+So at $n=2$ the only input beyond $\omega$ is the ideal $K_{2,1}$; for $\mu^g$ it is given by the $\beta$-formula, and for $g=1$, $K_{2,1}\cap\mathfrak a^{p-2}=K_{2,1}$ (Theorem 4.1).
+
+## 3. Comparison with the weight filtration (Conjecture 1.3, corrected)
+
+**Proposition 3.1 (indices and Hodge levels).** For $n\ge2$ the steps of the filtration of Remark 2.3, in order, are indexed by
+$$(\text{stage }n-1,\ m=n),\ (n-1,\ m=n+1),\ \dots\ ;\quad(\text{stage }n,\ i=1),\ \dots,\ (n,\ i=n),$$
+the step of index $m$ resp. $i$ embedding into a Frobenius twist of $\bar N_{pm}\to H_{pm}$ resp. $\bar N_{pi}\to H_{pi}$. This is the list (8)
+$$L_n,L_{n+1},\dots\ \ D_{\rm cris}[-2],\ L_1,\dots,L_n,\qquad H^0(L_j\otimes^L\mathbf F_p)=H_{pj},$$
+term by term and in the same order: the first block comes from $G_{n-1}/W_{p(n-1)}G_{n-1}$ (stage $n-1$, weights $pm>p(n-1)$), the second from $W_{pn}G_n$ (stage $n$, weights $pi\le pn$), and $D_{\rm cris}[-2]$ has no $H^0$ modulo $p$.
+
+*Proof.* Remark 2.3, Proposition 2.1 and Remark 2.2 for the left side; the proof of Prop. 9.2 for the right side. $\square$
+
+**Conjecture 3.2 (replaces 1.3).** Under $\operatorname{gr}_n\hookrightarrow H^0(Q_n\otimes^L\mathbf F_p)$ the filtration of Remark 2.3 is induced by the weight filtration (8), and $\sigma_{n-1,m}$, $\sigma_{n,i}$ are the induced maps to $H^0(L_m\otimes^L\mathbf F_p)=H_{pm}$, $H^0(L_i\otimes^L\mathbf F_p)=H_{pi}$.
+
+The statement of Q1, 1.3 that "the infinite tail $L_n,L_{n+1},\dots$ contributes nothing" is **false** whenever $K_{n-1,1}\ne I_{n-1}$ (e.g. $\mu^2$, $p=5$, $n=3$). What is missing for 3.2 is the weight filtration written on the chart complex (9): the identification of $W$ on $N_a/t_{n-2}N_a$ and $N_b/t_{n-1}N_b$ with the $d$-adic order of $z^{p^{n-2}}$, resp. $z^{p^{n-1}}$.
+
+## 4. One-dimensional $G$ (Conjecture 1.5)
+
+Let $g=1$, $h=\operatorname{ht}G$, $q=p^h$, and let $\mathfrak p\subset A$ be the ideal of $pT_pG_k\subset T_pG_k$, i.e. of the fibre over $0$ of $T_pG\to G[p]$.
+
+**Lemma 4.1 (the Bockstein of the coordinate).** There are coordinates as in (7) with $\mathfrak p=(x^{1/q})$, and in them $\bar r=\overline{[x]/p}=-x^{1/q}\varepsilon$ with $\varepsilon\in k[x^{1/q}]^\times$.
+
+*Proof.* Choose a coordinate $Y$ on $G$. Then $[p](Y)=pY+\sum_{m\ge2}a_mY^m$ and, $G$ having height $h$, $[p](Y)\equiv\psi(Y^q)\pmod p$ with $\psi\in k[[Y]]$, $\psi(0)=0$, $\psi'(0)\ne0$; also $[p^j](Y)\equiv(\text{unit})\cdot Y^{q^j}$. Let $Y_j\in R$ be the image of $Y$ at level $j$, so $Y_j=[p](Y_{j+1})$, $Y_0=0$, and $A=\operatorname{colim}_jk[[Y_j]]/(Y_j^{q^j})$ with $Y_j=\psi(Y_{j+1}^q)$. Define $h_0=\mathrm{id}$ and $h_{j+1}=(h_j\circ\psi)^{(1/q)}$ (inverse $q$-Frobenius on coefficients; $k$ is perfect). Then $X_j=h_j(Y_j)$ satisfy $X_{j+1}^q=h_{j+1}^{(q)}(Y_{j+1}^q)=h_j(Y_j)=X_j$ and $X_0=0$, so $x^{1/q^j}:=X_j$ are coordinates as in (7), and $\mathfrak p=(Y_1)=(X_1)=(x^{1/q})$ because $h_1(Y)=Y\cdot(\text{unit})$.
+
+Let $H\in W(k)[[Y]]$ lift $h_1$. Since $[x^{1/q}]\equiv H(Y_1)\pmod p$, $[x]=[x^{1/q}]^q\equiv H(Y_1)^q\pmod{p^{h+1}}$. Modulo $p$, $h_1(Y)^q=h_1^{(q)}(Y^q)=\psi(Y^q)\equiv[p](Y)$, so $D(Y):=(H(Y)^q-[p](Y))/p\in W(k)[[Y]]$. As $[p](Y_1)=0$ in $R$, $[x]\equiv pD(Y_1)\pmod{p^2}$ and $\bar r=\bar D(Y_1)$. Now $H(Y)^q$ has order $q\ge2$ and $[p](Y)$ has linear term $pY$, so $\bar D(Y)=-Y+O(Y^2)$, and $\bar r=-Y_1\cdot(\text{unit})=-x^{1/q}\varepsilon$; since $x=0$ in $A$ we may truncate $\varepsilon$ to a polynomial in $x^{1/q}$ with $\varepsilon(0)\ne0$. $\square$
+
+**Theorem 4.2.** Let $G$ be any connected one-dimensional $p$-divisible group over $W(k)$, $p$ odd. Then $I_1=0$ and for $n\ge2$
+$$I_n=K_{n,1}=x^{c_n}A,\qquad c_n=1-\frac1q+\frac1{qp^{n-1}},$$
+every $x\in I_n\smallsetminus I_{n-1}$ has loss $1$, and
+$$\sigma_{n,1}\colon\operatorname{gr}_n\xrightarrow{\ \sim\ }F^{n-1}_*\Big(\operatorname{Ann}_A(\mathfrak p^{p-1})\cdot\bar w^{\,p-1}\Big)\cong F^{n-1}_*\Big(\operatorname{Ann}_A(\mathfrak p^{p-1})\otimes_A\Gamma^{p-1}_A(\omega\otimes A)\Big),$$
+an $F^{n-1}$-semilinear isomorphism onto a submodule of $\operatorname{Fil}_{p-1}\subset B/u$ that maps isomorphically to $\operatorname{gr}^{\rm conj}_{p-1}$. As an $A$-module, $\operatorname{gr}_n$ is free of rank one over $A/(x^{(p-1)/(qp^{n-1})})=A/F^{-(n-1)}(\mathfrak p^{p-1})$, generated by $x^{c_n}$, and
+$$\sigma_{n,1}(x^\lambda)=\pm\,\eta_\lambda\,x^{\gamma(\lambda)}\,\bar w^{\,p-1},\qquad\gamma(\lambda)=p^{n-1}\big(\lambda-1+\tfrac1q\big)+1-\tfrac pq\in\big[1-\tfrac{p-1}q,1\big),$$
+for $\lambda\in[c_n,c_{n-1})$, with $\eta_\lambda$ a unit of $k[x^{1/q}]$.
+
+*Proof.* By Lemmas 0.1 and 4.1 we may take $\bar f=-T^{1/q}\varepsilon$, $\varepsilon=\varepsilon(T^{1/q})$ a polynomial with $\varepsilon(0)\ne0$. It is a unit of $B$: $T^{1/q}$ is nilpotent modulo $u$ (as $T=uw$) and $B$ is $u$-complete. Lemma 0.2(1) gives, with $v=w_{1}$ and $r=q/p$,
+$$w^p=u^pv-T^{p/q}\varepsilon^p,\qquad w^q=-\varepsilon^q\,uw+u^qv^{r}.$$
+These are the relations of [the Lubin–Tate note](../lubin-tate-diagonal-ideals.md) (the case $\varepsilon=1$), with $T^{1/r}=\varepsilon^{-p}(u^pv-w^p)$ and the coefficient $-1$ of $uw$ replaced by $-\varepsilon^q$. Every step there survives the insertion of these $u$-free units:
+
+* the induction $w^{1+(q-1)a}\equiv(-\varepsilon^q)^au^aw\pmod{u^{a+1}\mathfrak b}$, $\mathfrak b=(w,u^{q-2}v^r)$, is unchanged;
+* in $T^e=u^MT^\rho w^M\varepsilon^{-pb}(u^pv-w^p)^b$ the candidate leading term is $\pm(\text{unit})\,u^{L(e)}T^\rho w^s$ and the other terms have larger order, by the same estimates;
+* in the crystalline test prism $(D,(p))$ of that note, $w\mapsto-z-U^{1/q}\varepsilon(U^{1/q})$, so the image of a candidate leading coefficient has $z^{s_0}$-coefficient $(\text{unit of }k[U^{1/q}])\cdot U^{\rho+c/r}$ with $\rho+c/r<1$. Distinct lowest exponents give triangularity, hence independence.
+
+Therefore $\operatorname{ord}_u(T^e)=L(e)$ and the order of a finite sum is the minimum over its monomials, as in the Lubin–Tate note, and the two tests of (10) are the computation there verbatim: $I_1=0$, $I_n=K_{n,1}=x^{c_n}A$ for $n\ge2$, and $L(p^{n-1}\lambda)=p^{n-1}-1$ for $\lambda\in[c_n,c_{n-1})$. So every element of $K_{n,1}\smallsetminus K_{n-1,1}$ has loss exactly $1$.
+
+For the symbol, let $\lambda\in[c_n,c_{n-1})$ and $e=p^{n-1}\lambda$. Then $\lfloor re\rfloor=(q-1)p^{n-2}$, $L(e)=p^{n-1}-1$, $s=q-1$ and $\rho=p^{n-1}(\lambda-1+\frac1q)\in[\frac1q,\frac pq)$. So $\sigma_{n,1}(x^\lambda)=\pm(\text{unit})\,x^\rho\bar w^{\,q-1}$, and modulo $u$
+$$\bar w^{\,q-1}=\bar w^{\,p-1}(\bar w^{\,p})^{r-1}=\bar w^{\,p-1}\big(-x^{p/q}\varepsilon^p\big)^{r-1}=\pm\varepsilon^{q-p}x^{1-p/q}\bar w^{\,p-1},$$
+which gives the formula with $\gamma(\lambda)=\rho+1-p/q$. The map $\lambda\mapsto\gamma(\lambda)$ is an increasing bijection $[c_n,c_{n-1})\cap\mathbf Z[1/p]\to[1-\frac{p-1}q,1)\cap\mathbf Z[1/p]$. The image of $\sigma_{n,1}$ is an $A$-submodule (as $F^{n-1}_A$ is onto). It contains $\sigma_{n,1}(x^{c_n})=\pm(\text{unit})\,x^{1-(p-1)/q}\bar w^{p-1}$, hence $x^{1-(p-1)/q}A\cdot\bar w^{p-1}=\operatorname{Ann}_A(\mathfrak p^{p-1})\,\bar w^{p-1}$. It is contained in it because all $\gamma(\lambda)\ge1-\frac{p-1}q$. Injectivity is Proposition 2.1. Since $\bar w^{p-1}=(p-1)!\,\bar w^{[p-1]}$ is a basis of $\operatorname{gr}_{p-1}=\Gamma^{p-1}_A(\omega\otimes A)$, $a\bar w^{p-1}\in\operatorname{Fil}_{p-2}$ only for $a=0$. The module structure follows from $c_{n-1}-c_n=\frac{p-1}{qp^{n-1}}$ (and $x^{c_1}=x=0$), and $F^{-(n-1)}(\mathfrak p^{p-1})=(x^{(p-1)/(qp^{n-1})})$. $\square$
+
+Thus for $g=1$ the graded pieces are a function of the cotangent complex ($\Gamma^{p-1}$ of the rank-one module $\omega$) and of the height (through $\mathfrak p$), and of nothing else: the unit $\varepsilon$, which depends on $G$, disappears from the answer.
+
+## 5. The Sen congruence (Conjecture 1.4)
+
+**Proved cases.** (a) $n=2$, every $G$: Theorem 2.4 gives $j=p-i$ exactly. (b) $g=1$, every $n$: Theorem 4.2 gives $i=1$, $j=p-1$. (c) Monomials of $\mu^g$: Q1, 1.4.
+
+**Grading.** $B[1/u]$ is the $u$-adic completion of $P((u))$, where $P=\bigcap_kB^{p^k}$ is the perfect part ($T^\alpha\in P$; $P$ is $u$-free because a $p^k$-th power has $u$-exponents divisible by $p^k$). Grade $B[1/u]$ by $u$-degree modulo $p$, $P$ in degree $0$; equivalently by the derivation $\Theta=u\,\partial_u$, which satisfies $\Theta^p=\Theta$. Every $p$-th power is homogeneous of degree $0$.
+
+**Lemma 5.1.** Suppose every $w_{i,k}$ is homogeneous ($w_{i,0}$ has degree $-1$ since $T_i=uw_i$). Then $B=\bigoplus_{e\in\mathbf Z/p}B_e$, $\operatorname{gr}^{\rm conj}_j(B/u)$ is concentrated in degree $-j$, and Conjecture 1.4 holds: $\sigma_{n,i}(x)$ lies in $(B/u)_{i}$, whose conjugate graded is $\bigoplus_{j\equiv-i}\operatorname{gr}_j$.
+
+*Proof.* $B$ is the $u$-adic closure of the $k[[u]]$-span of the products $T^\rho\prod w_{i,k}^{e_{ik}}$ (the envelope is topologically generated by the $\delta^k(F_i/E)$), all homogeneous; taking homogeneous components commutes with $u$-adic limits, so $B$ is graded and so is $B/u$. The class of $\prod w_{i,k}^{e_{ik}}$ in $\operatorname{gr}^{\rm conj}$ has conjugate degree $\sum e_{ik}p^k$ (digit basis, as in §3 of the graded-pieces note) and degree $-\sum_ie_{i0}\equiv-\sum e_{ik}p^k$ provided $w_{i,k}$, $k\ge1$, has degree $0$; this is forced, since $w_{i,k}=(w_{i,k-1}^p-c_{i,k-1})/u^{p^k}$ (Lemma 5.2) and $p$-th powers have degree $0$. Finally $y=z^{p^{n-1}}/u^{p^{n-1}-i}$ is homogeneous of degree $i-p^{n-1}\equiv i$ because $z^{p^{n-1}}\in P$. $\square$
+
+**Lemma 5.2 (homogeneity), partial.** For every $G$ and every $i$: $w_{i,0}$, $w_{i,1}$, $w_{i,2}$ are homogeneous (of degrees $-1,0,0$).
+
+*Proof.* Applying $\delta$ to $\varphi^k(E)\,\delta^k(F/E)=G_k$, with $G_0=F$ and $G_{k+1}=\delta(G_k)-\varphi^k(\delta E)\,\delta^k(F/E)^p$, gives in $B$
+$$w_{k}^p=u^{p^{k+1}}w_{k+1}+c_k,\qquad c_k=-\delta(G_k)\bmod p .$$
+So $w_{k+1}$ is homogeneous iff $c_k$ has degree $0$. $c_0=-\delta(F)=\bar f^p$ is $u$-free. Using $\delta(E)\equiv-1+pu^{p-1}\pmod{p^2}$, $\delta(a+pb)\equiv\delta(a)+b^p$ and $\delta(y^p)\equiv0\pmod p$,
+$$c_1=-\delta^2(F)+\sum_{m=1}^{p-1}\tfrac1p\tbinom pm\,\delta(F)^m\,w_0^{p(p-m)}+u^{p(p-1)}w_0^{p^2}\pmod p .$$
+Here $\delta^m(F)\in P_0$ is $u$-free and the last term has degree $p(p-1)-p^2\equiv0$. $\square$
+
+**Blocked step (precise).** Lemma 5.2 for $k\ge3$: show $c_k=-\delta(G_k)\bmod p$ has $u$-degree $\equiv0\pmod p$. The difficulty: $c_k$ depends on $\delta(E)$ modulo $p^{k+1}$, and $\delta(E)=-1+\sum_{m=1}^{p}(-1)^{m+1}\binom pm p^{m-1}u^{p-m}$ contains $u^{p-m}$ (degree $-m$) with coefficient of valuation $m$ for $m<p$ and $p-1$ for $m=p$; no integral grading of $\mathfrak S$ makes $E=u-p$ homogeneous and is compatible with $\delta$. A conceptual route would be a $\mu_p$-action on $\Delta_{R/\mathfrak S}/p$ lifting $u\mapsto\zeta u$ (e.g. from the automorphism $u\mapsto(1+\epsilon)u$ of the $\delta$-ring $\mathfrak S[\epsilon]/\epsilon^2$, $\delta(\epsilon)=\epsilon$, which moves $E$ to $E+\epsilon u\equiv(1+\epsilon)u\pmod p$), if $\Delta_{R/A}/p$ only depends on $(A/p,IA/p,R/p)$.
+
+**Evidence.** For $\mu_{p^\infty}$, $w_1,w_2,w_3$ ($p=3$) and $w_1,w_2$ ($p=5$), computed exactly by `scripts/mu_envelope.py`, have only $u$-exponents $\equiv0\pmod p$ ([`scripts/sen_grading.py`](../../scripts/sen_grading.py)).
+
+## 6. Log
+
+* **Proved.** Theorem 1.1 (first piece; $\operatorname{ord}_1=\min(p,v_{\mathfrak a})$, which reproves Prop. 9.4 from the chart). Proposition 2.1 (symbol maps). Theorem 2.4 ($n=2$ for every $G$: $I_2=K_{2,1}\cap\mathfrak a^{p-2}$, symbols are $\mathfrak a$-adic symbols in $T^{p-i}(\omega)$). Lemma 4.1 and Theorem 4.2 (every one-dimensional $G$; this was Conjecture 1.5, previously known for $\mu_{p^\infty}$ and $[p](Y)=pY+Y^q$). Sen congruence for $n=2$ and for $g=1$.
+* **Corrected.** Q1, 1.2/1.3 omitted the tail $K_{n-1,1}/I_{n-1}\subseteq\operatorname{gr}_n$, which carries the weights $L_n,L_{n+1},\dots$ of (8) and is nonzero for $\mu^2$, $p=5$, $n=3$. With it, the steps match (8) in index, Hodge level and order (Proposition 3.1). The bound "$\le\min(n,2g-1)$ steps" should read: at most $2g-1$ steps of each of the two kinds, conditionally on bounded loss (Q2, 2.1).
+* **Corrected.** The top symbol $z^p/u^p$ at $n=1$ (and any symbol with $i=0$) is only defined modulo $(B/u)^p\subseteq\operatorname{Fil}_0$ (Lemma 0.2(3)); Q1, 1.1 asserted it modulo $u$.
+* **Blocked.** Lemma 5.2 for $k\ge3$ (homogeneity of $w_{i,3}$; stated precisely in §5). Its full form gives Conjecture 1.4 for all $n$ via Lemma 5.1.
+* **Open.** Conjecture 3.2: needs $W$ written on the chart complex (9). Conjecture 1.6 for $n\ge3$: needs $K_{n,1}$ beyond monomials.

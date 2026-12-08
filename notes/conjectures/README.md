@@ -4,7 +4,7 @@ One file per question. Each file separates statements with proof sketches from c
 
 | File | Question | Main statements |
 |---|---|---|
-| [Q1-cotangent-complex.md](Q1-cotangent-complex.md) | graded pieces as a function of the cotangent complex | $\operatorname{gr}_1$ via truncated symmetric powers of $\omega$; symbol maps into Hodge–Tate cohomology; Sen congruence $j\equiv-i$; complete answer for $g=1$ |
+| [Q1-cotangent-complex.md](Q1-cotangent-complex.md), proofs in [Q1-proofs.md](Q1-proofs.md) | graded pieces as a function of the cotangent complex | $\operatorname{gr}_1$ via truncated symmetric powers of $\omega$; symbol maps into Hodge–Tate cohomology; Sen congruence $j\equiv-i$; complete answer for $g=1$ |
 | [Q2-stages-and-vanishing.md](Q2-stages-and-vanishing.md) | vanishing at some stages | bounded loss $\le2g-1$, hence $I_n=K_{n,1}$ for $n\ge2g-1$; $I_2\subsetneq K_{2,1}$ for $\mu^2$, $p=5$; no global vanishing for $n\ge2$ |
 | [Q3-katz-kernel.md](Q3-katz-kernel.md) | non-injectivity of Katz seen directly for $\dim G\ge2$ | branch lower bound $\mathfrak L\subseteq J/pJ$; all monomials of degree $>1$ lift to $J$; conjecture $J/pJ=\{w>1\}$ |
 | [Q4-mod-p-fibre.md](Q4-mod-p-fibre.md) | combinatorial description of the mod $p$ fibre | line criterion $M=\{w>1-1/p\}$; Dickson–line conjecture and Hilbert function of $A/M$ |
