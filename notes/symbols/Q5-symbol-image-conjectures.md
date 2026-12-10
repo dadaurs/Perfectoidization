@@ -162,16 +162,17 @@ General pairs with `python scripts/symbols/excess_pairs.py p g i m m'` ($j=pi$),
 |---|---|---|---|
 | $(3,2)$ | 3 | $(2,5)$, $(8,11)$, $(5,14)$, $(11,17)$ | $24$, $42$, $24$, $42$ |
 | $(3,2)$ | 6 | $(1,4)$, $(4,7)$, $(7,10)$, $(4,10)$, $(7,13)$, $(10,16)$ | $5$, $14$, $14$, $14$, $23$, $32$ |
-| $(3,2)$ | 9 | $(3,6)$, $(6,9)$, $(6,12)$ | $10$, $10$, $10$ |
+| $(3,2)$ | 9 | $(3,6)$, $(6,9)$, $(6,12)$, $(9,15)$ | $10$, $10$, $10$, $37$ |
+| $(3,2)$ | 12 | $(5,8)$, $(8,11)$, $(8,14)$ | $0$, $15$, $15$ |
 | $(5,2)$ | 5 | $(4,9)$, $(11,16)$ | $120$, $111$ |
 | $(5,2)$ | 10 | $(3,8)$, $(6,11)$, $(8,13)$ | $65$, $89$, $90$ |
 | $(5,2)$ | 15 | $(2,7)$ | $16$ |
 | $(3,3)$ | 3 | $(2,5)$, $(5,8)$ | $156$, $237$ |
 | $(3,3)$ | 6 | $(1,4)$, $(4,7)$, $(7,10)$ | $42$, $204$, $204$ |
 
-All 24 general pairs and all 14 stage pairs pass. The pairs $(7,10)$ for $(p,g)=(3,2)$ and $(3,3)$ and $(11,16)$ for $(5,2)$ are ones with $\Sigma_m\not\subseteq\Sigma_{m'}$ (the intersections $\Sigma'_m\cap\Sigma'_{m'}$ have dimension $27<36$, $243<324$ and $125<150$), so the identity is tested where it is not a statement about an inclusion. The Lubin–Tate dual engine (exact modulo $u^{p^2}$) cannot reach $j>p$ beyond $n=2$, so there is no evidence outside $\mu^g$ and $g=1$.
+All 28 general pairs and all 14 stage pairs pass. The pairs $(7,10)$ for $(p,g)=(3,2)$ and $(3,3)$ and $(11,16)$ for $(5,2)$ are ones with $\Sigma_m\not\subseteq\Sigma_{m'}$ (the intersections $\Sigma'_m\cap\Sigma'_{m'}$ have dimension $27<36$, $243<324$ and $125<150$), so the identity is tested where it is not a statement about an inclusion. The Lubin–Tate dual engine (exact modulo $u^{p^2}$) cannot reach $j>p$ beyond $n=2$, so there is no evidence outside $\mu^g$ and $g=1$.
 
-**Refutation.** One pair $m\equiv m'$, one $j>p$ and one class $\bar y\in S_m\cap S_{m'}$ with $\bar y\in\mathcal M(m',j)\smallsetminus\mathcal M(m,j)$; `excess_pairs.py` prints "NO" in that case. The cheapest untested region is $p=3$, $g=2$, $j\ge12$ and $p=5$, $j\ge15$ with $m'\ge m+2p$.
+**Refutation.** One pair $m\equiv m'$, one $j>p$ and one class $\bar y\in S_m\cap S_{m'}$ with $\bar y\in\mathcal M(m',j)\smallsetminus\mathcal M(m,j)$; `excess_pairs.py` prints "NO" in that case. The cheapest untested region is $p=3$, $g=2$, $j\ge15$ and $p=5$, $g=2$, $j\ge15$ with $m'\ge m+2p$.
 
 ## 4. Conjecture 5.4: the symbol modules $S_m$
 
@@ -199,10 +200,10 @@ and $\Sigma^{(-1)}_\infty=\bigoplus_{\alpha=0}^{p-1}\Delta^\alpha\operatorname{S
 | $(p,g,T)$ | $\dim\Sigma_m$, $0\le m<T$ | (a) | $\Sigma_m\not\subseteq\Sigma_{m+p}$ at | (b) | (d) |
 |---|---|---|---|---|---|
 | $(3,2,90)$ | 1,2,3,2,3,3,2,4,5,5,5,5,5,6,6,7,9,5,9,9,6,9,9,6,9,9,6,9,9,6,10,11,6,12,13,6,13,14,6,15,16,6,17,17,6,18,19,6,20,21,6,21,21,6,21,21,6,21,21,6,21,22,6,23,24,6,25,25,6,26,27,6,28,29,6,29,30,6,31,32,6,33,33,6,33,33,6,33,33,6 | holds, all $m$ | $m=7,14,30,37,45,61,69,76$ | holds: every $\Sigma_m$ is in $\Sigma_{m'}$ for all $m'\equiv m$, $m+2p\le m'<T$ | holds, all $m$ |
-| $(5,2,56)$ | 1,2,3,4,5,4,5,5,5,5,4,6,7,8,9,9,9,10,10,9,9,10,11,12,12,13,15,14,15,12,15,15,15,16,14,18,19,20,19,14,21,21,20,20,15,23,24,24,25,14,27,27,26,25,15,27 | holds, all $m$ | $m=11,22,33,44$ | holds | holds, all $m$ |
+| $(5,2,126)$ | 1,2,3,4,5,4,5,5,5,5,4,6,7,8,9,9,9,10,10,9,9,10,11,12,12,13,15,14,15,12,15,15,15,16,14,18,19,20,19,14,21,21,20,20,15,23,24,24,25,14,27,27,26,25,15,27,27,26,25,15,27,27,26,25,15,27,27,26,25,15,27,27,26,25,15,27,27,26,25,15,28,29,29,29,15,32,33,32,31,15,33,34,34,34,15,37,38,38,37,15,39,39,39,39,15,42,43,43,43,15,45,45,44,44,15,47,48,48,48,15,51,51,50,49,15,52 | holds, all $m$ | $m=11,22,33,44,80,91,102,113$ | holds | holds, all $m$ |
 | $(3,3,27)$ | 1,3,6,7,9,9,8,12,17,23,24,25,26,27,31,42,54,40,56,54,46,66,69,64,71,70,65 | holds, all $m$ | $m=7,14,21$ | holds | not applicable ($g=3$; the naive extension fails at $m=24$, see R6) |
 
-In the class $m\equiv-1$ the dimensions for $(3,2)$ are $3,3,5,5,6,5,6,6,\dots$ ($m=2,5,\dots$; the dip at $m=17=2p^2-1$ is the missing $\Delta^2$, where $t=p$), and for $(5,2)$ they are $5,5,9,9,12,12,14,14,15,14,15$ ($m=4,\dots,54$; the dip at $m=49=2p^2-1$ is the missing $\Delta^4$); in both cases $\Sigma_m\subseteq\mathcal R$ for every $m\equiv-1$ in range. The failures of $\Sigma_m\subseteq\Sigma_{m+p}$ for $(5,2)$ are exactly at $m=(2p+1)\alpha$, the first appearance of $\Delta^\alpha$. In the other residue classes the dimensions grow, and classes outside $\mathcal R$ occur from $m=18$ on for $p=3$ and from $m=30$ on for $p=5$ (for instance $\bar w_1\bar w_2^{\,2}\bar W_2^{\,2}=\Delta\,\bar w_2^{\,2}\bar W_2\in\Sigma_{18}$ for $p=3$; digits $\bar w_{k,2}$ occur from $m=33$).
+In the class $m\equiv-1$ the dimensions for $(3,2)$ are $3,3,5,5,6,5,6,6,\dots$ ($m=2,5,\dots$; the dip at $m=17=2p^2-1$ is the missing $\Delta^2$, where $t=p$), and for $(5,2)$ they are $5,5,9,9,12,12,14,14,15,14$ and then $15$ throughout ($m=4,\dots,124$; the dip at $m=49=2p^2-1$ is the missing $\Delta^4$); in both cases $\Sigma_m\subseteq\mathcal R$ for every $m\equiv-1$ in range. In particular $\Sigma_{124}=\bigoplus_{\alpha=0}^4\Delta^\alpha\operatorname{Sym}^{4-\alpha}$ for $p=5$ (the stage level of $n=4$, $i=1$). The first four failures of $\Sigma_m\subseteq\Sigma_{m+p}$ for $(5,2)$ are at $m=(2p+1)\alpha$, the first appearance of $\Delta^\alpha$. The table $(5,2,126)$ takes 8 minutes and about 8 GB of memory; $(3,2,90)$ takes 41 seconds. In the other residue classes the dimensions grow, and classes outside $\mathcal R$ occur from $m=18$ on for $p=3$ and from $m=30$ on for $p=5$ (for instance $\bar w_1\bar w_2^{\,2}\bar W_2^{\,2}=\Delta\,\bar w_2^{\,2}\bar W_2\in\Sigma_{18}$ for $p=3$; digits $\bar w_{k,2}$ occur from $m=33$).
 
 Lubin–Tate dual of degree $d$ (so $g=d-1$; $d=3$ is a non-product group of dimension $2$), twisted level $K$, all $m<p^2$: `python scripts/symbols/lt_symbols.py p d K [mmax]`.
 
@@ -213,9 +214,9 @@ Lubin–Tate dual of degree $d$ (so $g=d-1$; $d=3$ is a non-product group of dim
 | $(3,4,1)$ | $m\le8$: holds | holds: $234+36$ | $S_m\subseteq S_{m+p}$ for $m+p\le8$ |
 | $(5,3,1)$ | $m\le24$: holds | holds: $120+20$ | $S_{10}\not\subseteq S_{15}$, $S_{10}\subseteq S_{20}$; all other $S_m\subseteq S_{m+p}$, $S_m\subseteq S_{m+2p}$ in range hold |
 
-Here $\beta_{0l}=-x_{g-1}^{1/p}\bar v_l$ and $\beta_{kl}=0$ for $1\le k<l$; the failure $S_{10}\not\subseteq S_{15}$ is the class $\beta_{01}$, the analogue for $\mathfrak j\ne0$ of $\Delta\in\Sigma_{2p+1}\smallsetminus\Sigma_{3p+1}$.
+Here the coordinates are indexed by $0,\dots,g-1$ and $\bar v_l=\bar W_l$ in the notation of the LT-dual note; $\beta_{0l}=-x_{g-1}^{1/p}\bar v_l$ and $\beta_{kl}=0$ for $1\le k<l$; the failure $S_{10}\not\subseteq S_{15}$ is the class $\beta_{01}$, the analogue for $\mathfrak j\ne0$ of $\Delta\in\Sigma_{2p+1}\smallsetminus\Sigma_{3p+1}$.
 
-**Refutation.** (a): a non-monomial first-order symbol, or a monomial $a\bar w^\nu$ with $|\nu|\le m$ missing from $S_m$, in any of the three engines at larger $m$ (the scripts print "MISMATCH" or a non-empty list). (b): some $m$ and $t\ge2$ with $S_m\not\subseteq S_{m+tp}$; the table for $(3,2)$ with $T>90$ is the cheapest test. (c): a class of $S_{2p}$ involving $\bar W$ outside $\sum A\beta_{kl}$, e.g. for a product $\mathrm{LT}_h\times\mu$. (d): a failure of the rule for $(3,2)$, $m\ge90$ or $(5,2)$, $m\ge56$; the value needed in Conjecture 5.6(d) and not yet computed is $m=124=p^3-1$ for $p=5$, where the rule predicts $\dim\Sigma_{124}=15$.
+**Refutation.** (a): a non-monomial first-order symbol, or a monomial $a\bar w^\nu$ with $|\nu|\le m$ missing from $S_m$, in any of the three engines at larger $m$ (the scripts print "MISMATCH" or a non-empty list). (b): some $m$ and $t\ge2$ with $S_m\not\subseteq S_{m+tp}$; the table for $(3,2)$ with $T>90$ is the cheapest test. (c): a class of $S_{2p}$ involving $\bar W$ outside $\sum A\beta_{kl}$, e.g. for a product $\mathrm{LT}_h\times\mu$. (d): a failure of the rule for $(3,2)$, $m\ge90$ or $(5,2)$, $m\ge126$.
 
 ## 5. Conjecture 5.5: dependence on $n$
 
@@ -267,7 +268,9 @@ So the loss-one image of $\mu^2$ is constant for $n\ge4$ and equal to $F^{n-1}_*
 | $(5,2)$ | 4 | 0 | 120 | $120+0$ | EQUAL |
 | $(5,3)$ | 24 | 2 | 295 | $120+175$ | EQUAL |
 
-For $(3,5)$ the equality holds by Section 5 ($\Sigma_{80}=\Sigma_{26}$). The first prediction not yet tested is $(5,4)$: $\dim\mathcal M'(124,5)=120+250=370$.
+For $(3,5)$ the equality holds by Section 5 ($\Sigma_{80}=\Sigma_{26}$). For $(5,4)$ it holds by the loss-one theorem and the table $(5,2,126)$ of Section 4: $\Sigma_{124}=\bigoplus_{\alpha\le4}\Delta^\alpha\operatorname{Sym}^{4-\alpha}$, $\Psi(\bar W_k)=\bar r_k$ by the machine (Section 1), hence $\dim\mathcal M'(124,5)=120+250=370$ as predicted. So (d) is confirmed for $p=3$, $n\le5$ and $p=5$, $n\le4$, which includes the stable range $n\ge4$.
+
+**Evidence for (c).** For $\mu^g$ only the constant terms of the coefficients $a_\nu$, $|\nu|=p-1$, enter the condition, so (c) predicts first-order parts of dimension $27-3$, $125-5$ and $243-6$ per slot family for $(p,g)=(3,2)$, $(5,2)$, $(3,3)$ and $n\ge3$. These are the bracketed numbers $24$, $120$, $237$ in the column $i=1$ of the next table.
 
 **Data for $i\ge2$** (targets for a closed formula; $\dim\mathcal M'(p^{n-1}-i,pi)$ per slot family, in brackets its first-order part; from `symbol_image.py p g m i`):
 
@@ -283,14 +286,14 @@ For $(3,5)$ the equality holds by Section 5 ($\Sigma_{80}=\Sigma_{26}$). The fir
 
 The first-order parts are constant in $n$ once all monomials of 5.4(a) are present ($14$ and $10$ for $(3,2)$, $i=2,3$), in agreement with 5.3; for $(3,2)$, $i=2$, $n\ge3$ the $14$ first-order classes are $y^\mu\bar w_1^{\,2}\bar w_2^{\,2}$ ($\mu\ne0$; $8$ classes), the $5$ classes of $n=2$ ($y^{(1,2)}\bar w_2$, $y^{(2,1)}\bar w_1$, $y^{(1,2)}\bar w_1-y^{(2,1)}\bar w_2$, $y^{(2,2)}\bar w_1$, $y^{(2,2)}\bar w_2$) and $\bar w_1^{\,2}\bar w_2^{\,2}+y^{(2,1)}\bar w_2$.
 
-**Refutation.** (a): the same as for 5.3 and 5.5. (b): a class of $S_{p^{n-1}-1}\cap\ker\Psi$ outside $\operatorname{im}\sigma_{n,1}$ would contradict the loss-one theorem, so only 5.1 can fail. (d): `mu2_loss_one.py 5 4` printing "DIFFERENT", or $\dim\Sigma_{124}\ne15$ for $p=5$.
+**Refutation.** (a): the same as for 5.3 and 5.5. (b): a class of $S_{p^{n-1}-1}\cap\ker\Psi$ outside $\operatorname{im}\sigma_{n,1}$ would contradict the loss-one theorem, so only 5.1 can fail. (d): a stage level $m=p^{n-1}-1$ with $\Sigma_m\ne\bigoplus_{\alpha\le\alpha(n)}\Delta^\alpha\operatorname{Sym}^{p-1-\alpha}$; the first untested ones are $m=242$ for $p=3$ and $m=624$ for $p=5$, and $p=7$, $n=3$ ($m=48$).
 
 ## 7. Log of refuted guesses and blocked routes
 
 **Refuted guesses.**
 
 * **R1. Lift independence, $\mathcal M(m,pi)=S_m\cap\bar N_{pi}$ for $i\ge2$** (question 1 of symbol-image.md, §2). False: Proposition 5.3.1 (every one-dimensional $G$, $p\ge5$, $n=2$, $i=2$); machine: $0$ against $2$ for $\mu$, $p=5$, and $65$ against $72$ for $\mu^2$, $p=5$, $m=3$. Not refuted for $p=3$, $j=2p$ in the range computed. Replaced by Conjecture 5.3.
-* **R2. $S_m\subseteq S_{m+p}$.** False: $\mu^2$ at $m=7,14,30,37,45,61,69,76$ ($p=3$) and $m=11,22,33,44$ ($p=5$); $\mu^3$ at $m=7,14,21$; Lubin–Tate dual, $p=5$: $S_{10}\not\subseteq S_{15}$. The classes responsible for the first failures are $\Delta^\alpha$ (at $m=(2p+1)\alpha$) and $\beta_{01}$. Replaced by Conjecture 5.4(b) (step $tp$, $t\ge2$).
+* **R2. $S_m\subseteq S_{m+p}$.** False: $\mu^2$ at $m=7,14,30,37,45,61,69,76$ ($p=3$, $m<90$) and $m=11,22,33,44,80,91,102,113$ ($p=5$, $m<126$); $\mu^3$ at $m=7,14,21$; Lubin–Tate dual, $p=5$: $S_{10}\not\subseteq S_{15}$. The classes responsible for the first failures are $\Delta^\alpha$ (at $m=(2p+1)\alpha$) and $\beta_{01}$. Replaced by Conjecture 5.4(b) (step $tp$, $t\ge2$).
 * **R3. The Bockstein-lift formula for the first-order part of $\mathcal M(m,j)$:** "$\sum a_\nu\bar w^\nu\in\mathcal M(m,j)$ iff $v\big(F\sum\tilde a_\nu\tilde f^\nu\big)\ge j$ for suitable lifts $\tilde a_\nu$". Correct for $j=p$ (Proposition 1.6). False for $j\ge2p$: `python scripts/symbols/first_order_excess.py 3 2 1 2` gives $5$ against $8$, `... 3 2 7 2` gives $14$ against $17$, `... 3 2 6 3` gives $10$ against $9$ with neither space containing the other (sum $13$). Two causes: the Koszul classes $\bar r_l\bar w_k-\bar r_k\bar w_l$ have zero lift but finite excess, and corrections from $\operatorname{Fil}^{m+1}$ in other slots raise the excess of classes whose obvious lift is bad (the class $y^{(1,2)}\bar w_2$ of $\mathcal M'(1,6)$ is the symbol of $T_1^{1/3}T_2^{5/3}-T_1T_2$).
 * **R4. $\bar N_j$ in terms of the generators $\bar w_{k,l}$**, i.e. $\bar N_j\cap A[\bar w]=\bigoplus_\nu\mathfrak a^{(j-p|\nu|)_+}\bar w^\nu$. False as soon as $\bar r_k\notin\mathfrak a^p$: $\Psi(\bar w_k)=\bar r_k$, so $\bar w_k\notin\bar N_p$. Correct with $\varpi_{k,0}=\bar w_k-\bar r_k$ (Conjecture 5.2(c)).
 * **R5. $v$ is monomial on $P=k[[x_1,x_2]]$** ($\operatorname{Fil}^mP$ spanned by the $x^M$ with $\sum\beta(M_k)\ge m$). False: $x_1^{\,p}\ell(x_2)-\ell(x_1)x_2^{\,p}$ has monomials of valuation $p+2$ and valuation $2p+1$; its symbol is $-\Delta$. Consequently the set of monomial symbols in $\operatorname{im}\sigma_{n,i}$ is larger than the set of symbols of monomials: the rule $\sum_k\beta(\nu_k+\lfloor p\rho_k\rfloor)\ge pi$ describes the latter only (for $p=3$, $n=2$, $i=2$ the symbol $y^{(1,2)}\bar w_2$ occurs although $\beta(1)+\beta(3)=5<6$).
@@ -304,7 +307,7 @@ The first-order parts are constant in $n$ once all monomials of 5.4(a) are prese
 **Blocked routes.**
 
 * **B1.** The Lubin–Tate dual engine (`scripts/lt_dual/envelope.py`) is exact only modulo $u^{p^2}$, since $v_j^{\,p}$ needs the second Witt components of the generators. So for a non-product group only $S_m$, $m<p^2$, and $n=2$ are reachable; Conjectures 5.1(a), 5.3 and 5.5 have no numerical support outside $\mu^g$ and $g=1$.
-* **B2.** $n=5$ for $p=3$ and $n=4$ for $p=5$ need the one-variable envelope to $u$-adic precision $p^n$ with all $p^g$ slots; not attempted for $i\ge2$. The table of $\Sigma_m$ alone is cheap (41 s for $(3,2,90)$) and gives $i=1$ through the loss-one theorem.
+* **B2.** $n=5$ for $p=3$ and $n=4$ for $p=5$ need the one-variable envelope to $u$-adic precision $p^n$ with all $p^g$ slots; not attempted for $i\ge2$. The table of $\Sigma_m$ alone is cheaper (41 s for $(3,2,90)$, 8 min for $(5,2,126)$) and gives $i=1$ through the loss-one theorem.
 * **B3.** A closed formula for $\mathcal J_i$, $i\ge2$. Tried: the Bockstein lift (R3); a crystalline lifting of symbols through $B/u\cong A_{\rm crys}(A)/p$; a $q$-de Rham model in which $\operatorname{Fil}^m$ is cut out by $q$-divided differences at the nodes $q^j-1$. The last two stayed heuristic and were not validated against the tables.
 * **B4.** A proof of 5.4(a),(b) by the periodicity operator alone: Lemma 0.6(1) needs presentations through $J$ with coefficients of valuation $\ge v(a)-p+1$; the crude induction stops at $t=p-1$, and the operator is not defined on Koszul syzygies.
 * **B5.** $\Psi(\bar w_{k,l})$ for $l\ge2$ (Conjecture 5.1(c)): the computation of Section 1 has not been pushed to $\delta^3$; a machine test for $\mu$ needs $f$ modulo $p^{l+1}$.
