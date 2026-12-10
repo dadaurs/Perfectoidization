@@ -59,3 +59,24 @@ Source: *Functions on Tate modules and their perfectizations* (project PDF), §9
 * **Every one-dimensional $G$:** $\overline{[x]/p}=-x^{1/q}\cdot$unit, so the Lubin–Tate computation applies: $I_n=x^{1-1/q+1/(qp^{n-1})}A$ and $\operatorname{gr}_n\cong F^{n-1}_*(\operatorname{Ann}(\mathfrak p^{p-1})\otimes\Gamma^{p-1}\omega)$.
 * Correction: $\operatorname{gr}_n$ contains the tail $K_{n-1,1}/I_{n-1}$ (weights $L_n,L_{n+1},\dots$ of (8)). Blocked: homogeneity of $w_{i,k}$, $k\ge3$ (Sen grading).
 * (evening) Sen congruence (Q1, 1.4) proved for every $G$ and $n$: a derivation $\Theta$ of $B=\Delta/p$ with $\Theta(u)=u$, $\Theta(T^\alpha)=0$, $\Theta^p=\Theta$, from Fable's identity $D\varphi=p\varphi D$ for $D=u\partial_u$, made rigorous on the free $\delta$-ring (Theorem 5.1 of Q1-proofs).
+
+## 2026-12-08 (stuck step of Q3, 3.4)
+
+* **Proved** ([Q3-carry-sum.md](conjectures/Q3-carry-sum.md)): $[p]^*J=\{j\in J:\ \bar j\in\{w>1\}\}$, i.e. $F_A(J/pJ)=J/pJ\cap\{w>1\}$; the carry sums vanish exactly on every $j\in J$ killed by some $[p^n]^*$ (all branch elements).
+* **Reduced, not proved:** $J/pJ\subseteq\{w>1\}$ iff $F_A(J/pJ)=J/pJ$ iff $[p]^*J=J$ iff the carry sums vanish exactly on $J$.
+* **Blocked:** any argument using line sums modulo a fixed $p^n$. Nonlinear classes lift to the mod $p^n$ Radon kernel ($p=2$: $x_1^{1/2}x_2^{1/2}$ lifts modulo $2^n$ at level $2n-1$, $n=2,3$; $p=3$: two classes of level $2$ lift modulo $9$ at level $3$).
+* **Open:** whether the symbol module $\Sigma=J/[p]^*J$ vanishes; evidence at $p=2$ points to $\Sigma\ne0$ (alternative (a)).
+
+
+## 2026-12-08 (stuck step of Q2, 2.1)
+
+* **Refuted** ([Q2-bounded-loss-refuted.md](conjectures/Q2-bounded-loss-refuted.md)): bounded loss 2.1 and "$I_n=K_{n,1}$ for $n\ge2g-1$". Proved $\beta_2(\mathbb G_1)=2p+1$ and $\Lambda_2(p,2)\ge\frac{p+1}2$ (element $(\mathbb G_1^{(p-1)/2}x_1^{(p+1)/2})^{1/p^2}$); equality for $p=3,5,7$ by exhaustion. Computed: loss $8$ at $(p,n)=(5,3)$ ($\mathbb G_2x_1^{19}x_2^{18}$), loss $6$ at $(3,4)$ ($\mathbb G_2x_1^{17}x_2^{17}$).
+* **Computed later the same day:** $\beta_2(\mathbb G_3)=120$ for $p=3$; loss $11$ at $(p,n)=(3,5)$ ($\mathbb G_3x_1^{42}x_2^{41}$).
+* **New tool:** evaluation on the thickenings $D_J=\{\epsilon^t(1+\eta):v(\eta)\ge p^J\}$ of the Tate module: $w_j$ is integral on $D_J$ for $j\le J$ (Witt coordinates of $([z]-1)/E$), so $\operatorname{ord}_B(F)\le v(F(z))$ when $v(F(z))<p^{J+1}$. Gives $s_i(k)\le p^i(i+1+\frac1{p-1})$, matching the table of Q2-results up to $1$.
+* **Dead end:** the same bound as an estimate for products with non-$p$-power exponents ($\operatorname{ord}_B(\mathbb G_3^{2/3})=61$ against $81$, $p=3$).
+* **Open:** $\beta_2(\mathbb G_k)\ge(k+1)p^k$ for $k\ge2$ (would give $\Lambda_{k+1}(p,2)>\frac{p-2}{p-1}p^{k-1}-1$); closed form of the ideals $\{\beta_2\ge m\}$, $m>p$.
+
+## 2026-12-08 (stuck step of Q1, 1.4)
+
+* **Proved** ([Q1-sen-homogeneity.md](conjectures/Q1-sen-homogeneity.md)): Lemma 5.2 of Q1-proofs for every $k$. The derivation $D=u\partial_u$ of $\mathfrak S\langle T^{1/p^\infty}\rangle[\varphi^j(E)^{-1}]$ satisfies $D\varphi=p\varphi D$, so $D(\delta x)=\varphi(Dx)-x^{p-1}Dx$; with $D(F/E)\equiv-F/E$ this gives $D(\delta^k(F/E))\equiv0\pmod p$ for $k\ge1$. Hence $B$ is $\mathbf Z/p$-graded with all $w_{i,k}$ homogeneous, and the Sen congruence $j\equiv-i$ holds for all $n$ and all $G$ (via Lemma 5.1 of Q1-proofs).
+* **Superseded route:** gradings of $\mathfrak S$ making $E$ homogeneous, and expansions of $\delta(E)$ modulo $p^{k+1}$.

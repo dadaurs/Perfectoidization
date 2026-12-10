@@ -28,6 +28,8 @@ Under $\operatorname{gr}_n\hookrightarrow H^0(Q_n\otimes^L\mathbf F_p)$ (§9.5) 
 
 ## 1.4 Conjecture (Sen congruence)
 
+**Update 2026-12-08: proved for all $n$ and all $G$.** The reduction of the proof thread (Q1-proofs, Lemmas 5.1–5.2, branch `claude/project-thread-5zbz4q`) is completed in [Q1-sen-homogeneity.md](Q1-sen-homogeneity.md): the generators $\delta^k(F_i/E)$ of the envelope are homogeneous for the $\mathbf Z/p$-grading by $u$-degree, for every $k$.
+
 $B$ has a $\mathbf Z/p$-grading with $d$ in degree $1$, $A$ in degree $0$ and $\operatorname{gr}^{\rm conj}_j$ in degree $-j$ (the Sen operator of [BL, 3.5.11], as in the proof of Prop. 9.1). Consequently the symbol $\sigma_{n,i}(x)$ has conjugate components only in degrees
 $$j\equiv-i\pmod p .$$
 **Evidence.** For monomials of $\mu^g$: $\operatorname{ord}_{n-1}(x^\lambda)=\sum_i\beta(M_i')=p\sum_ia_i+\sum_i(r_i+1)$ and the symbol is $\pm x^\rho\prod_i\bar w_i^{\,r_i+1}$, of conjugate degree $j=\sum(r_i+1)\equiv\operatorname{ord}_{n-1}=p^{n-1}-i$. Enumeration (`scripts/symbol_degrees.py`): the pairs $(i,j)$ that occur are $(1,p-1),(2,p-2),(3,p-3)$ and $(2,2p-2),(3,2p-3)$ for $p\in\{3,5,7\}$, $g\in\{2,3\}$; always $i+j\in\{p,2p\}$.
