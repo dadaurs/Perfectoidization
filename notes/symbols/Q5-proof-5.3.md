@@ -7,10 +7,10 @@ Thread note (2026-12-10) on Conjectures 5.3 and 5.5 of [Q5-symbol-image-conjectu
 | statement | status | where |
 |---|---|---|
 | 5.3 (all $j$) | **refuted**: $G=\mu^2$, $p=3$, $\bar y=x_1^{2/3}x_2^{2/3}\bar w_1^{\,2}\bar w_2^{\,2}\in S_4\cap S_7\cap S_{22}$ has $e_4(\bar y)=14$, $e_7(\bar y)=e_{22}(\bar y)=16$ | Theorem 2.1 |
-| 5.3 for $j\le 2p$ and $m\not\equiv-1\pmod p$ | **proved**, for every $G$, assuming Conjecture 5.1(a) and the first-order symbols $A\bar w^\nu\subseteq S_{k}$ ($\lvert\nu\rvert\equiv k$) at the two levels $k=m+1,m'+1$; for $\mu^g$ the second hypothesis is proved at all levels | Theorem 3.2, Corollary 3.4 |
+| 5.3 for $j\le 2p$ and $m\not\equiv-1\pmod p$ | **proved**, for every $G$, given Conjecture 5.1(a) (proved in [Q5-proof-5.1.md](Q5-proof-5.1.md), Corollary 1.3) and the first-order symbols $A\bar w^\nu\subseteq S_{k}$ ($\lvert\nu\rvert\equiv k$) at the two levels $k=m+1,m'+1$; for $\mu^g$ the second hypothesis is proved at all levels | Theorem 3.2, Corollary 3.3 |
 | 5.3 for $j\le2p$, $m\equiv-1$ | open; true in all tested pairs | §4 |
-| 5.3 for $j\le 3p+1$ | true in all tested pairs ($\mu^2$, $p=3$ and $p=5$); fails at $j=3p+2$ for $p=3$ | Table 2.4 |
-| 5.5(a) (monotonicity in $n$) | open; reduced to the weaker Conjecture 4.1 (monotone excess) and 5.4(b); proved for $i\le2$ under the hypotheses of Theorem 3.2 and 5.4(b); true at all tested stage pairs | Proposition 4.2, Corollary 3.5 |
+| 5.3 for $j\le 3p+1$ | true in all tested pairs ($\mu^2$, $p=3$ and $p=5$); fails at $j=3p+2$ for $p=3$ | Tables 4.1, 4.2 |
+| 5.5(a) (monotonicity in $n$) | open; reduced to the weaker Conjecture 4.1 (monotone excess) and 5.4(b); proved for $i\le2$ under the hypotheses of Theorem 3.2 and 5.4(b); true at all tested stage pairs | Proposition 4.2, Corollary 3.4 |
 | 5.5(b) | **refuted** at the stage pair $(p,g,i,n,n')=(3,2,5,3,4)$: $\operatorname{im}\sigma_{3,5}=0$, but $\mathcal M(22,15)\cap S_4\ne0$ | Corollary 2.2 |
 | 5.6(a) | **refuted** as an equality (same pair); the inclusion $\operatorname{im}\sigma_{n,i}\subseteq F^{n-1}_*(S_{p^{n-1}-i}\cap\mathcal J_i)$ holds trivially | Corollary 2.2 |
 | new Conjecture 4.1: $\mathcal M(m,j)\cap S_{m'}\subseteq\mathcal M(m',j)$ for $m'\ge m+2p$ | numerical (all tested pairs); false for $m'=m+p$ | §4 |
@@ -54,3 +54,125 @@ $$T^{M+p-1}=T^{M-1}T^p=-u^p\Big(T^M+\sum_{i=2}^{p-1}\lambda_iT^{M-1+i}\Big)+u^{2
 By induction $v(T^{M''})=\beta(M'')$ for $M''<M+p-1$, and $\beta$ is strictly increasing with $\beta(M)-\beta(M-1)\le2$. So the terms $u^pT^{M-1+i}$ ($i\ge2$) have order $\ge p+\beta(M)+1$, and $u^{2p}w_1T^{M-1}$ has order $\ge2p+\beta(M)-2>p+\beta(M)$ ($p\ge3$). Hence $s(T^{M+p-1})=-u^ps(T^M)+O(u^{p+\beta(M)+1})$, and $\beta(M+p-1)=\beta(M)+p$. For $g$ variables, $s(T^M)=\prod_ks(T_k^{M_k})$ has $u$-order $\sum\beta(M_k)$ with leading coefficient $\pm\prod_k\bar w_k^{\,r_k}$, a nonzero digit monomial. In the last display, $s(\tilde aT^\nu T_l^{(p-1)t})=s(\tilde a)(-1)^tu^{\lvert\nu\rvert+pt}(w^\nu+uc)$ and $s(\tilde a)\equiv a\pmod u$. $\square$
 
 The formula for $\beta$ is the one used by [`scripts/symbols/mu_engine.py`](../../scripts/symbols/mu_engine.py); the formula $\beta(M)=\sum_{j\ge0}\lfloor M/p^j\rfloor$ printed in Q5, 0.7, is a misprint (it gives $2p$ instead of $2p+1$ for $M=2p-1$).
+
+## 2. The counterexample
+
+**Theorem 2.1.** Let $G=\mu_{p^\infty}^2$, $p=3$, and
+$$\bar y=x_1^{2/3}x_2^{2/3}\,\bar w_1^{\,2}\bar w_2^{\,2}\ \in B/u .$$
+Then $\bar y\in S_4\cap S_7\cap S_{22}$ and
+$$e_4(\bar y)=14,\qquad e_7(\bar y)=16,\qquad e_{22}(\bar y)=16 .$$
+In particular $\bar y\in\big(\mathcal M(7,15)\cap S_4\big)\smallsetminus\mathcal M(4,15)$ and $\bar y\in\big(\mathcal M(22,15)\cap S_4\big)\smallsetminus\mathcal M(4,15)$, so Conjecture 5.3 fails for $(m,m',j)=(4,7,15)$ and $(4,22,15)$, with $j=5p$.
+
+*Proof.* *Reduction to a finite problem.* Write $a\in A^\flat$ as $a=\sum_\rho T^\rho h_\rho(x)$ with $h_\rho\in P$ (Q5, 0.7); then $v(a)=\min_\rho v(h_\rho)$, $\operatorname{lt}_m(a)=\sum_\rho x^\rho\operatorname{lt}_m(h_\rho)$, and the $T^\tau$-component of $Fa$ is $H_\tau=\sum_{\nu\in[0,p)^2}x^\nu h_{(\tau+\nu)/p}(x^p)$, so that $v(Fa)=\min_\tau v(H_\tau)$. The class $\bar y$ lies in the slot $\rho=\nu/3$, $\nu=(2,2)$, of the family $\tau=0$. If $\operatorname{lt}_m(a)=\bar y$, then $v(h_\rho)\ge m+1$ for every $\rho$ outside this family, and replacing these $h_\rho$ by $0$ does not change the symbol and does not decrease $v(Fa)$. Hence $e_m(\bar y)\ge j$ iff there are $h_\nu\in P$, $\nu\in[0,3)^2$, with
+$$v(h_\nu)\ge m,\qquad \operatorname{lt}_m(h_{(2,2)})=\bar w_1^{\,2}\bar w_2^{\,2},\quad\operatorname{lt}_m(h_\nu)=0\ (\nu\ne(2,2)),\qquad v\Big(\sum_\nu x^\nu h_\nu(x^3)\Big)\ge 3m+j .\tag{2.1}$$
+Let $c=\lceil j/3\rceil$. By Lemma 1.2 the monomials $x^M$ with $\beta(M_1)+\beta(M_2)\ge m+c$ lie in $\operatorname{Fil}^{m+c}$, and their contribution to $\sum_\nu x^\nu h_\nu(x^3)$ has valuation $\ge3(m+c)\ge3m+j$; so in (2.1) one may restrict to $h_\nu$ in the finite-dimensional span of the monomials with $\beta(M_1)+\beta(M_2)<m+c$. Every $x^K$ has a unique expansion $x^K=\sum_{n}c_{K_1,n_1}(u)c_{K_2,n_2}(u)\,b_{n_1}(x_1)b_{n_2}(x_2)$ with $c_{K,n}\in\mathbf F_3[[u]]$, where $x^{K}=\sum_nc_{K,n}b_n$ in $C_1$ is obtained from the triangular shape of the digit basis ($b_n$ has $x$-degree $n$). So (2.1) is an affine linear system over $\mathbf F_3$: the unknowns are the coefficients of the $h_\nu$, and the equations prescribe the coefficients of $u^kb_n$ for $k\le m$ in each $h_\nu$ and require those of $u^kb_n$, $k<3m+j$, in $\sum_\nu x^\nu h_\nu(x^3)$ to vanish.
+
+*Computation.* The system has been solved by two independent programs. The first is the elimination engine of [`mu_engine.py`](../../scripts/symbols/mu_engine.py), driven by [`p53/excess_profile.py`](../../scripts/symbols/p53/excess_profile.py), which computes the whole excess filtration $\mathcal M'(m,j)$, $0\le j\le J$, of the slot family. The second, [`p53/verify_exact.py`](../../scripts/symbols/p53/verify_exact.py), shares only the generators $\bar w_l\in\mathbf F_3[u^{\pm1}][x]$ of [`mu_envelope.py`](../../scripts/mu_envelope.py): it computes the $c_{K,n}$ by back substitution with exactly tracked $u$-adic precision, writes down (2.1) and solves it by Gaussian elimination. Results:
+
+| $(m,j)$ | unknowns | equations | (2.1) solvable | command |
+|---|---|---|---|---|
+| $(4,14)$ | 252 | 432 | yes | `python scripts/symbols/p53/verify_exact.py 3 4 14 2,2:2,2` |
+| $(4,15)$ | 252 | 459 | **no** | `python scripts/symbols/p53/verify_exact.py 3 4 15 2,2:2,2` |
+| $(7,16)$ | 477 | 929 | yes | `python scripts/symbols/p53/verify_exact.py 3 7 16 2,2:2,2` |
+| $(7,17)$ | 477 | 974 | no | `python scripts/symbols/p53/verify_exact.py 3 7 17 2,2:2,2` |
+
+and the engine (`python scripts/symbols/p53/witness.py 3 2 21 4 7`, resp. `... 3 2 21 4 22`) reports the same values $e_4=14$, $e_7=16$, and $e_{22}=16$. (The upper bound $e_{22}\le16$ rests on the engine alone; the lower bound $e_{22}\ge16$, which is all that the refutation uses, is certified independently below.) For the solvable cases explicit solutions are recorded in [`p53/certificates.json`](../../scripts/symbols/p53/certificates.json) (produced by `p53/explicit.py`), and `python scripts/symbols/p53/check_element.py scripts/symbols/p53/certificates.json` recomputes, for each of them and independently of the engine, $v(h_\nu)$, the leading terms and $v(H_0)$: excess $14$ at level $4$, $16$ at level $7$, and $15$ and $16$ at level $22$. The certificates at levels $4$ and $7$ are
+$$\begin{aligned}
+m=4:\quad &h_{(2,2)}=x_1^2x_2^2-x_1^4-x_2^4,\ h_{(0,0)}=x_1^4x_2^2,\ h_{(0,1)}=-x_1^2x_2^3,\ h_{(0,2)}=x_1^2x_2^3-x_1^5,\\
+&h_{(1,0)}=-x_1x_2^4,\ h_{(1,1)}=x_1^2x_2^3-x_1x_2^4;\\
+m=7:\quad &h_{(2,2)}=-x_1^2x_2^4,\ h_{(2,0)}=-x_2^6,\ h_{(1,2)}=x_1x_2^5+x_1^6,\ h_{(1,1)}=x_1^2x_2^3-x_1^2x_2^4-x_1^4x_2,\\
+&h_{(1,0)}=x_2^7+x_1x_2^4-x_1x_2^5-x_1x_2^6+x_1^2x_2^5-x_1^3x_2^2+x_1^4x_2^2,\\
+&h_{(0,2)}=-x_1^2x_2^4+x_1^2x_2^5+x_1^4x_2^2-x_1^6-x_1^7,\\
+&h_{(0,1)}=-x_1^2x_2^3-x_1^2x_2^4+x_1^4x_2-x_1^4x_2^2-x_1^5x_2,\\
+&h_{(0,0)}=-x_1x_2^5-x_1^2x_2^5+x_1^3x_2^3-x_1^6x_2,
+\end{aligned}$$
+with $a=\sum_\nu T^{\nu/3}h_\nu(T)$ (coefficients in $\mathbf F_3$). At level $22$ the slot $(2,2)$ can be taken to be the single monomial $x_1^6x_2^{10}$ ($\beta(6)+\beta(10)=8+14$, symbol $(-1)^{2+4}\bar w_1^{\,2}\bar w_2^{\,2}$ by Lemma 1.2), with $47$ correction monomials in five other slots. Finally $\bar y\in S_4\cap S_7\cap S_{22}$ by Lemma 1.2 ($\bar y=\operatorname{lt}(T^{(2/3,2/3)}T_1^2T_2^2)$, and $\nu=(2,2)$, $t=1,6$). $\square$
+
+*Where the two excesses differ.* At level $7$ the correction slots of the certificate have $v(h_\nu)=8$ and leading terms $-\bar w_1\Delta$ (slot $(0,1)$), $\bar w_2\Delta$ (slot $(1,0)$), $\bar w_1\Delta-\bar w_1\bar w_2$ (slot $(1,1)$), where $\Delta=\bar w_1\bar W_2-\bar W_1\bar w_2\in S_{2p+1}=S_7$ (Q5, Lemma 0.6(4)); in the digit notation of the scripts these are $2b_{(2,3)}+b_{(4,1)}$, $b_{(1,4)}+2b_{(3,2)}$, $b_{(2,3)}+2b_{(4,1)}+2b_{(1,1)}$ (printed by `check_element.py`). The corresponding module at level $4$ is $S_5=\bigoplus_{\lvert\nu\rvert=2}A\bar w^\nu$ ($\dim\Sigma_5=3$ against $\dim\Sigma_8=5$), which contains no multiple of $\Delta$. Since $\Delta\in\bar N_p$ ($\Psi(\Delta)=0$), these corrections are invisible for $j\le2p$ (Theorem 3.2) and act from $j=2p+1$ on; here they raise the excess from $14$ to $16$.
+
+**Corollary 2.2 (Conjectures 5.5(b) and 5.6(a) fail).** For $G=\mu^2$, $p=3$, $i=5$:
+$$\operatorname{im}\sigma_{3,5}=F^2_*\mathcal M(4,15)=0,\qquad\text{while}\qquad\mathcal M(22,15)\cap S_4\ni\bar y\ne0 ,$$
+and $\operatorname{im}\sigma_{4,5}=F^3_*\mathcal M(22,15)$. So $\mathcal M(m_3,pi)\ne\mathcal M(m_4,pi)\cap S_{m_3}$ ($m_n=p^{n-1}-i$), which refutes 5.5(b) for $(n,n')=(3,4)$; and $S_{m_3}\cap\mathcal J_5\ni\bar y$, so $\operatorname{im}\sigma_{3,5}\ne F^2_*(S_{m_3}\cap\mathcal J_5)$, which refutes the equality in 5.6(a). Monotonicity 5.5(a) holds at this pair (trivially, as $\mathcal M(4,15)=0$).
+
+*Proof.* $\mathcal M(4,15)=\bigoplus_\tau x^{\tau/p}\mathcal M'(4,15)$ (Q5, 0.7), and `python scripts/symbols/p53/excess_profile.py 3 2 4 15` gives $\dim\mathcal M'(4,j)=27,27,25,22,20,16,14,11,9,8,6,3,3,1,1,0$ for $j=0,\dots,15$. The rest is Theorem 2.1 and symbol-image.md, Corollary 1.4. $\square$
+
+The stage pairs $(n,n')=(3,4)$ for $\mu^2$, $p=3$, are (`python scripts/symbols/p53/stage_pairs.py 3 2 3 4 1 2 3 4 5 6 7`):
+
+| $i$ | $(m_3,m_4)$ | $\dim\mathcal M'(m_3,3i)$ | $\dim\mathcal M'(m_4,3i)$ | $\dim\mathcal M'(m_4,3i)\cap\Sigma'_{m_3}$ | 5.5(a) | 5.5(b) |
+|---|---|---|---|---|---|---|
+| 1 | $(8,26)$ | 42 | 51 | 42 | yes | yes |
+| 2 | $(7,25)$ | 23 | 68 | 23 | yes | yes |
+| 3 | $(6,24)$ | 10 | 73 | 10 | yes | yes |
+| 4 | $(5,23)$ | 0 | 24 | 0 | yes | yes |
+| 5 | $(4,22)$ | 0 | 47 | **1** | yes | **no** |
+| 6 | $(3,21)$ | 0 | 49 | 0 | yes | yes |
+| 7 | $(2,20)$ | 0 | 6 | 0 | yes | yes |
+
+In all rows $\Sigma'_{m_3}\subseteq\Sigma'_{m_4}$ (5.4(b)).
+
+## 3. The range $j\le 2p$
+
+In this section $G$ is any connected $p$-divisible group. We use Conjecture 5.1(a) in the form
+$$B/u=A+\bar N_p ,\tag{H1}$$
+which is proved in [Q5-proof-5.1.md](Q5-proof-5.1.md), Corollary 1.3 (and, by another route, in [Q5-proof-5.2.md](Q5-proof-5.2.md), Corollary 4.7). For an integer $k\not\equiv0\pmod p$ let $r(k)\in[1,p-1]$ be its residue, and consider the first-order hypothesis
+$$A\,\bar w^\nu\subseteq S_k\qquad\text{for every }\nu\in[0,p)^g\text{ with }\lvert\nu\rvert=r(k).\tag{H2$_k$}$$
+(H2$_k$) is the part $\nu$ with $\lvert\nu\rvert=r(k)$ of the inclusion "$\supseteq$" of Conjecture 5.4(a). It holds for all $k$ if $G=\mu^g$ (Lemma 1.2); for any $G$ with $\mathfrak b\supseteq\mathfrak a$ (in particular $g=1$, $\mu^g$, the Lubin–Tate dual, Q5, 0.4) it holds for $k\le r(k)+p(p-1)$ by Q5, Lemma 0.6(2).
+
+**Lemma 3.1 (weight spaces modulo $\bar N_p$).** Assume (H1). Let $k\not\equiv0\pmod p$ and let $k'\equiv k\pmod p$ satisfy (H2$_{k'}$). Then
+$$(B/u)_{-k}\subseteq S_{k'}+\bar N_p .$$
+
+*Proof.* By Q1-proofs, Theorem 5.1, Step 1, $B/u$ is a quotient of the uncompleted envelope modulo $(p,u)$, so as a $k$-vector space it is spanned by the products $\mu=x^\alpha\prod_{l,i}\bar w_{l,i}^{\,e_{l,i}}$ ($x^\alpha\in A$, finitely many $e_{l,i}\ge0$). Each such product is an eigenvector of $\Theta$ with eigenvalue $-\sum_le_{l,0}$, since $\Theta x^\alpha=0$, $\Theta\bar w_{l,0}=-\bar w_{l,0}$ and $\Theta\bar w_{l,i}=0$ for $i\ge1$. Eigenvectors for distinct eigenvalues are independent, so $(B/u)_{-k}$ is spanned by the products with $\sum_le_{l,0}\equiv k\pmod p$. For such a $\mu$, $\sum_le_{l,0}\ge r=r(k)$, so there is $\nu\le(e_{l,0})_l$ with $\lvert\nu\rvert=r$; then $\nu\in[0,p)^g$, and $\mu=\bar w^\nu\mu'$ with $\mu'$ another product. By (H1), $\mu'=c+n$ with $c\in A$, $n\in\bar N_p$. So $\mu=c\,\bar w^\nu+\bar w^\nu n$, where $c\,\bar w^\nu\in S_{k'}$ by (H2$_{k'}$) and $\bar w^\nu n\in\bar N_p$ because $\bar N_p$ is an ideal. $\square$
+
+**Theorem 3.2 (5.3 holds for $j\le2p$ off the residue $-1$).** Assume (H1). Let $m\equiv m'\pmod p$ with $m+1\not\equiv0\pmod p$, and assume (H2$_{m+1}$) and (H2$_{m'+1}$). Then for every $\bar y\in S_m\cap S_{m'}$
+$$\min\big(e_m(\bar y),2p\big)=\min\big(e_{m'}(\bar y),2p\big),\qquad\text{i.e.}\qquad\mathcal M(m,j)\cap S_{m'}=\mathcal M(m',j)\cap S_m\quad(0\le j\le2p).$$
+
+*Proof.* For $j\le p$ both sides equal $S_m\cap S_{m'}\cap\bar N_j$ by the loss-one theorem (symbol-image.md, Theorem 1.5). Let $j=p+j'$ with $1\le j'\le p$, and suppose $e_m(\bar y)\ge p+j'$; by symmetry it suffices to show $e_{m'}(\bar y)\ge p+j'$. By (0.1) there is $a\in\operatorname{Fil}^m$ with symbol $\bar y$ and $y=s(a)/u^m\in N^{p+j'}B$. Choose any $a'\in\operatorname{Fil}^{m'}$ with symbol $\bar y$ and let $z$ be as in Lemma 1.1. By Lemma 1.1(1), $\bar z\in(B/u)_{-(m+1)}$, and $m+1\not\equiv0$. Lemma 3.1 with $k=m+1$, $k'=m'+1$ gives $\bar z\in S_{m'+1}+\bar N_p\subseteq S_{m'+1}+\bar N_{j'}$. Lemma 1.1(2) gives $e_{m'}(\bar y)\ge p+j'$. $\square$
+
+The proof shows a little more: one correction from $\operatorname{Fil}^{m'+1}$ suffices, and which correction to take only depends on the reduction of $(y'-y)/u$ modulo $\bar N_p$.
+
+**Corollary 3.3.** For $G=\mu^g$, Conjecture 5.3 holds for $j\le2p$ and all $m\equiv m'\not\equiv-1\pmod p$. For any $G$ with $\mathfrak b\supseteq\mathfrak a$ it holds for $j\le2p$ and $m\equiv m'\not\equiv-1$ with $m,m'\le p^2-2$. $\square$
+
+(The bound: (H2$_k$) is known for $k\le r(k)+p(p-1)$, i.e. for $k\le p^2-1$ when $p\nmid k$, and it is applied to $k=m+1,m'+1$.)
+
+**Corollary 3.4 (stage levels with $i=2$).** Assume (H1), and let $n'>n\ge2$, $m_n=p^{n-1}-2$. If (H2$_{m_n+1}$), (H2$_{m_{n'}+1}$) hold and $S_{m_n}\subseteq S_{m_{n'}}$ (Conjecture 5.4(b) at this pair), then Conjecture 5.5(a),(b) hold for $i=2$:
+$$\mathcal M(m_n,2p)\subseteq\mathcal M(m_{n'},2p),\qquad\mathcal M(m_n,2p)=\mathcal M(m_{n'},2p)\cap S_{m_n}.$$
+For $G=\mu^g$ the only remaining hypothesis is $S_{m_n}\subseteq S_{m_{n'}}$.
+
+*Proof.* $m_n\equiv m_{n'}\equiv-2$, so $m_n+1\not\equiv0$ ($p\ge3$), and $j=2p$. Theorem 3.2 gives $\mathcal M(m_n,2p)\cap S_{m_{n'}}=\mathcal M(m_{n'},2p)\cap S_{m_n}$, and the left side is $\mathcal M(m_n,2p)$. $\square$
+
+For $i=1$ the same holds with $j=p$ by the loss-one theorem alone (Q5, §5). Theorem 3.2 does not reach the stage levels with $i\ge3$ ($j=pi>2p$), and Corollary 2.2 shows that 5.5(b) does fail for $i=5$. The residue $m\equiv-1$ is excluded in Theorem 3.2 because then $\bar z$ has Sen weight $0$, and $(B/u)_0\supseteq A$ is not contained in $S_{m'+1}+\bar N_p$ in general ($\Psi(S_{kp})$ is small, e.g. $0$ for $\mu^g$, while $\Psi(A)=A/\mathfrak a^p$); there the statement is a genuine compatibility between the lifts at the two levels, and it is true in all tested cases (§4).
+
+## 4. What survives: monotone excess, and the dependence on $n$
+
+**4.0 The data.** For $\mu^g$ the excess filtration $\mathcal M'(m,j)$, $0\le j\le J$, of one slot family is computed by `python scripts/symbols/p53/excess_profile.py p g m J`; `python scripts/symbols/p53/pairs.py p g J m_1 m_2 ...` compares all pairs of levels in one residue class for all $j\le J$ (not only $j\in p\mathbf Z$), and `python scripts/symbols/p53/monotone.py p g J m_1 m_2 ...` summarises: the first $j$ at which Conjecture 5.3 fails, and whether the excess can drop when the level goes up. Profiles are cached in the directory `$P53_CACHE` if that variable is set.
+
+**Table 4.1** ($\mu^2$, $p=3$, levels $m\le24$, $j\le21$; commands `python scripts/symbols/p53/monotone.py 3 2 21 1 4 7 10 13 16 19 22`, `... 3 2 21 2 5 8 11 14 17 20 23`, `... 3 2 21 3 6 9 12 15 18 21 24`).
+
+| residue | pairs $(m,m')$ where 5.3 fails, first failing $j$ | levels where the excess is lower |
+|---|---|---|
+| $m\equiv0$ | $(3,m')$ for $m'\ne9$, $(6,9)$, $(9,m')$: $j=11$ | $3$ and $9$ (lower than $6$ and than $12,\dots,24$; $e_3=e_9$ on $\Sigma'_3$) |
+| $m\equiv1$ | $(4,m')$ for all $m'$: $j=13$; $(10,13)$, $(10,19)$, $(10,22)$, $(13,16)$, $(16,19)$, $(16,22)$: $j=20$ | $4$; and $10$, $16$ (lower than $13,19,22$) |
+| $m\equiv2$ | $(8,m')$ for all $m'$: $j=16$ | $8$ |
+
+All other pairs agree for all $j\le21$ ($28+28+28$ pairs in total). In particular 5.3 holds for $j\le10=3p+1$ in this range, and the first failures are at $j=11,13,15,16,20,21$. The failures for $j\in p\mathbf Z$ are $(4,m')$ at $j=15$, $(10,\cdot)$, $(13,16)$, $(16,\cdot)$ at $j=21$.
+
+**Table 4.2** ($\mu^2$, $p=5$, levels $m\le24$, $j\le16=3p+1$): `python scripts/symbols/p53/pairs.py 5 2 16 r r+5 r+10 r+15 r+20` for $r=1,\dots,5$ (for $r=5$ the levels $5,10,15,20$). No failure in any of the $40$ pairs. For larger $j$, `python scripts/symbols/p53/pairs.py 5 2 27 5 10 15` and `... 5 2 27 6 11 16`: see the log (§5).
+
+**Observation.** In every tested pair with $m'\ge m+2p$ the excess does not drop: $\mathcal M(m,j)\cap S_{m'}\subseteq\mathcal M(m',j)$. With $m'=m+p$ it can drop: $(6,9)$ at $j=11$ ($e_6>e_9$ on a class of $\Sigma'_6\subseteq\Sigma'_9$) and $(13,16)$ at $j=20$. This is the same pattern as for the symbol modules themselves (Conjecture 5.4(b): $S_m\subseteq S_{m+tp}$ for $t\ge2$ but not for $t=1$), and the explanation is the same: a level $m$ whose correction modules $S_{m+1},S_{m+2},\dots$ contain Koszul classes ($\Delta$, $\Delta^2$, $\beta_{kl}$) that are missing at level $m+p$.
+
+**Conjecture 4.1 (monotone excess).** For every connected $G$, all $m\ge1$, $m'\ge m+2p$ with $m'\equiv m\pmod p$, and all $j$:
+$$\mathcal M(m,j)\cap S_{m'}\subseteq\mathcal M(m',j),\qquad\text{i.e.}\qquad e_m(\bar y)\le e_{m'}(\bar y)\ \text{ for }\bar y\in S_m\cap S_{m'} .$$
+Together with Conjecture 5.4(b) ($S_m\subseteq S_{m'}$) this says $\mathcal M(m,j)\subseteq\mathcal M(m',j)$ for $m'\ge m+2p$.
+
+Evidence: all $3\cdot21=63$ pairs with $m'\ge m+6$ of Table 4.1, all $24$ such pairs for $p=5$ of Table 4.2, and the stage pairs of Corollary 2.2. Theorem 3.2 proves it for $j\le2p$, $m\not\equiv-1$ (with equality), under (H1), (H2$_{m+1}$), (H2$_{m'+1}$).
+
+**Proposition 4.2 (the dependence on $n$, corrected).** Let $i\ge1$, $m_n=p^{n-1}-i$, let $n_0$ be least with $m_{n_0}\ge1$, and assume Conjecture 4.1 and Conjecture 5.4(b) for all pairs of levels $m<m'$ in the residue class of $-i$ with $m\ge1$, $m'\ge m+2p$. Put $\mathcal J_i^+=\bigcup_{m\ge1,\ m\equiv-i}\mathcal M(m,pi)$ (so $\mathcal J_i=\mathcal J_i^+\cup\mathcal M(0,pi)$ in the notation of Q5, §6; the two agree unless $p\mid i$). Then:
+
+1. (Conjecture 5.5(a).) $\mathcal M(m_n,pi)\subseteq\mathcal M(m_{n'},pi)$ for $n'\ge n\ge n_0$: the untwisted images of $\sigma_{n,i}$ increase with $n$.
+2. $\mathcal J_i^+$ is the increasing union $\bigcup_{n\ge n_0}\mathcal M(m_n,pi)$; it is an $A$-submodule of $B/u$, and for $n\ge n_0$
+$$\operatorname{im}\sigma_{n,i}=F^{n-1}_*\mathcal M(m_n,pi)\subseteq F^{n-1}_*\big(S_{m_n}\cap\mathcal J_i^+\big).$$
+3. The inclusion in (2) is not an equality in general: for $\mu^2$, $p=3$, $i=5$, $n=3$ the left side is $0$ and the right side is not (Corollary 2.2). It is an equality for $i=1$ (loss-one theorem) and, under the hypotheses of Theorem 3.2, for $i=2$.
+
+*Proof.* (1) $m_{n'}-m_n=p^{n-1}(p^{n'-n}-1)\ge p(p-1)\ge2p$ for $n'>n\ge2$ (as $p\ge3$), and $m_n\ge1$. By 5.4(b), $\mathcal M(m_n,pi)\subseteq S_{m_n}\subseteq S_{m_{n'}}$, and Conjecture 4.1 gives $\mathcal M(m_n,pi)=\mathcal M(m_n,pi)\cap S_{m_{n'}}\subseteq\mathcal M(m_{n'},pi)$. (2) Every $m\equiv-i$ with $m\ge1$ satisfies $m+2p\le m_n$ for $n$ large, so $\mathcal M(m,pi)\subseteq\mathcal M(m_n,pi)$ by the same argument; hence $\mathcal J_i^+$ is the union of the chain $\mathcal M(m_{n_0},pi)\subseteq\mathcal M(m_{n_0+1},pi)\subseteq\cdots$ of $A$-modules. The inclusion is $\mathcal M(m_n,pi)\subseteq S_{m_n}\cap\mathcal J_i^+$. (3) For $i=1$: if $\bar y\in S_{m_n}\cap\mathcal M(m,p)$ then $\bar y\in\bar N_p$, and $\bar y\in\mathcal M(m_n,p)$ by the loss-one theorem. For $i=2$ use Theorem 3.2 with $j=2p$ instead. $\square$
+
+So the corrected form of Conjecture 5.6(a) is the inclusion in (2), with $\mathcal J_i$ an increasing union of the untwisted images; Conjecture 5.6(b)–(d) concern $i=1$, where (3) gives equality, and are not affected by Theorem 2.1.
