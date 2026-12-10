@@ -10,12 +10,34 @@ Compare with  python scripts/symbols/p51/delta_f.py p L  (the right-hand side de
 import os
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-from beta import setup, expand  # noqa: E402
+import itertools  # noqa: E402
+from beta import expand, mul  # noqa: E402
+from mu_envelope import envelope, reduce_modp  # noqa: E402
+
+
+def setup_upto(p, J, dmax):
+    """As beta.setup, but only the digit monomials of conjugate degree <= dmax."""
+    ws = [reduce_modp(N, D, p) for N, D in envelope(p, J)]
+    powers = [[{0: {0: 1}}] for _ in ws]
+    for j, w in enumerate(ws):
+        for e in range(1, p):
+            powers[j].append(mul(powers[j][-1], w, p))
+    basis = {}
+    for es in itertools.product(range(p), repeat=J + 1):
+        d = sum(e * p**j for j, e in enumerate(es))
+        if d > dmax:
+            continue
+        b = {0: {0: 1}}
+        for j, e in enumerate(es):
+            b = mul(b, powers[j][e], p)
+        assert max(b) == d
+        basis[d] = (b, b[d])
+    return ws, basis
 
 
 def main():
     p, L = int(sys.argv[1]), int(sys.argv[2])
-    ws, basis = setup(p, L + 1)
+    ws, basis = setup_upto(p, L + 1, p ** (L + 1))
     for l in range(L + 1):
         poly = basis[p ** l][0]                       # wbar_l as {xdeg: {udeg: c}}
         Fp = {p * d: {p * k: c for k, c in ser.items()} for d, ser in poly.items()}
