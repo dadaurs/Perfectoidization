@@ -6,7 +6,8 @@ Bocksteins: rbar_0 = -x_{g-1}^{1/p^2}, rbar_j = -x_{j-1}^{1/p} (j >= 1); F(pp)A 
 
 For each m prints dim S_m (level K), the first-order part (no v's) and compares it with
     (+)_{nu != 0, nu_k < p, |nu| = m mod p, |nu| <= m} A wbar^nu   (+)   [p | m, m >= p]  x_{g-1}^{1/p} A,
-and tests S_m subset S_{m+p}, S_m subset S_{m+2p}.
+and tests S_m subset S_{m+p}, S_m subset S_{m+2p}.  At m = 2p it also tests Conjecture 5.4(d):
+    S_{2p} = (first-order part)  (+)  sum_{k<l} A (rbar_k^p vbar_l - rbar_l^p vbar_k).
 
     python scripts/symbols/lt_symbols.py p d K [mmax]
 """
@@ -88,6 +89,15 @@ def main():
             if m >= 1 and m + sh <= mmax:
                 inc = span_rank(S[m + sh] + rows, p) == len(S[m + sh])
                 line += f' | in S_(m+{sh}): {"yes" if inc else "NO"}'
+        if m == 2 * p:
+            # Koszul-Bockstein classes: rbar_k^p vbar_l - rbar_l^p vbar_k = -x_{g-1}^{1/p} vbar_l for k = 0 < l
+            kb = []
+            for l in range(1, g):
+                fl = tuple(1 if j == l else 0 for j in range(g))
+                kb += [{(rho, zero, fl): 1} for rho in itertools.product(range(Q), repeat=g) if rho[g - 1] >= unit]
+            full = pred + kb
+            okk = (len(full) == dim) and span_rank(rows + full, p) == dim
+            line += f' | S_2p = first order + Koszul-Bockstein ({len(kb)}): {"OK" if okk else "MISMATCH"}'
         print(line, flush=True)
 
 
