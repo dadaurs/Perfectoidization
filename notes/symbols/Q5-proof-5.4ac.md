@@ -140,3 +140,88 @@ In particular Conjecture 5.4(a) holds for $m\le2p$, and $S_{2p}\subseteq A[\bar 
 *Proof.* If $y=y_1+y_2\in A[\bar w]$ with $y_1\in\bigoplus_{|\nu|\in\{p,2p\}}A\bar w^\nu\oplus\mathfrak j$ and $y_2\in\sum A\beta_{kl}$, then $y_2\in A[\bar w]\cap\bigoplus_lA\bar W_l=0$. For $m\le2p$ the right-hand side of (a) is the first-order part given by Theorem 3.1. $\square$
 
 The proof shows where the classes $\beta_{kl}$ come from: (3.1) identifies the $\bar W$-part of $\operatorname{lt}_{2p}$ with $\theta_0$ of a solution of $\sum_lY_la_l\equiv0\pmod{L^p}$, and regularity (Lemma 1.3) leaves only the Koszul relations.
+
+## 4. Conjecture 5.4(a), "$\supseteq$", at all levels
+
+Since $S$ is a graded ring and $A\bar w^\nu=A\,\operatorname{lt}_{|\nu|}(T^\nu)\subseteq S_{|\nu|}$ for $\nu\in[0,p)^g$ (Lemma 2.1), everything reduces to producing $\bar w_k$ at the levels $1+tp$. The periodicity step of Q5, Lemma 0.6(1) loses one unit of precision per application and therefore stops at $t=p-1$; we replace it by two operators, one of which restores the precision.
+
+**Definition.** Let $N\ge1$ and $\pi\in\mathbf Z_{\ge1}\cup\{\infty\}$. A *$w$-vector of level $N$ and precision $\ge\pi$* is a $z=(z_1,\dots,z_g)\in(A^\flat)^g$ with
+$$s(z_k)=u^N(w_k+e_k),\qquad e_k\in u^\pi B\qquad(1\le k\le g).$$
+Then $z_k\in\operatorname{Fil}^N$ and $\operatorname{lt}_N(z_k)=\bar w_k$. Example: $T=(T_1,\dots,T_g)$ has level $1$ and precision $\infty$. With $\gamma$ as in (1.1) define
+$$\Pi(z)_k=\sum_l\gamma_{kl}\,z_l^{\,p},\qquad G(z^{(1)},\dots,z^{(p)})_k=\sum_l\gamma_{kl}\prod_{i=1}^pz^{(i)}_l .$$
+
+**Lemma 4.1.** (1) If $z$ is a $w$-vector of level $N$ and precision $\ge\pi\ge1$, then $\Pi(z)$ is a $w$-vector of level $pN+1$ and precision $\ge p-1$.
+(2) If $z^{(i)}$ are $w$-vectors of levels $N_i$ and precisions $\ge\pi_i\ge1$ ($1\le i\le p$), then $G(z^{(1)},\dots,z^{(p)})$ is a $w$-vector of level $N_1+\dots+N_p+1$ and precision $\ge\min(p-1,\pi_1-1,\dots,\pi_p-1)$.
+
+*Proof.* By (0.1) and (1.1),
+$$\sum_ls(\gamma_{kl})\,w_l^{\,p}=\sum_ls(\gamma_{kl})\big(s(Y_l)+u^pw_{l,1}\big)=s(T_k)+u^p\sum_ls(\gamma_{kl})w_{l,1}=u\big(w_k+u^{p-1}\textstyle\sum_ls(\gamma_{kl})w_{l,1}\big).$$
+(1) In characteristic $p$, $s(z_l^{\,p})=u^{pN}(w_l^{\,p}+e_l^{\,p})$ with $e_l^{\,p}\in u^{p\pi}B$. Hence $s(\Pi(z)_k)=u^{pN+1}(w_k+e_k')$ with $e_k'\in u^{p-1}B+u^{p\pi-1}B=u^{p-1}B$.
+(2) $\prod_i(w_l+e^{(i)}_l)=w_l^{\,p}+\varepsilon_l$, where every term of $\varepsilon_l$ contains some $e^{(i)}_l$, so $\varepsilon_l\in u^{\min_i\pi_i}B$. Hence $s(G_k)=u^{\sum N_i+1}(w_k+e_k')$ with $e_k'\in u^{p-1}B+u^{\min\pi_i-1}B$. $\square$
+
+In terms of $t$, where the level is $N=1+tp$: $\Pi$ maps $t\mapsto1+pt$, and $G$ maps $(t_1,\dots,t_p)\mapsto1+t_1+\dots+t_p$ (indeed $p(1+tp)+1=1+p(1+tp)$ and $\sum_i(1+t_ip)+1=1+p(1+\sum t_i)$).
+
+**Theorem 4.2.** For every connected $G$ and every $t\ge0$ there is a $w$-vector $z^{[t]}$ of level $1+tp$ and precision $\ge p-2\ge1$. Hence $\bar w_k\in S_{1+tp}$ for all $k$ and all $t\ge0$.
+
+*Proof.* Induction on $t$. Put $z^{[0]}=T$. For $t\ge1$ write $t-1=pq+r$ with $0\le r\le p-1$; then $q<t$. If $r=0$ put $z^{[t]}=\Pi(z^{[q]})$: by Lemma 4.1(1) it has $t$-index $1+pq=t$ and precision $\ge p-1$. If $r\ge1$ put
+$$z^{[t]}=G\big(\Pi(z^{[q]}),\ \underbrace{\Pi(T),\dots,\Pi(T)}_{r-1},\ \underbrace{T,\dots,T}_{p-r}\big).$$
+The inputs have $t$-indices $1+pq$, $1$ ($r-1$ times), $0$ ($p-r$ times) and precisions $\ge p-1,\ p-1,\ \infty$, so by Lemma 4.1(2) the output has $t$-index $1+(1+pq)+(r-1)=t$ and precision $\ge p-2$. Since $p\ge3$, $p-2\ge1$. $\square$
+
+**Theorem 4.3 (Conjecture 5.4(a), "$\supseteq$").** For every connected $G$, $p$ odd, and every $m\ge1$,
+$$\bigoplus_{\substack{\nu\in[0,p)^g\smallsetminus\{0\}\\|\nu|\le m,\ |\nu|\equiv m\ (p)}}A\,\bar w^\nu\ \oplus\ \begin{cases}\mathfrak j&p\mid m\\0&p\nmid m\end{cases}\ \ \subseteq\ S_m .$$
+
+*Proof.* Let $\nu\ne0$, $m=|\nu|+tp$ with $t\ge0$, and $\nu_k\ge1$. Then $\bar w^{\nu-e_k}=\operatorname{lt}_{|\nu|-1}(T^{\nu-e_k})\in S_{|\nu|-1}$ by Lemma 2.1, so $A\bar w^\nu\subseteq S_{|\nu|-1}\cdot S_{1+tp}\subseteq S_m$ by Theorem 4.2. If $m=tp$ with $t\ge1$: reducing (0.1) modulo $u$ gives $\bar w_k^{\,p}=\theta_0(Y_k)=\bar r_k^{\,p}$ in $B/u$, so $\bar r_k^{\,p}=\bar w_k^{\,p-1}\cdot\bar w_k\in S_{p-1}S_{1+(t-1)p}\subseteq S_{tp}$, and $\mathfrak j\subseteq S_m$ because $S_m$ is an $A$-module. $\square$
+
+**Remark 4.4 (why Lemma 0.6(1) stops at $t=p-1$, and an example).** Iterating Q5, Lemma 0.6(1) on $T$ amounts to iterating $Q(z)_k=\sum_l\gamma_{kl}T_l^{\,p-1}z_l=G(z,T,\dots,T)_k$, which by Lemma 4.1(2) loses one unit of precision per step: $Q^t(T)$ has level $1+tp$ and precision $\ge p-t$, so its leading term is $\bar w_k$ only for $t\le p-1$. At $t=p$ the leading term acquires further terms. For the Lubin–Tate dual of degree $d=g+1$ (model of the LT-dual note: $s(Y_j)=-T_{j-1}$ for $j\ge1$, $s(Y_0)=-T_{g-1}^{1/p}$), one may take $T_j=-Y_{j+1}$ ($j\le g-2$) and $T_{g-1}=-T_{g-1}^{(p-1)/p}Y_0$. For $p=3$ and $d\ge5$:
+* $Q^3(T)_0=-T_1^{\,2}T_2^{\,2}T_3^{\,3}$ has $v=10$ and $\operatorname{lt}_{10}=2\bar w_0+\bar w_1^{\,2}\bar w_2^{\,2}\bar v_3$ ($\bar v_j=\bar W_j$);
+* $z^{[3]}_0=G(\Pi(T),\Pi(T),T)_0=\gamma_{01}\Pi(T)_1^{\,2}T_1=-T_1T_2^{\,6}$ has $v=10$ and $\operatorname{lt}_{10}=2\bar w_0$ (also for $d=4$).
+
+(`python scripts/symbols/p54ac/monomial_lt.py 3 d 1 0,6,6,9[,0...]` and `... 3 d 1 0,3,18[,0...]`; exponents in units of $1/3$.) The extra term of $Q^3(T)_0$ is $\bar w_1^{\,2}\bar w_2^{\,2}\bar v_3$, the leading term of the error $(\gamma w^{p-1})^{p-1}\gamma W$ produced by the $p-1$ factors $T_l^{\,p-1}$; $\Pi$ avoids it because the error enters as $e^p$.
+
+## 5. Conjecture 5.4(a), "$\subseteq$"
+
+### 5.1 Levels below $2p^2$
+
+**Theorem 5.1.** For every connected $G$ and $1\le m<2p^2$: $\pi_0(S_m)\subseteq\mathfrak j$ (and $\pi_0(S_m)=0$ if $p\nmid m$). Consequently Conjecture 5.4(a) holds for $1\le m<2p^2$:
+$$S_m\cap A[\bar w]=\bigoplus_{\substack{\nu\in[0,p)^g\smallsetminus\{0\}\\|\nu|\le m,\ |\nu|\equiv m\ (p)}}A\,\bar w^\nu\ \oplus\ \begin{cases}\mathfrak j&p\mid m\\0&p\nmid m.\end{cases}$$
+Moreover, for $a\in\operatorname{Fil}^m$, $m<2p^2$, the first-order part of the symbol is $\pi_{\rm fo}(\operatorname{lt}_m(a))=\sum_{0\le j\le m/p}[c_0(\mathcal T^ja)]_{m-pj}$, and $\operatorname{lt}_m(a)$ involves no digit $\bar w_{k,l}$ with $l\ge2$.
+
+*Proof.* For $a\in\operatorname{Fil}^m$, $\operatorname{lt}_m(a)=\beta_m(s(a))$, so the first statement is Proposition 2.4(2) with $i=m$, and the last one is Proposition 2.4(1),(3). By 0.4, $\pi_0(S_m)\subseteq\mathfrak j$ gives "$\subseteq$", and "$\supseteq$" is Theorem 4.3. $\square$
+
+### 5.2 An upper bound at all levels, and $\mu^g$
+
+Let $W\subseteq B$ be the closure of the ideal generated by all $w_{k,l}$ ($k\le g$, $l\ge0$), and
+$$\iota\colon A[[u]]\to B/W,\qquad \sum_iu^ia_i\mapsto\sum_iu^i[a_i]\bmod W .$$
+
+**Lemma 5.2.** $\iota$ is a surjective ring homomorphism, and $b\equiv\iota\big(\sum_iu^i\pi_0(\beta_i(b))\big)\pmod W$ for every $b\in B$.
+
+*Proof.* The continuous ring map $k[x^{1/p^\infty}][[u]]\to B$, $x^\lambda\mapsto T^\lambda$, sends $x_k$ to $T_k=uw_k\in W$, hence (as $W$ is closed) every power series with coefficients in $(x_1,\dots,x_g)$ into $W$; so it induces $\iota$, which is $\sum u^ia_i\mapsto\sum u^i[a_i]$ because $[a]$ is the image of the polynomial representative of $a$ with exponents in $[0,1)^g$. Every element of $\mathfrak B$ other than the $T^\rho$ lies in $W$, so $b-\sum_iu^i[\pi_0\beta_i(b)]=\sum_iu^i\big(\beta_i(b)-[\pi_0\beta_i(b)]\big)\in W$. $\square$
+
+Let $\mathfrak i(u)=\ker\iota$ and let $\mathfrak i\subseteq A$ be the ideal generated by the coefficients of all elements of $\mathfrak i(u)$; thus $B/W\cong A[[u]]/\mathfrak i(u)$. Recall that $(B/u)^p\subseteq A$ (symbol-image.md, proof of Lemma 1.1), so $\bar c_{k,l}:=c_{k,l}\bmod u=\bar w_{k,l}^{\,p}\in A$.
+
+**Proposition 5.3.** For every connected $G$: $\pi_0(S_m)\subseteq\mathfrak i$ for all $m\ge1$, and $\mathfrak i\supseteq\mathfrak j+(\bar c_{k,l})_{k,l}$.
+
+*Proof.* Let $a\in A^\flat$. Then $a-[\theta_0(a)]\in L=(T_1,\dots,T_g)$, so $s(a)-[\theta_0(a)]\in\sum_kuw_kB\subseteq W$, and Lemma 5.2 gives $\sum_iu^i\pi_0\beta_i(s(a))-\theta_0(a)\in\mathfrak i(u)$. As $\pi_0\beta_0(s(a))=\theta_0(a)$ (Lemma 2.1), $\sum_{i\ge1}u^i\pi_0\beta_i(s(a))\in\mathfrak i(u)$. For $a\in\operatorname{Fil}^m$ this series begins with $u^m\pi_0(\operatorname{lt}_m(a))$, so $\pi_0(\operatorname{lt}_m(a))\in\mathfrak i$. Next, $\bar r_k^{\,p}=\pi_0(\operatorname{lt}_p(T_k^{\,p}))\in\mathfrak i$. Finally $c_{k,l}=w_{k,l}^{\,p}-u^{p^{l+1}}w_{k,l+1}\in W$, so $\sum_iu^i\pi_0\beta_i(c_{k,l})\in\mathfrak i(u)$, whose constant term is $\bar c_{k,l}$. $\square$
+
+**Theorem 5.4.** Conjecture 5.4(a) holds at all levels $m\ge1$ for $G=\mu_{p^\infty}^g$ (where $\mathfrak j=0$ and $\pi_0(S_m)=0$ for $m\ge1$) and for every $G$ of dimension $1$.
+
+*Proof.* $\mu^g$: in the model of Q5, 0.7 (see also Q5-proof-5.4bd, 0.1), $B=\widehat\bigoplus_\rho T^\rho C$, $\rho\in[0,1)^g\cap\mathbf Z[1/p]^g$, where $C=\widehat\bigotimes_kC_1$ is the closed $k[[u]]$-subalgebra generated by the $T_k$ and the $w_{k,l}$, and $C_1=D_{\mathfrak S}/p$ with $D_{\mathfrak S}=\mathfrak S[Z]\{(Z-1)/E\}^\wedge$, $w=(Z-1)/E$, $w_l=\delta^l(w)$. The $\delta$-map $\mathfrak S[Z]\to\mathfrak S$, $Z\mapsto1$, sends $Z-1$ to $0\in E\mathfrak S$, so it extends to the prismatic envelope, $D_{\mathfrak S}\to\mathfrak S$; it sends $w$ to $0$ ($E$ is a nonzerodivisor on $\mathfrak S$) and hence $w_l=\delta^l(w)$ to $0$. Tensoring and reducing mod $p$ gives a $k[[u]]$-algebra map $\epsilon\colon C\to k[[u]]$ killing all $w_{k,l}$ and $T_k$. Let $W_C\subseteq C$ be the closed ideal generated by the $w_{k,l}$. Every monomial in the topological generators other than $1$ lies in $W_C$, so $C=k[[u]]+W_C$, and $\epsilon$ shows $k[[u]]\cap W_C=0$. Hence $W=\widehat\bigoplus_\rho T^\rho W_C$ and $B=\widehat\bigoplus_\rho T^\rho k[[u]]\oplus W$, i.e. $\iota$ is injective, $\mathfrak i(u)=0$ and $\mathfrak i=0$. By Proposition 5.3, $\pi_0(S_m)=0$ for $m\ge1$; with 0.4 and Theorem 4.3 this is (a).
+
+$g=1$: Q5-proof-5.3, Theorem 5.1(1) gives $S_m=A\bar w^{m\bmod p}$ for $p\nmid m$ and $S_m=x^{p/q}A=\mathfrak j$ for $p\mid m\ge p$, which is (a). $\square$
+
+### 5.3 The open step
+
+For general $G$ the bound $\mathfrak i$ of Proposition 5.3 is not sharp. For the Lubin–Tate group of height $2$ with $[p](X)=pX+X^{q}$, $q=p^2$ ($g=1$), write $x_n\in R$ for the level-$n$ coordinate, so $x_{n-1}=px_n+x_n^{\,q}$, $x_0=0$, $x_n\bmod p=x^{1/q^n}$. Then $[x]\equiv x_1^{\,q}=-px_1$ and $[x^{1/q}]\equiv x_2^{\,q}=x_1-px_2$ modulo $p^3$, so $r=[x]/p\equiv-x_1\pmod{p^2}$ and $f=-T^{1/q}+pg$ with $g$ lifting $(r+[x^{1/q}])/p\equiv-x_2\pmod p$. Since $\delta(-T^{1/q})=0$ and $\delta(a+pb)\equiv\delta(a)+\varphi(b)\pmod p$, $\delta(f)\equiv g^p$, so by Q5-proof-5.1 ($\Psi(\bar W)=\delta(f)\bmod\mathfrak a^p$) $\bar c_1=\bar W^{\,p}=\Psi(\bar W)^p=-x^{1/p^2}$, which is not in $\mathfrak j=(x^{1/p})$. So $\mathfrak i\ne\mathfrak j$ there, although (a) holds (Theorem 5.4).
+
+What is missing is the following statement.
+
+**(P)** *For every connected $G$ and every $m\ge2p^2$ with $p\mid m$: $\pi_0(S_m)\subseteq\mathfrak j$ (or at least $\pi_0(S_m\cap A[\bar w])\subseteq\mathfrak j$).*
+
+By 0.4, Theorem 4.3 and Theorem 5.1, (P) is equivalent to Conjecture 5.4(a). Its first instance can be made explicit. For a word $\omega=l_1\cdots l_n$ in $\{1,\dots,g\}$ let $a_\omega=(\cdots(a_{l_1})_{l_2}\cdots)_{l_n}$ (iterated coefficients of (0.2)), and write $l^p$ for the word $l\cdots l$ of length $p$.
+
+**Proposition 5.5.** For every $a\in A^\flat$,
+$$\pi_0\big(\beta_{2p^2}(s(a))\big)=\theta_0(\mathcal T^{2p}a)+\sum_{l=1}^g\bar c_{l,1}\,\theta_0(a_{l^p}),\qquad \theta_0(\mathcal T^{2p}a)\in\mathfrak j .$$
+Hence (P) holds at $m=2p^2$ if and only if $\sum_l\bar c_{l,1}\theta_0(a_{l^p})\in\mathfrak j$ for every $a\in\operatorname{Fil}^{2p^2}$ (for instance if all $\bar c_{l,1}\in\mathfrak j$, as for $\mu^g$, where $\bar c_{l,1}=0$).
+
+*Proof.* Apply Lemma 2.2 repeatedly to every term $s(b)$ that occurs, stopping at $u$-order $>2p^2$. This writes $s(a)$ modulo $u^{2p^2+1}$ as a finite sum of terms $u^{e(\omega)}w_1^{\,\mu(\omega)}s(c_0(a_\omega))$, over words $\omega$ in the letters $\mathcal T,1,\dots,g$, with $a_\omega$ defined letter by letter ($b\mapsto\mathcal Tb$, $b\mapsto b_l$), $e(\omega)=p\cdot\#\{\mathcal T\}+2p\cdot\#\{\text{other letters}\}\le2p^2$ and $\mu(\omega)_l=\#\{l\text{ in }\omega\}$. If all $\mu_l<p$, the term is in basis form (Lemma 2.1) and contributes to $\pi_0\beta_{2p^2}$ only if $\mu=0$ and $e(\omega)=2p^2$, i.e. $\omega=\mathcal T^{2p}$, with contribution $\theta_0(\mathcal T^{2p}a)$. If some $\mu_l\ge p$, then $e(\omega)\ge2p^2$ forces $\omega=l^p$, and $u^{2p^2}w_{l,1}^{\,p}s(c_0(a_{l^p}))\equiv u^{2p^2}\bar c_{l,1}\theta_0(a_{l^p})\pmod{u^{2p^2+1}}$, which is pure since $\bar c_{l,1}\in A$. The membership $\theta_0(\mathcal T^{2p}a)\in\mathfrak j$ is as in Proposition 2.4(2). $\square$
+
+For $g=1$ the condition of Proposition 5.5 holds by Theorem 5.4, so membership $a\in\operatorname{Fil}^{2p^2}$ must force $\theta_0(a_{1^p})\in(\mathfrak j:\bar c_1)$; we have no argument for this that does not go through the explicit valuations of Q5-proof-5.3, §5, and none for $g\ge2$.
