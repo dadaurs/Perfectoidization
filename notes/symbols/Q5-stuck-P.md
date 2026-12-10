@@ -78,3 +78,102 @@ $$\mathrm V_B\big(s(a)\big)=s(\mathcal Va)\otimes1\quad\text{in }B^{(1)} .$$
 
 *Proof.* Both sides are ring homomorphisms $A^\flat\to B^{(1)}$, and $B^{(1)}$ is $u$-adically separated (0.2). By Lemma 1.5 it suffices to compare them modulo $u$. The left side becomes $\mathrm V_{B/u}(\theta_0(a))=V_A(\theta_0(a))\otimes1$ by (1.4), the right side $\theta_0(\mathcal Va)\otimes1$, and these agree by (1.2). $\square$
 
+## 2. The Verschiebung on symbols
+
+**Theorem 2.1.** Let $m\ge0$ and $a\in\operatorname{Fil}^m$. Then $v(\mathcal Va)\ge m/p$, and
+$$\bar V\big(\operatorname{lt}_m(a)\big)=\begin{cases}\operatorname{lt}_{m/p}(\mathcal Va)&\text{if }p\mid m\text{ and }v(\mathcal Va)=m/p,\\0&\text{otherwise.}\end{cases}$$
+In particular $\bar V(S_m)\subseteq S_{m/p}$ if $p\mid m$, and $\bar V(S_m)=0$ if $p\nmid m$.
+
+*Proof.* Write $s(a)=u^mb$ and $s(\mathcal Va)=u^nb_1$ with $n=v(\mathcal Va)$, $b_1\notin uB$ (if $\mathcal Va=0$ there is nothing to prove, as then $a=0$). $\mathrm V_B$ is $k[[u]]$-linear, so by Proposition 1.6 and (0.1)
+$$u^m\,\mathrm V_B(b)=\mathrm V_B(s(a))=s(\mathcal Va)^{(1)}=u^{pn}\,b_1^{(1)},\qquad b_1^{(1)}\notin uB^{(1)} .$$
+As $u$ is regular on $B^{(1)}$, $pn\ge m$ and $\mathrm V_B(b)=u^{pn-m}b_1^{(1)}$. Reducing modulo $u$ gives $\mathrm V_{B/u}(\bar b)=\bar b_1\otimes1$ if $pn=m$ and $0$ otherwise; and $\bar b=\operatorname{lt}_m(a)$, $\bar b_1=\operatorname{lt}_n(\mathcal Va)$. $\square$
+
+**Corollary 2.2.** $\mathcal V(\operatorname{Fil}^m)\subseteq\operatorname{Fil}^{\lceil m/p\rceil}$ for all $m\ge0$.
+
+**Proposition 2.3 (values on the chart).** By Lemma 1.3 we can write $\mathcal VT_k=\sum_l\epsilon_{kl}T_l$ and $\mathcal VY_k=\sum_l\eta_{kl}T_l$ with $\epsilon_{kl},\eta_{kl}\in A^\flat$. Put $\bar\eta_{kl}=\theta_0(\eta_{kl})$.
+
+1. $\mathrm V_B(w_k)=u^{p-1}\big(\sum_ls(\epsilon_{kl})w_l\big)^{(1)}$ and $\mathrm V_B(w_{k,1})=-\big(\sum_ls(\eta_{kl})w_l\big)^{(1)}+u^{p^2-2p}\big((\sum_ls(\epsilon_{kl})w_l)^p\big)^{(1)}$.
+2. $\bar V(\bar w_k)=0$ and $\bar V(\bar W_k)=-\sum_l\bar\eta_{kl}\bar w_l$; the matrix $\bar\eta$ is invertible over $A$.
+3. $V_A(\bar c_{k,1})=-\sum_l\bar\eta_{kl}^{\,p}\,\bar r_l^{\,p}$. Hence $\bar c_{k,1}\in\mathfrak j_2$, and $\mathfrak j_2=\mathfrak j+(\bar c_{1,1},\dots,\bar c_{g,1})$.
+4. $\bar V$ kills the ideal $(\bar w_1,\dots,\bar w_g)$ of $B/u$ (which contains $\mathfrak j$, as $\bar w_k^{\,p}=\bar r_k^{\,p}$), and $\bar V(y)=V_A(\pi_0(y))$ for $y\in A[\bar w]$.
+
+*Proof.* (1) Apply $\mathrm V_B$ to $uw_k=s(T_k)$: $u\,\mathrm V_B(w_k)=s(\mathcal VT_k)^{(1)}=\sum_l\big(s(\epsilon_{kl})\,u\,w_l\big)^{(1)}=u^p\big(\sum_ls(\epsilon_{kl})w_l\big)^{(1)}$. Apply it to $u^{2p}w_{k,1}=s(T_k)^p-u^ps(Y_k)$: the right side becomes $u^{p^2}\big((\sum_ls(\epsilon_{kl})w_l)^p\big)^{(1)}-u^p\cdot u^p\big(\sum_ls(\eta_{kl})w_l\big)^{(1)}$. Divide by $u$, resp. $u^{2p}$.
+
+(2) Reduce (1) modulo $u$ ($p\ge3$, so $p^2-2p>0$). Let $\mathfrak m$ be the maximal ideal of the local ring $A^\flat$. $L/\mathfrak mL$ has $k$-basis $T_1,\dots,T_g$ (since $L/L^2=\bigoplus_lA\,T_l$ by 0.1). $\mathcal V$ is an automorphism with $\mathcal V(J)=L$ and $\mathcal V(\mathfrak m)=\mathfrak m$, so the $\mathcal VY_k$ generate $L$; hence $(\eta_{kl}\bmod\mathfrak m)$ is invertible, and so is $\bar\eta$.
+
+(3) $V_A(\bar c_{k,1})=\bar V(\bar W_k^{\,p})=\big(-\sum_l\bar\eta_{kl}\bar w_l\big)^p=-\sum_l\bar\eta_{kl}^{\,p}\bar r_l^{\,p}\in\mathfrak j$, so $\bar c_{k,1}\in V_A^{-1}(\mathfrak j)=\mathfrak j_2$. Since $(\bar\eta_{kl}^{\,p})$ is invertible, the $V_A(\bar c_{k,1})$ generate $\mathfrak j$; as $V_A$ is surjective with kernel $\mathfrak j$, $\mathfrak j_2=\mathfrak j+(\bar c_{k,1})_k$.
+
+(4) By (2) and (1.4): for $y=\sum_{\nu\in[0,p)^g}b_\nu\bar w^\nu$, $\bar V(y)=\sum_\nu V_A(b_\nu)\bar V(\bar w)^\nu=V_A(b_0)$. $\square$
+
+*Example.* For $\mathrm{LT}_2$, $[p](X)=pX+X^{p^2}$: $[p]^\flat=F^2$, $\mathcal V=F$, $Y=-T^{1/p}$, $\eta=-1$, so $\bar V(\bar W)=\bar w$ and $V_A(\bar c_1)=\bar r^{\,p}=-x^{1/p}$, in accordance with $\bar c_1=-x^{1/p^2}$ (5.4ac, §5.3). So $\bar c_1\in\mathfrak j_2\smallsetminus\mathfrak j$: this is the obstruction met in 5.4ac, and (3) identifies it for every $G$.
+
+**Corollary 2.4.** For every $G$ and every $m\ge1$:
+
+1. if $p\mid m$, then $V_A\big(\pi_0(S_m\cap A[\bar w])\big)\subseteq S_{m/p}\cap A$;
+2. $\pi_0(S_m\cap A[\bar w])\subseteq\mathfrak j_{\operatorname{ord}_p(m)}$;
+3. if $\operatorname{ord}_p(m)=1$, then $\pi_0(S_m\cap A[\bar w])\subseteq\mathfrak j$: the weak form of (P), hence Conjecture 5.4(a), holds at every level $m$ with $p\mid m$, $p^2\nmid m$.
+
+*Proof.* (1) Let $y=\operatorname{lt}_m(a)\in S_m\cap A[\bar w]$. By Proposition 2.3(4), $\bar V(y)=V_A(\pi_0(y))\in A$, and by Theorem 2.1, $\bar V(y)\in S_{m/p}$. (2) Put $Q_n=S_n\cap A$. If $p\nmid n$ then $Q_n=0=\mathfrak j_0$ (0.1). By induction on $\operatorname{ord}_p(n)$, using $Q_n\subseteq\pi_0(S_n\cap A[\bar w])$ and (1): $V_A(\pi_0(S_m\cap A[\bar w]))\subseteq Q_{m/p}\subseteq\mathfrak j_{\operatorname{ord}_p(m)-1}$, so $\pi_0(S_m\cap A[\bar w])\subseteq\mathfrak j_{\operatorname{ord}_p(m)}$ by Lemma 1.2. (3) is (2) with $\mathfrak j_1=\mathfrak j$. $\square$
+
+Corollary 2.4(2) is a level-dependent refinement of the bound $\pi_0(S_m)\subseteq\mathfrak i$, $\mathfrak i\supseteq\mathfrak j+(\bar c_{k,l})$, of 5.4ac, Proposition 5.3.
+
+## 3. Adapted elements and an upper bound for $v$
+
+Put $n_l=(l+1)p^l$. For a digit array $E=(e_{k,l})$ let $N(E)\in\mathbf Z_{\ge0}^g$, $N(E)_k=\sum_le_{k,l}p^l$, and
+$$n(E)=\sum_{k,l}e_{k,l}\,n_l ,\qquad n(N):=n(E)\ \text{ for the digit array }E\text{ of }N\in\mathbf Z_{\ge0}^g .$$
+Thus $|N|\le n(N)$, and $n(N)\le(l_0+1)|N|$ if all $N_k<p^{l_0+1}$. Let $\hat s\colon\mathfrak P/p=k[T^{1/p^\infty}][[u]]\to B$ be the reduction of $\mathfrak P\to\Delta$; it is $\sum_iu^ic_i\mapsto\sum_iu^is(c_i)$.
+
+**Lemma 3.1.** Let $E_l=\prod_{i=0}^l\varphi^i(E)^{p^{l-i}}\in\mathfrak S$, so $E_l\equiv u^{n_l}\pmod p$. For all $k$ and $l\ge0$ there is $P_{k,l}\in\mathfrak P$ with
+$$E_l\cdot\delta^l(Z_k)=P_{k,l}\ \text{ in }\Delta,\qquad P_{k,0}=F_k,\qquad P_{k,l+1}\equiv P_{k,l}^{\,p}\pmod{(p,u)} .$$
+Consequently $\phi_{k,l}:=P_{k,l}\bmod p$ satisfies
+$$\hat s(\phi_{k,l})=u^{n_l}w_{k,l},\qquad \phi_{k,l}\equiv T_k^{\,p^l}\pmod u .$$
+
+*Proof.* Induction on $l$; $l=0$ is $EZ_k=F_k$. Drop $k$ and put $\zeta_l=\delta^l(Z)$. Note $E_{l+1}=E^{p^{l+1}}\varphi(E_l)=\varphi^{l+1}(E)\,E_l^{\,p}$. Multiplying $p\,\zeta_{l+1}=\varphi(\zeta_l)-\zeta_l^{\,p}$ by $E_{l+1}$ gives, in $\Delta$,
+$$p\,E_{l+1}\zeta_{l+1}=E^{p^{l+1}}\varphi(P_l)-\varphi^{l+1}(E)\,P_l^{\,p}=:N_{l+1}\in\mathfrak P .$$
+Modulo $p$, $E^{p^{l+1}}\equiv u^{p^{l+1}}\equiv\varphi^{l+1}(E)$ and $\varphi(P_l)\equiv P_l^{\,p}$, so $N_{l+1}\in p\mathfrak P$; $\mathfrak P$ is $p$-torsion-free, so $N_{l+1}=pP_{l+1}$ with a unique $P_{l+1}\in\mathfrak P$, and $E_{l+1}\zeta_{l+1}=P_{l+1}$ because $\Delta$ is $p$-torsion-free. Modulo $u$, $E\equiv-p\equiv\varphi^{l+1}(E)$, so $pP_{l+1}\equiv-p^{p^{l+1}}\varphi(P_l)+pP_l^{\,p}$, and as $\mathfrak P/u$ is $p$-torsion-free, $P_{l+1}\equiv P_l^{\,p}-p^{p^{l+1}-1}\varphi(P_l)\pmod u$. Finally $F_k\equiv T_k\pmod p$. $\square$
+
+For instance $\phi_{k,0}=T_k$ and $\phi_{k,1}=T_k^{\,p}-u^pY_k$.
+
+**Proposition 3.2 (adapted basis).** Let $M\ge1$ and $Q_M=k[T^{1/p^\infty}][u]/(T_1,\dots,T_g,u)^M$, with $k$-basis $u^iT^\alpha$, $i+|\lfloor\alpha\rfloor|<M$; $\hat s$ induces $s_M\colon Q_M\to B/u^M$. Write $\phi^E=\prod_{k,l}\phi_{k,l}^{\,e_{k,l}}$.
+
+1. The elements $u^iT^\rho\phi^E$ with $\rho\in[0,1)^g$ and $i+|N(E)|<M$ form a $k$-basis of $Q_M$.
+2. $s_M(u^iT^\rho\phi^E)=u^{i+n(E)}\,T^\rho w^E$.
+3. Let $x=\sum\lambda_{i,\rho,E}\,u^iT^\rho\phi^E\in Q_M$ and $m<M$. Then $s_M(x)\in u^m(B/u^M)$ if and only if $\lambda_{i,\rho,E}=0$ whenever $i+n(E)<m$, and in that case $s_M(x)\equiv u^m\sum_{i+n(E)=m}\lambda_{i,\rho,E}\,T^\rho w^E\pmod{u^{m+1}}$.
+
+*Proof.* (1) $Q_M$ is graded by the degree in $u$, with finitely many degrees, and by Lemma 3.1 $u^iT^\rho\phi^E=u^iT^{\rho+N(E)}+(\text{terms of }u\text{-degree}>i)$. The leading terms $u^iT^{\rho+N(E)}$ are exactly the basis $u^iT^\alpha$, $i+|\lfloor\alpha\rfloor|<M$ (digit expansion of $\lfloor\alpha\rfloor$). A family that is unitriangular with respect to a finite grading is a basis. (2) is Lemma 3.1. (3) By (2), $s_M(x)=\sum_ju^j\sum_{i+n(E)=j}\lambda_{i,\rho,E}T^\rho w^E$, and the $T^\rho w^E$ are the lifts of the digit basis; the claim is the uniqueness of the expansion $b=\sum_ju^j\beta_j(b)$ in $B$ (5.4ac, 0.2). $\square$
+
+**Corollary 3.3.** Let $m\ge1$ and $a=\sum_\alpha c_\alpha T^\alpha\in\operatorname{Fil}^m$.
+
+1. $c_\alpha=0$ for every $\alpha$ with $n(\lfloor\alpha\rfloor)<m$. Hence for every $0\ne a\in A^\flat$
+$$\operatorname{ord}_L(a)\ \le\ v(a)\ \le\ \nu(a):=\min\{\,n(\lfloor\alpha\rfloor):c_\alpha\ne0\,\}.$$
+2. Every digit monomial $x^\rho\bar w^E$ occurring in $\operatorname{lt}_m(a)$ has $n(E)\le m$. In particular, for $m<3p^2$ the elements of $S_m$ involve no digit $\bar w_{k,l}$ with $l\ge2$.
+
+*Proof.* Let $a'=\sum_{|\lfloor\alpha\rfloor|\le m}c_\alpha T^\alpha$ (a finite sum). Then $a-a'\in L^{m+1}$, so $s(a)\equiv s(a')\pmod{u^{m+1}}$. Let $x$ be the image of $a'$ in $Q_{m+1}$ and $x=\sum\lambda_{i,\rho,E}u^iT^\rho\phi^E$ as in Proposition 3.2(1). Comparing the parts of $u$-degree $0$ gives $\lambda_{0,\rho,E}=c_{\rho+N(E)}$ for $|N(E)|\le m$. By Proposition 3.2(3), $\lambda_{i,\rho,E}=0$ for $i+n(E)<m$; for $i=0$ this is (1) (note $|N|\le n(N)<m$), and $\operatorname{lt}_m(a)=\sum_{i+n(E)=m}\lambda_{i,\rho,E}\,x^\rho\bar w^E$ gives (2), as $n_2=3p^2$. The inequality $\operatorname{ord}_L\le v$ is 0.1. $\square$
+
+Corollary 3.3(2) refines the bound by the conjugate filtration (conjugate degree $|N(E)|\le m$), and extends the last statement of 5.4ac, Theorem 5.1 from $m<2p^2$ to $m<3p^2$.
+
+## 4. (P) at all levels below $p^p$
+
+**Theorem 4.1.** For $1\le j<p^{p-1}$: $\operatorname{Fil}^{pj}\subseteq L^{j+1}$ and $\mathcal V(\operatorname{Fil}^{pj})\subseteq\operatorname{Fil}^{j+1}$. Consequently $\bar V(S_m)=0$ for all $1\le m<p^p$.
+
+*Proof.* Let $a\in\operatorname{Fil}^{pj}$ and let $T^\alpha$ occur in $a$, $N=\lfloor\alpha\rfloor$. By Corollary 3.3(1), $n(N)\ge pj$. If $|N|\le j<p^{p-1}$, then all $N_k<p^{p-1}$, so $n(N)\le(p-1)|N|\le(p-1)j<pj$, a contradiction. Hence $|N|\ge j+1$ for all monomials of $a$, i.e. $a\in L^{j+1}$ (0.1). By Lemma 1.3, $\mathcal Va\in L^{j+1}\subseteq\operatorname{Fil}^{j+1}$, and Theorem 2.1 gives $\bar V(\operatorname{lt}_{pj}(a))=0$. For $p\nmid m$, $\bar V(S_m)=0$ by Theorem 2.1. $\square$
+
+**Theorem 4.2 ((P) below $p^p$).** Let $G$ be connected, $p$ odd.
+
+1. For $1\le m<p^p$: $\pi_0(S_m\cap A[\bar w])\subseteq\mathfrak j$. Hence Conjecture 5.4(a) holds at every level $m<p^p$:
+$$S_m\cap A[\bar w]=\bigoplus_{\substack{\nu\in[0,p)^g\smallsetminus\{0\}\\|\nu|\le m,\ |\nu|\equiv m\ (p)}}A\,\bar w^\nu\ \oplus\ \begin{cases}\mathfrak j&p\mid m\\0&p\nmid m.\end{cases}$$
+2. For $1\le m<\min(3p^2,p^p)$ every $y\in S_m$ has the form $y=\sum_{\nu,\mu\in[0,p)^g}b_{\nu\mu}\bar w^\nu\bar W^\mu$ with $b_{0\mu}\in\mathfrak j$ for all $\mu$. In particular $\pi_0(S_m)\subseteq\mathfrak j$ (the strong form of (P)).
+
+*Proof.* (1) For $y\in S_m\cap A[\bar w]$, $V_A(\pi_0(y))=\bar V(y)=0$ by Proposition 2.3(4) and Theorem 4.1, so $\pi_0(y)\in\ker V_A=\mathfrak j$. The displayed equality follows with 5.4ac, 0.4 and Theorem 4.3 there.
+
+(2) The form of $y$ is Corollary 3.3(2). By Proposition 2.3(2) and Theorem 4.1,
+$$0=\bar V(y)=\sum_\mu V_A(b_{0\mu})\,\ell^\mu,\qquad \ell_k=-\sum_l\bar\eta_{kl}\bar w_l .$$
+$A[\bar w]\cong A[X_1,\dots,X_g]/(X_l^{\,p}-\bar r_l^{\,p})$ is free over $A$ on the $\bar w^\nu$, $\nu\in[0,p)^g$. Since $\bar\eta$ is invertible, $\ell$ is another system of coordinates, $\ell_k^{\,p}=-\sum_l\bar\eta_{kl}^{\,p}\bar r_l^{\,p}=:\rho_k\in A$, and the ideal $(X_l^{\,p}-\bar r_l^{\,p})_l$ equals $(\ell_k^{\,p}-\rho_k)_k$ because $(\bar\eta_{kl}^{\,p})$ is invertible. So $A[\bar w]$ is also free on the $\ell^\mu$, $\mu\in[0,p)^g$, and $V_A(b_{0\mu})=0$ for all $\mu$. $\square$
+
+**Corollary 4.3 (the first instance; 5.4ac, Proposition 5.5).** For every connected $G$ and every $a\in\operatorname{Fil}^{2p^2}$,
+$$\sum_{l=1}^g\bar c_{l,1}\,\theta_0(a_{l^p})\in\mathfrak j .$$
+
+*Proof.* $2p^2<\min(3p^2,p^p)$ for $p\ge3$, so $\pi_0(\operatorname{lt}_{2p^2}(a))\in\mathfrak j$ by Theorem 4.2(2); by 5.4ac, Proposition 5.5 this pure part is $\theta_0(\mathcal T^{2p}a)+\sum_l\bar c_{l,1}\theta_0(a_{l^p})$ with $\theta_0(\mathcal T^{2p}a)\in\mathfrak j$. $\square$
+
+**Remark 4.4 (where the argument stops).** For $j=p^{p-1}$ the monomials $T^\alpha$ with $\lfloor\alpha\rfloor=p^{p-1}e_k$ have $n=p\cdot p^{p-1}=pj$, so Corollary 3.3 allows $a\in\operatorname{Fil}^{p^p}$ with $a\equiv\sum_kT_k^{\,p^{p-1}}[b_k]\pmod{L^{j+1}}$, and then $\operatorname{lt}_{p^p}(a)$ contains $\sum_kb_k\bar w_{k,p-1}$. Whether such $a$ exist with $\bar V(\operatorname{lt}_{p^p}(a))\ne0$ is the first case of the question of §5. The bound $v\le\nu$ is far from sharp for large exponents (for $\mu$, $v(T^{p^l})<2p^l$ while $n_l=(l+1)p^l$), so a sharper upper bound for $v$ would extend the range.
+
