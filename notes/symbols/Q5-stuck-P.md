@@ -177,3 +177,52 @@ $$\sum_{l=1}^g\bar c_{l,1}\,\theta_0(a_{l^p})\in\mathfrak j .$$
 
 **Remark 4.4 (where the argument stops).** For $j=p^{p-1}$ the monomials $T^\alpha$ with $\lfloor\alpha\rfloor=p^{p-1}e_k$ have $n=p\cdot p^{p-1}=pj$, so Corollary 3.3 allows $a\in\operatorname{Fil}^{p^p}$ with $a\equiv\sum_kT_k^{\,p^{p-1}}[b_k]\pmod{L^{j+1}}$, and then $\operatorname{lt}_{p^p}(a)$ contains $\sum_kb_k\bar w_{k,p-1}$. Whether such $a$ exist with $\bar V(\operatorname{lt}_{p^p}(a))\ne0$ is the first case of the question of §5. The bound $v\le\nu$ is far from sharp for large exponents (for $\mu$, $v(T^{p^l})<2p^l$ while $n_l=(l+1)p^l$), so a sharper upper bound for $v$ would extend the range.
 
+## 5. All levels: the property (V)
+
+**5.1 The reduction.** Consider, for a connected $G$:
+
+> **(V)** For every $a\in A^\flat$ with $1\le v(a)<\infty$: $\ v(\mathcal Va)>v(a)/p$.
+
+By Theorem 2.1, (V) is equivalent to each of
+
+* $\bar V(S_m)=0$ for all $m\ge1$;
+* $\mathcal V(\operatorname{Fil}^{pj})\subseteq\operatorname{Fil}^{j+1}$ for all $j\ge1$;
+
+it holds at all levels $m=v(a)$ with $p\nmid m$ (Theorem 2.1) or $m<p^p$ (Theorem 4.1), and it is implied by $S_m\subseteq(\bar w_1,\dots,\bar w_g)$ for all $m\ge1$ (Proposition 2.3(4)). The proof of Theorem 4.2(1) shows:
+
+$$\text{(V) at level }m\ \Longrightarrow\ \pi_0(S_m\cap A[\bar w])\subseteq\mathfrak j,\ \text{ i.e. Conjecture 5.4(a) at level }m .$$
+
+So (P) is reduced to (V) at the levels $m\ge p^p$, $p^2\mid m$. Note that (V) only concerns $s$, $v$ and the automorphism $\mathcal V$ of $A^\flat$; the inequality $v(\mathcal Va)\ge v(a)/p$ is Theorem 2.1, and (V) asks that it be strict away from $v=0$.
+
+**Proposition 5.2 (groups of Frobenius type).** Suppose $\mathcal V=F^r\circ\tau$ with $r\ge0$ and a ring automorphism $\tau$ of $A^\flat$ such that $v(\tau a)\ge v(a)$ for all $a$. Then (V) holds, hence the weak form of (P) and Conjecture 5.4(a) hold at all levels. This applies to
+
+1. $G=\mu_{p^\infty}^g$ ($r=0$; $\mathfrak j=0$), recovering 5.4ac, Theorem 5.4;
+2. $G=H^g$ for the Lubin–Tate group $H$ of height $h$ with $[p](X)=pX+X^{p^h}$ ($r=h-1$).
+
+*Proof.* $v(F^rb)=v(b^{p^r})\ge p^rv(b)$, so $v(\mathcal Va)\ge p^rv(\tau a)\ge v(a)>v(a)/p$ if $v(a)\ge1$. In (1) and (2) $G$ and the chart are defined over $\mathbf Z_p$, so $B=B_0\otimes_{\mathbf F_p[[u]]}k[[u]]$ and $A^\flat=A_0^\flat\hat\otimes_{\mathbf F_p}k$, and $\tau=\mathrm{id}\otimes\sigma^{-1}$ preserves $v$. For $\mu^g$ the Verschiebung of $\mu_{p^n}$ over $\mathbf F_p$ is the identity, so $\mathcal V=\tau$. For $H^g$, $[p]^*=F^h$ on $A_0$ (the level structure is $x^{1/q^n}\mapsto x^{1/q^{n-1}}$, and $x=0$), so $[p]^\flat=F^h$ and $\mathcal V=[p]^\flat F^{-1}=F^{h-1}$ on $A_0^\flat$. $\square$
+
+For a product of groups of different types, e.g. $\mathrm{LT}_2\times\mu$ where $\mathcal V=F\otimes\mathrm{id}$, (V) is not a formal consequence: there $v(\mathcal Va)\ge v(a)$ fails (§6: $\min\{v(\mathcal Va):a\in\operatorname{Fil}^6\}=5$).
+
+**Proposition 5.3 (extending the range).** Let $t_l=\min_kv\big((\mathcal VT_k)^{p^l}\big)$, and let $l_1\le\infty$ be such that $t_l>(l+1)p^{l-1}$ for all $l<l_1$. Then (V), hence Conjecture 5.4(a), holds at all levels $m<p^{l_1+1}$. One can always take $l_1=p-1$ (as $t_l\ge p^l$), and
+
+1. $l_1=p$ if $\omega_k^{\,p^{p-1}}=0$ for all $k$, where $\omega_k=\operatorname{lt}_1(\mathcal VT_k)=\sum_l\bar\epsilon_{kl}\bar w_l$ and $\omega_k^{\,p^n}=\sum_l\bar\epsilon_{kl}^{\,p^n}\bar r_l^{\,p^n}$; for instance if $\bar r_l^{\,p^{p-1}}=0$ for all $l$;
+2. $l_1=\kappa p-1$ if $v(\mathcal VT_k)\ge\kappa$ for all $k$.
+
+*Proof.* Let $1\le j<p^{l_1}$, $a\in\operatorname{Fil}^{pj}$, and write $a=a'+a''$ with $a''\in L^{j+1}$ and $a'$ a finite sum of monomials $T^\alpha$ with $|N|\le j$, $N=\lfloor\alpha\rfloor$. Then $\mathcal Va''\in L^{j+1}\subseteq\operatorname{Fil}^{j+1}$. For a monomial of $a'$, the digits $e_{k,l}$ of $N$ vanish for $l\ge l_1$, $n(N)\ge pj$ by Corollary 3.3, and
+$$\mathcal V(T^\alpha)=\mathcal V(T^{\{\alpha\}})\prod_{k,l}\big((\mathcal VT_k)^{p^l}\big)^{e_{k,l}},\qquad v\big(\mathcal V(T^\alpha)\big)\ \ge\ \sum_{k,l}e_{k,l}t_l\ >\ \sum_{k,l}e_{k,l}\frac{n_l}p=\frac{n(N)}p\ \ge\ j .$$
+So $\mathcal Va\in\operatorname{Fil}^{j+1}$. For (1): $t_{p-1}>p^{p-1}=n_{p-1}/p$ iff $\operatorname{lt}_{p^{p-1}}\big((\mathcal VT_k)^{p^{p-1}}\big)=\omega_k^{\,p^{p-1}}$ vanishes for all $k$. For (2): $t_l\ge\kappa p^l>(l+1)p^{l-1}$ iff $l+1<\kappa p$. $\square$
+
+So the first case in which Conjecture 5.4(a) is open is the level $m=p^p$ for a group $G$ with $\omega_k^{\,p^{p-1}}\ne0$ for some $k$; the question there is whether an element $a\equiv\sum_kT_k^{\,p^{p-1}}[b_k]\pmod{L^{p^{p-1}+1}}$ of $\operatorname{Fil}^{p^p}$ can have $\sum_kV_A(b_k)\,\omega_k^{\,p^{p-1}}\ne0$ (Remark 4.4). For $p=3$ this needs $\bar r_l^{\,9}\ne0$ for some $l$, which excludes $\mu^g$, $\mathrm{LT}_2$-factors and the Lubin–Tate duals; we have no explicit chart of such a group with $g\ge2$ in which to test it.
+
+**Proposition 5.4 (the element $c_{k,1}$).** Let $Z_k=F\widetilde{\delta f_k}\in A^\flat$ be the Frobenius of a lift of $\delta(f_k)\bmod p$, where $F_k=T_k-pf_k$. Then in $B$
+$$w_{k,1}^{\,p}=s(Z_k)-\sum_{i=1}^{p-1}\frac1p\binom pi\,s(Y_k)^i\,u^{p(p-i)}\,w_{k,1}^{\,p-i}+u^{p^2}\,w_k^{\,p(p-1)}\,w_{k,1}+u^{p^2}\,w_{k,2} .$$
+In particular $c_{k,1}=w_{k,1}^{\,p}-u^{p^2}w_{k,2}$ is given by the first three terms, $\bar c_{k,1}=\theta_0(Z_k)$, and by Proposition 2.3(3) $\ V_A(\theta_0(Z_k))=-\sum_l\bar\eta_{kl}^{\,p}\,\theta_0(Y_l)$.
+
+*Proof.* Drop $k$, write $\zeta_l=\delta^l(Z)$, and use $\delta(xy)=\delta(x)y^p+\varphi(x)\delta(y)$. From $E\zeta_0=F$: $\varphi(E)\zeta_1=\delta(F)-\delta(E)\zeta_0^{\,p}$. Applying $\delta$ and reducing modulo $p$, with $\delta(E)\equiv-1$, $\delta(\varphi E)\equiv-1$, $\delta(-\delta E)\equiv-u^{p(p-1)}$ and $\delta(\zeta_0^{\,p})\equiv0$:
+$$-w_1^{\,p}+u^{p^2}w_2=\overline{\delta^2F}-u^{p(p-1)}w^{p^2}-\sum_{i=1}^{p-1}\frac1p\binom pi\big(\overline{\delta F}\big)^i\,w^{p(p-i)} .$$
+Here $\overline{\delta F}=-Y$ (this is $w^p=s(Y)+u^pw_1$). With $X=u^pw_1=w^p-Y$, $\sum_{i=1}^{p-1}\frac1p\binom pi(-Y)^i(Y+X)^{p-i}=\frac1p\big(X^p-(Y+X)^p+Y^p\big)=-\sum_{i=1}^{p-1}\frac1p\binom piY^iX^{p-i}$. Next $\delta F=-\varphi(f)+pG$ with $G\equiv T^{p-1}f\pmod p$, so $\overline{\delta^2F}=-\overline{\delta f}^{\,p}+T^{p(p-1)}\bar f^{\,p}=-Z+T^{p(p-1)}Y$. Finally $-T^{p(p-1)}Y+u^{p(p-1)}w^{p^2}=u^{p(p-1)}w^{p(p-1)}(w^p-Y)=u^{p^2}w^{p(p-1)}w_1$. $\square$
+
+For $\mathrm{LT}_2$: $Y=-T^{1/p}$, $Z=-T^{1/p^2}$. For $\mu$: $Y=-\lambda(T)$ and $Z=-H(1+T)-T^{p(p-1)}\lambda(T)$ with $\lambda(T)=((1+T)^p-1-T^p)/p$, $G(e)=-((e-1)^p-e^p+1)/p$, $H(e)=(G(e^p)-G(e)^p)/p$; the formula was checked symbolically in this case (`check_w1p.py`, §6). Proposition 5.4 is not used in §§1–4; it makes the engine of §6 exact modulo $u^{3p^2+1}$.
+
+**Remark 5.5 (structure, not proved and not used).** The following picture is suggested by the computations. (a) $\ker\bar V=(\bar w_1,\dots,\bar w_g)$ and $\bar V$ is surjective, with $\bar V(\bar w_{k,l+1})\equiv-\sum_i\bar\eta_{ki}\bar w_{i,l}$ modulo terms of lower $n$-degree; then (V) is equivalent to $S_m\subseteq(\bar w_1,\dots,\bar w_g)$ for $m\ge1$, and it implies the strong form $\pi_0(S_m)\subseteq\mathfrak j$ at all levels. (b) $\mathrm V\colon\mathcal G^{(1)}\to\mathcal G=\operatorname{Spf}B$ is a closed immersion with cokernel a finite flat group scheme $\mathcal H$ of order $p^h$ over $k[[u]]$ killed by Verschiebung, whose coordinate ring is generated by primitive elements of $B$ (the mod $p$ prismatic logarithms; for $\mu$, $p=3$: $\ell=w+uw^2-u^2w_1-\cdots$ with $\ell^3=-u\ell$), and whose special fibre is $\operatorname{Spec}k[\bar w_1,\dots,\bar w_g]$, of order $p^g\cdot p^{h-g}$ ($\bar w_k^{\,p}=\bar r_k^{\,p}$ generate the coordinate ring of $T_pG_k/V$). In these terms (V) says that the functions $u^{-m}s(a)$, $a\in\operatorname{Fil}^m$, $m\ge1$, vanish on the special fibre of $\mathrm V(\mathcal G^{(1)})$.
+
