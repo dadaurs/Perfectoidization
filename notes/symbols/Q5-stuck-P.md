@@ -86,7 +86,7 @@ $$\mathrm V_B\big(s(a)\big)=s(\mathcal Va)\otimes1\quad\text{in }B^{(1)} .$$
 $$\bar V\big(\operatorname{lt}_m(a)\big)=\begin{cases}\operatorname{lt}_{m/p}(\mathcal Va)&\text{if }p\mid m\text{ and }v(\mathcal Va)=m/p,\\0&\text{otherwise.}\end{cases}$$
 In particular $\bar V(S_m)\subseteq S_{m/p}$ if $p\mid m$, and $\bar V(S_m)=0$ if $p\nmid m$.
 
-*Proof.* Write $s(a)=u^mb$ and $s(\mathcal Va)=u^nb_1$ with $n=v(\mathcal Va)$, $b_1\notin uB$ (if $\mathcal Va=0$ there is nothing to prove, as then $a=0$). $\mathrm V_B$ is $k[[u]]$-linear, so by Proposition 1.6 and (0.1)
+*Proof.* Write $s(a)=u^mb$ and $s(\mathcal Va)=u^nb_1$ with $n=v(\mathcal Va)$, $b_1\notin uB$ (if $s(\mathcal Va)=0$, the computation below gives $\mathrm V_B(b)=0$; in fact $s$ is injective by Corollary 3.3). $\mathrm V_B$ is $k[[u]]$-linear, so by Proposition 1.6 and (0.1)
 $$u^m\,\mathrm V_B(b)=\mathrm V_B(s(a))=s(\mathcal Va)^{(1)}=u^{pn}\,b_1^{(1)},\qquad b_1^{(1)}\notin uB^{(1)} .$$
 As $u$ is regular on $B^{(1)}$, $pn\ge m$ and $\mathrm V_B(b)=u^{pn-m}b_1^{(1)}$. Reducing modulo $u$ gives $\mathrm V_{B/u}(\bar b)=\bar b_1\otimes1$ if $pn=m$ and $0$ otherwise; and $\bar b=\operatorname{lt}_m(a)$, $\bar b_1=\operatorname{lt}_n(\mathcal Va)$. $\square$
 
@@ -201,7 +201,7 @@ So (P) is reduced to (V) at the levels $m\ge p^p$, $p^2\mid m$. Note that (V) on
 1. $G=\mu_{p^\infty}^g$ ($r=0$; $\mathfrak j=0$), recovering 5.4ac, Theorem 5.4;
 2. $G=H^g$ for the Lubin–Tate group $H$ of height $h$ with $[p](X)=pX+X^{p^h}$ ($r=h-1$).
 
-*Proof.* $v(F^rb)=v(b^{p^r})\ge p^rv(b)$, so $v(\mathcal Va)\ge p^rv(\tau a)\ge v(a)>v(a)/p$ if $v(a)\ge1$. In (1) and (2) $G$ and the chart are defined over $\mathbf Z_p$, so $B=B_0\otimes_{\mathbf F_p[[u]]}k[[u]]$ and $A^\flat=A_0^\flat\hat\otimes_{\mathbf F_p}k$, and $\tau=\mathrm{id}\otimes\sigma^{-1}$ preserves $v$. For $\mu^g$ the Verschiebung of $\mu_{p^n}$ over $\mathbf F_p$ is the identity, so $\mathcal V=\tau$. For $H^g$, $[p]^*=F^h$ on $A_0$ (the level structure is $x^{1/q^n}\mapsto x^{1/q^{n-1}}$, and $x=0$), so $[p]^\flat=F^h$ and $\mathcal V=[p]^\flat F^{-1}=F^{h-1}$ on $A_0^\flat$. $\square$
+*Proof.* $v(F^rb)=v(b^{p^r})\ge p^rv(b)$, so $v(\mathcal Va)\ge p^rv(\tau a)\ge v(a)>v(a)/p$ if $v(a)\ge1$. In (1) and (2) $G$ and the chart are defined over $\mathbf Z_p$, so $B=B_0\otimes_{\mathbf F_p[[u]]}k[[u]]$ and $A^\flat=A_0^\flat\hat\otimes_{\mathbf F_p}k$, and every $\mathrm{id}\otimes\sigma^n$ preserves $v$. For $\mu^g$ the Verschiebung of $\mu_{p^n}$ over $\mathbf F_p$ is the identity, so $\mathcal V=\mathrm{id}\otimes\sigma^{-1}=:\tau$. For $H^g$, $[p]^*=F^h$ on $A_0$ (multiplication by $p$ sends the level-$n$ coordinate $x^{1/q^n}$ to the level-$(n-1)$ coordinate $x^{1/q^{n-1}}$, $q=p^h$), so $[p]^\flat=F^h$ and $\mathcal V=[p]^\flat F^{-1}=F^{h-1}$ on $A_0^\flat$; as $\mathcal V$ is $\sigma^{-1}$-semilinear, $\mathcal V=F^{h-1}\circ\tau$ on $A^\flat$ with $\tau=\mathrm{id}\otimes\sigma^{-h}$. $\square$
 
 For a product of groups of different types, e.g. $\mathrm{LT}_2\times\mu$ where $\mathcal V=F\otimes\mathrm{id}$, (V) is not a formal consequence: there $v(\mathcal Va)\ge v(a)$ fails (§6: $\min\{v(\mathcal Va):a\in\operatorname{Fil}^6\}=5$).
 
@@ -216,7 +216,7 @@ So $\mathcal Va\in\operatorname{Fil}^{j+1}$. For (1): $t_{p-1}>p^{p-1}=n_{p-1}/p
 
 So the first case in which Conjecture 5.4(a) is open is the level $m=p^p$ for a group $G$ with $\omega_k^{\,p^{p-1}}\ne0$ for some $k$; the question there is whether an element $a\equiv\sum_kT_k^{\,p^{p-1}}[b_k]\pmod{L^{p^{p-1}+1}}$ of $\operatorname{Fil}^{p^p}$ can have $\sum_kV_A(b_k)\,\omega_k^{\,p^{p-1}}\ne0$ (Remark 4.4). For $p=3$ this needs $\bar r_l^{\,9}\ne0$ for some $l$, which excludes $\mu^g$, $\mathrm{LT}_2$-factors and the Lubin–Tate duals; we have no explicit chart of such a group with $g\ge2$ in which to test it.
 
-**Proposition 5.4 (the element $c_{k,1}$).** Let $Z_k=F\widetilde{\delta f_k}\in A^\flat$ be the Frobenius of a lift of $\delta(f_k)\bmod p$, where $F_k=T_k-pf_k$. Then in $B$
+**Proposition 5.4 (the element $c_{k,1}$).** Write $F_k=T_k-pf_k$ with $f_k$ in the $u$-free part of $\mathfrak P$, so that $Y_k=(f_k\bmod p)^p$, and put $Z_k=(\delta(f_k)\bmod p)^p\in A^\flat$. Then in $B$
 $$w_{k,1}^{\,p}=s(Z_k)-\sum_{i=1}^{p-1}\frac1p\binom pi\,s(Y_k)^i\,u^{p(p-i)}\,w_{k,1}^{\,p-i}+u^{p^2}\,w_k^{\,p(p-1)}\,w_{k,1}+u^{p^2}\,w_{k,2} .$$
 In particular $c_{k,1}=w_{k,1}^{\,p}-u^{p^2}w_{k,2}$ is given by the first three terms, $\bar c_{k,1}=\theta_0(Z_k)$, and by Proposition 2.3(3) $\ V_A(\theta_0(Z_k))=-\sum_l\bar\eta_{kl}^{\,p}\,\theta_0(Y_l)$.
 
@@ -238,7 +238,7 @@ Scripts are in `scripts/symbols/stuckP/` (Python 3 with numpy; `check_w1p.py` ne
   the pure part $S_m\cap A$ is $0$ modulo $\mathfrak j$ for every $m$; the projection of $S_m$ to the digit monomials without $\bar w_1,\bar w_2$ and with coefficient $x^\rho\notin\mathfrak j$ is $0$ for every $m$, i.e. $S_m\subseteq(\bar w_1,\bar w_2)$, which gives (V) and the strong form of (P); and $\min\{v(\mathcal Va):a\in\operatorname{Fil}^m\}=1,2,4,4,5,5,6,8,9,9,10,10$ for $m=1,\dots,12$ and $\ge11$ for $13\le m\le27$ (here $\mathcal V=F\otimes\mathrm{id}$).
 * `python3 symbols_3p2.py 3 LT2 LT2 27` — $26892$ monomials, $31408$ basis elements ($20$ s, about $2$ GB): same three tests, all $0$ for $m\le27$ ($\dim S_{18}=720$, $\dim S_{27}=747$). Here (V) is Proposition 5.2.
 * `python3 ltdual_2p2.py 3 3 1` — Lubin–Tate dual of degree $3$ ($g=2$; model of [lt-dual-diagonal-filtration](../lt-dual-diagonal-filtration.md), $\mathcal V\colon T_0\mapsto T_1\mapsto T_0^{\,p}$), modulo $u^{19}$, with $\bar c_{0,1}\equiv-x_0^{1/p}$, $\bar c_{1,1}\equiv0$ modulo $\mathfrak j$ from Proposition 2.3(3). $1167$ monomials, $1619$ basis elements; $\dim S_m$ ($m\le13$) reproduces the table of 5.4ac, §6; pure symbols modulo $\mathfrak j$: $0$ for all $m\le18$; $S_m\subseteq(\bar w_0,\bar w_1)+\mathfrak j$: yes for all $m\le18$.
-* `python3 symbols_prod.py 3 LT2 mu 18`, `python3 vmin.py 3 LT2 mu`, `python3 ordL.py 3 LT2 mu` — the first versions (modulo $u^{19}$), with the same results; `ordL.py` gives $\min\{\operatorname{ord}_L(a):a\in\operatorname{Fil}^m\}=1,2,3,3,3,3,4,5,6,6,6,6,7,8,9,9,9,9$ for $m=1,\dots,18$, always $\ge\lfloor m/p\rfloor+1$ (Theorem 4.1), with equality at $m=6$.
+* `python3 symbols_prod.py 3 LT2 mu 18`, `python3 vmin.py 3 LT2 mu`, `python3 ordL.py 3 LT2 mu` — the first versions (modulo $u^{19}$), with the same results; `ordL.py` gives $\min\{\operatorname{ord}_L(a):a\in\operatorname{Fil}^m\}=1,2,3,3,3,3,4,5,6,6,6,6,7,8,9,9,9,9$ for $m=1,\dots,18$, always $\ge\lfloor m/p\rfloor+1$ (Theorem 4.1), with equality only at $m=1$ and $m=6$.
 
 All these groups have $\bar r_l^{\,p^2}=0$, so for $p=3$ they are covered by Proposition 5.3(1) up to $m<81$: the runs at $18<m\le27$ check the engine and the theory, not the open case.
 
