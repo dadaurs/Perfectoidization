@@ -36,3 +36,46 @@ Here $o_m(n)$ is the exponent at which the term $n$ has level exactly $m$: $(p\,
 **0.3 The cost.** For an integer $j\ge0$ with digits $j=\sum_ij^{(i)}p^i$ put
 $$\omega(j)=\sum_{l=1}^jp^{v_p(l)},\qquad d(j)=\frac{p\,\omega(j)-j}{p-1}=\sum_{e\ge0}p^e\Big\lfloor\frac j{p^e}\Big\rfloor=\sum_{i\ge0}(i+1)\,j^{(i)}p^i,$$
 and $d(j)=\sum_kd(j_k)$, $\omega(j)=\sum_k\omega(j_k)$ for multi-indices. (Counting the $l\le j$ with $v_p(l)\ge e$: $\omega(j)=j+\sum_{e\ge1}(p^e-p^{e-1})\lfloor j/p^e\rfloor$, which gives the second formula; the third follows from $\lfloor j/p^e\rfloor=\sum_{i\ge e}j^{(i)}p^{i-e}$.) So $d(j)=j$ for $j<p$, $d(p)=2p$, $d(p^2)=3p^2$; $d$ is strictly increasing and $d(j)\ge j$. In terms of the digit monomials $\prod_{k,i}\gamma_{p^i}(t_k)^{n_k^{(i)}}=(\text{unit})\cdot\gamma_n$: a first-order digit costs $1$, a second-order digit costs $2p$.
+
+## 1. The Pochhammer basis and the cost bound
+
+**1.1 Definitions.** For $l\ge0$ let $\theta_l=\epsilon^l-1\in\mathbf F_p[[q]]$. Writing $l=p^el'$ with $p\nmid l'$, $\theta_l=(1+q^{p^e})^{l'}-1$, so
+$$\operatorname{ord}_q\theta_l=p^{v_p(l)},\qquad\operatorname{lc}(\theta_l)=l/p^{v_p(l)}\in\mathbf F_p^\times\qquad(l\ge1).$$
+In one variable put
+$$\pi_j(x)=\prod_{l=0}^{j-1}(x-\theta_l)=\prod_{l=0}^{j-1}(Z-\epsilon^l)\quad(Z=1+x),\qquad A_j=\epsilon^{\binom j2}\prod_{l=1}^j\theta_l,\qquad u_j=\operatorname{lc}(A_j)=\prod_{l=1}^j\frac l{p^{v_p(l)}}\in\mathbf F_p^\times ,$$
+so that $\operatorname{ord}_qA_j=\omega(j)$; for multi-indices $\pi_j=\prod_k\pi_{j_k}(x_k)$, $A_j=\prod_kA_{j_k}$, $u_j=\prod_ku_{j_k}$. Since $\pi_j=x^j+\sum_{i<j}a_{ji}x^i$ with $a_{ji}\in q^{|j-i|}\mathbf F_p[[q]]$ (sums over $i\le j$), every family $(H_j)_j$ in $k[[q]]$ gives a convergent series $\sum_jH_j\pi_j\in k[[q]][[x]]$, and every $h\in k[[q]][[x]]$ is uniquely of this form: the map $(H_j)_j\mapsto(h_i)_i=(H_i+\sum_{j>i}H_ja_{ji})_i$ is the identity modulo $q$ on the $q$-adically complete module $\prod_jk[[q]]$. Moreover
+$$h_i\equiv H_i\pmod q,\qquad c_n\Big(\sum_jH_j\pi_j\Big)=\sum_jH_j\,c_n(\pi_j) \tag{1.1}$$
+(the double series $\sum_{i\le j}H_ja_{ji}c_n(x^i)$ has terms of order $\ge|j-i|+|i|\ge|j|$ by (0.1), so it may be rearranged).
+
+**Lemma 1.2.** In one variable, $c_n(\pi_j)=A_j\,h_{n-j}(\theta_1,\dots,\theta_j)$, with $h_r$ the complete homogeneous symmetric polynomial of degree $r$ ($h_r=0$ for $r<0$, $h_0=1$). Equivalently $\sum_nc_n(\pi_j)w^n=A_jw^j\prod_{r=1}^j(1-\theta_rw)^{-1}$. Hence $c_n(\pi_j)=0$ for $n<j$, $c_j(\pi_j)=A_j$, and $\operatorname{ord}_qc_n(\pi_j)\ge\omega(j)+n-j$.
+
+*Proof.* Let $T$ be the operator $H(Z)\mapsto H(\epsilon Z)$ on $\mathbf F_p[[q]][Z]$. Then $f_{TH}(a)=f_H(a+1)$, so $c_n(H)=((T-1)^nH)(1)$. From $\pi_j(\epsilon Z)=\epsilon^j(Z-\epsilon^{-1})\pi_{j-1}(Z)$ and $\pi_j(Z)=(Z-\epsilon^{j-1})\pi_{j-1}(Z)$,
+$$(T-1)\pi_j=(\epsilon^j-1)\,Z\,\pi_{j-1}=\theta_j\,\pi_j+\theta_j\epsilon^{j-1}\pi_{j-1}\qquad(j\ge1),\qquad(T-1)\pi_0=0 .$$
+Since $\pi_i(1)=\delta_{i0}$, $c_n(\pi_j)$ is the coefficient of $\pi_0$ in $(T-1)^n\pi_j$. In the bidiagonal recursion a path from $j$ to $0$ in $n$ steps descends $j$ times, with weight $\prod_{l=1}^j\theta_l\epsilon^{l-1}=A_j$, and stays $n-j$ times at indices $i\in\{1,\dots,j\}$ with weight $\theta_i$ each (it cannot stay at $0$). Summing over paths gives $A_jh_{n-j}(\theta_1,\dots,\theta_j)$. Each $\theta_i$ has order $\ge1$. $\square$
+
+**Theorem 1.3 (orthogonality).** Let $h=\sum_jH_j\pi_j\in k[[q]][[x_1,x_2]]$, $H_j\in k[[q]]$. Then
+$$v(h)=\min_j\Big(d(j)+\frac p{p-1}\operatorname{ord}_qH_j\Big),$$
+and for every $(n,o)$ of level $(po-|n|)/(p-1)=v(h)$,
+$$[q^o]\,c_n(h)=u_n\,[q^{\,o-\omega(n)}]H_n ,\qquad o-\omega(n)=\frac{p-1}p\big(v(h)-d(n)\big),$$
+where the right side is $0$ if $o-\omega(n)<0$. In words: $v(\pi_j)=d(j)$, the leading form of $\pi_j$ is $u_j\gamma_j$, and there is no cancellation between different $j$.
+
+*Proof.* Let $m_0$ be the minimum on the right; it is attained since $d(j)\to\infty$. By (1.1) and Lemma 1.2 (applied in each variable), $c_n(h)=\sum_{j\le n}H_jc_n(\pi_j)$ and $\operatorname{ord}_qc_n(\pi_j)\ge\omega(j)+|n-j|$. So the term $(j,n)$ has level
+$$\frac{p\operatorname{ord}_q\big(H_jc_n(\pi_j)\big)-|n|}{p-1}\ \ge\ \frac{p\operatorname{ord}_qH_j+p\,\omega(j)-|j|}{p-1}+|n-j|\ =\ \frac p{p-1}\operatorname{ord}_qH_j+d(j)+|n-j|\ \ge\ m_0+|n-j| .$$
+Hence $v(h)\ge m_0$, and if $(po-|n|)/(p-1)=m_0$ then only $j=n$ contributes to $[q^o]c_n(h)$: $[q^o]c_n(h)=[q^o](H_nA_n)=u_n[q^{o-\omega(n)}]H_n$, because $\operatorname{ord}_q(H_nA_n)\ge o$ and $\operatorname{ord}_qA_n=\omega(n)$. For $n$ attaining $m_0$ and $o=\omega(n)+\operatorname{ord}_qH_n$ this is $u_n\operatorname{lc}(H_n)\ne0$, so $v(h)=m_0$. $\square$
+
+**Corollary 1.4.** Let $h=\sum_ih_ix^i\in P$ and $m\ge0$.
+
+1. $h_i=0$ for every $i$ with $d(i)<v(h)$. So $\operatorname{Fil}^m\subseteq\{h:h_i=0\text{ whenever }d(i)<m\}$.
+2. If $h\in\operatorname{Fil}^m$ and $\lambda^{(m)}_n(h)\ne0$, then $d(n)\le m$ and $d(n)\equiv m\pmod p$. So
+$$\Sigma_m\subseteq\operatorname{span}_k\{\gamma_n:\ d(n)\le m,\ d(n)\equiv m\ (p)\}.$$
+3. If $h\in\operatorname{Fil}^m$ and $d(n)=m$, then $\lambda^{(m)}_n(h)=u_nh_n$.
+4. If $h\in\operatorname{Fil}^m$, then for every $n$ with $|n|\equiv m\ (p)$
+$$\lambda^{(m)}_n(h)=\sum_{i:\ d(i)\ge m}h_i\,[q^{o_m(n)}]\,c_n(x^i),$$
+a finite sum (only $i$ with $i_k\le o_m(n)$ contribute, by (0.1)).
+
+*Proof.* Write $h=\sum H_j\pi_j$; by (1.1), $h_i=H_i(0)$. (1) If $d(i)<v(h)$, Theorem 1.3 gives $\operatorname{ord}_qH_i>0$. (2), (3) If $v(h)>m$ all $\lambda^{(m)}_n(h)$ vanish, and $h_n=0$ for $d(n)=m$ by (1). If $v(h)=m$, Theorem 1.3 with $o=o_m(n)$ gives $\lambda^{(m)}_n(h)=u_n[q^{(p-1)(m-d(n))/p}]H_n$, which vanishes unless $(p-1)(m-d(n))/p\in\mathbf Z_{\ge0}$, and equals $u_nH_n(0)$ if $d(n)=m$. (4) $c_n(h)=\sum_ih_ic_n(x^i)$ and (1). $\square$
+
+**Remarks 1.5.** (1) The bound of [bd, Theorem A(iii)] (equivalently the conjugate-filtration bound [Q5, Lemma 0.5]) is $|n|\le m$: there a second-order digit costs $p$. Corollary 1.4(2) is the sharpening asked for in (U)(c): it costs $2p$. Note $d(n)\equiv|n|\pmod p$, so the congruence is the Sen weight condition.
+(2) Corollary 1.4(1) gives $v(x^i)\le d(i)$; indeed $v(x^i)=\sum_k\beta(i_k)$, $\beta(M)=M+\lfloor(M-1)/(p-1)\rfloor\le d(M)$.
+(3) Parts (1) and (2) are dual to each other under the symmetric pairing (0.1): (2) bounds the Mahler index $n$ of a leading term by the level, (1) bounds the monomial index $i$. Part (4) uses both at once: a leading coefficient $\lambda^{(m)}_n$ can only be fed by monomials $x^i$ with $d(i)\ge m$, while (0.1) forces $i_k\le o_m(n)$ in each variable. When these two requirements are incompatible, $\lambda^{(m)}_n$ vanishes on $\operatorname{Fil}^m$ although $d(n)\le m$ and $d(n)\equiv m$. This is the mechanism of the exception $t=p$ (Proposition 2.3).
+(4) Theorem 1.3 computes $v$ on all of $k[[q]][[x]]$, where it is "monomial" in the basis $\pi_j$. The difficulty of $\Sigma_m$ is the position of the subspace $P$ (constant coefficients in the basis $x^i$) relative to the basis $\pi_j$.
