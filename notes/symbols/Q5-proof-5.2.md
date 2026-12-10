@@ -228,15 +228,16 @@ The largest runs take about one minute (`7 1 2 3`) and 42 s (`3 2 3 7`).
 $$\bar N_j\cap\operatorname{Fil}_c=\{\bar y_0\in\operatorname{Fil}_c:\ \exists\,y_1,y_2,\dots\ \text{with}\ \textstyle\sum_tu^{pt}F(y_t)\equiv0\bmod u^j\}$$
 by linear algebra over $\mathbf F_p$. It then compares the codimension of $\bar N_j\cap\operatorname{Fil}_c$ in $\operatorname{Fil}_c$ with the count
 $$\#\{(\nu,n_1,n_2):\ n_1+n_2\le c,\ |\nu|+p(n_1+n_2)<j\},$$
-which Theorem 4.4 predicts (Corollary 4.5(1) and Proposition 4.2 identify $\operatorname{Fil}_c$ with $\mathcal P_c$).
+which Theorem 4.4 predicts. Indeed, by Proposition 4.2 and Lemma 1.4(2), $\operatorname{Fil}_c=\mathcal P_c$ is spanned by the basis vectors $x^\rho\varpi^e$ with $\sum_{k,l}e_{kl}p^l\le c$. By Theorem 4.4(2), $\bar N_j$ is spanned by those of weight $\ge j$. So the codimension counts the basis vectors of degree $\le c$ and weight $<j$. On the slot family, $x^\rho=y^\nu$ and $\sum_le_{kl}p^l=n_k$.
 
 | `p cmax jmax` | result |
 |---|---|
 | `3 4 13` | codimension $=$ prediction for all $1\le j\le13$, $0\le c\le4$ |
-| `3 6 20` | codimension $=$ prediction for all $1\le j\le17$, $0\le c\le6$ (run in progress) |
+| `3 6 20` | codimension $=$ prediction for all $1\le j\le20$, $0\le c\le6$ (9 min) |
 | `5 2 12` | codimension $=$ prediction for all $1\le j\le12$, $0\le c\le2$ |
+| `5 3 16` | codimension $=$ prediction for all $1\le j\le16$, $0\le c\le3$ |
 
-For $p=3$, $c\ge3$, these runs include $\mathcal P$-degrees with a nonzero second base-$p$ digit, so they test the elements $\varpi_{k,1}=\gamma_9(t_k)$. Sample row (`p=3`, $j=13$, $c=0,\dots,4$): codimensions $[9,27,54,86,91]$.
+For $p=3$, $c\ge3$, these runs include $\mathcal P$-degrees with a nonzero second base-$p$ digit, so they test the elements $\varpi_{k,1}=\gamma_9(t_k)$. Sample row (`p=3`, $j=20$, $c=0,\dots,6$): codimensions $[9,27,54,90,135,189,210]$.
 
 For $g=1$, the brute-force evidence recorded in Q5, §2 (`nygaard_image.py 3 20 15` and `nygaard_image.py 5 24 15`) is the same count with $g=1$. It agrees with Theorem 4.4 for $c\le20$, resp. $c\le24$.
 
