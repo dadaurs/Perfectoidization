@@ -108,6 +108,13 @@ So the carry sum does **not** vanish modulo $p$ on $\operatorname{Im}(\mathcal R
 
 Sanity check of Theorem 3.1 (`scripts/frobenius_image*.py`): $F_A(\mathcal R)\subseteq\mathcal R^+$ always, and $\dim\big(F_A(\mathcal R_{N'})\cap\mathbf F_2[\Gamma_2]\big)=0,1,3,3,3$ for $N'=3,4,5,6,7$ ($\dim\mathcal R^+_2=5$); the socle $x_1^{3/4}x_2^{3/4}$ appears at $N'=4$. Since $\mathfrak L_2=\mathcal R_2^+$ here, the theorem predicts that this reaches $5$ for $N'$ large. This is **not yet confirmed**: by the Dickson–line Hilbert function, preimages of the two missing classes (initial degree $\tfrac12$) are only possible from $N'\ge6$, where the count is borderline, and at $N'=7$ the dimension is still $3$ ($\dim\mathcal R_7=12544$, $\dim F_A(\mathcal R_7)=1632$). Until the value $5$ is seen, Theorem 3.1 rests on the proof alone; its inputs beyond the proof file are Lemma 2.1 and the fibre product $R=R/yR\times_{A'}C$.
 
+*Recheck (Q3-proofs.md §7.1, branch `claude/project-thread-e8bdqj`).*
+
+* The stall is not a contradiction; the theorem gives no level bound for preimages.
+* An exact reduction to a branch-Radon system one level lower extends the count to $N'=8$, where it is still $3$.
+* From $N'=8$ on, the missing class $x_1^{1/4}x_2^{3/4}+x_1^{1/2}x_2^{1/2}$ enters exactly when the monomial $x_1^{1/4}x_2^{7/8}$ does. That monomial lies in $\bar J\cap\mathcal R^+$ by Corollary 2.1 of the proof file and is not in $F_A(\mathcal R_8)$.
+* The proof was rechecked step by step and no gap was found.
+
 ## 5. Status and the precise obstruction
 
 * **Open.** Whether $\Sigma=0$. Equivalent forms: $F_A(\bar J)=\bar J$; $[p]^*J=J$; every function of $\rho(R)$ vanishing on $pT$ is $\rho$ of an element of $(Z_1^{1/p}-1,Z_2^{1/p}-1)$; the class of $h=\mathbf 1_{p\mathbf Z_p}(t_1)(\zeta_p^{t_2}-1)$ and its analogues do not lie in the divisible part of $Q_\infty$.
