@@ -79,3 +79,39 @@ a finite sum (only $i$ with $i_k\le o_m(n)$ contribute, by (0.1)).
 (2) Corollary 1.4(1) gives $v(x^i)\le d(i)$; indeed $v(x^i)=\sum_k\beta(i_k)$, $\beta(M)=M+\lfloor(M-1)/(p-1)\rfloor\le d(M)$.
 (3) Parts (1) and (2) are dual to each other under the symmetric pairing (0.1): (2) bounds the Mahler index $n$ of a leading term by the level, (1) bounds the monomial index $i$. Part (4) uses both at once: a leading coefficient $\lambda^{(m)}_n$ can only be fed by monomials $x^i$ with $d(i)\ge m$, while (0.1) forces $i_k\le o_m(n)$ in each variable. When these two requirements are incompatible, $\lambda^{(m)}_n$ vanishes on $\operatorname{Fil}^m$ although $d(n)\le m$ and $d(n)\equiv m$. This is the mechanism of the exception $t=p$ (Proposition 2.3).
 (4) Theorem 1.3 computes $v$ on all of $k[[q]][[x]]$, where it is "monomial" in the basis $\pi_j$. The difficulty of $\Sigma_m$ is the position of the subspace $P$ (constant coefficients in the basis $x^i$) relative to the basis $\pi_j$.
+
+## 2. Proof of (U$'$)
+
+**Lemma 2.1 (supports).** For $0\le\alpha\le p-1$ and $\nu\in[0,p)^2$,
+$$\bar{\mathcal E}(\Delta^\alpha\bar w^\nu)=\sum_{c}(-1)^{|\nu|+c}\,\alpha!\,(\nu_1+\alpha-c)!\,(\nu_2+c)!\ \gamma_{(\nu_1+\alpha-c+pc,\ \nu_2+c+p(\alpha-c))},$$
+the sum over $0\le c\le\alpha$ with $\nu_1+\alpha-c\le p-1$ and $\nu_2+c\le p-1$; all coefficients are units. Let $\operatorname{supp}(\alpha,\nu)$ be the set of these $n$. Then:
+
+1. the sets $\operatorname{supp}(\alpha,\nu)$ are pairwise disjoint, so the nonzero $\Delta^\alpha\bar w^\nu$ (those with $\alpha+|\nu|\le2p-2$) are linearly independent and form a basis of $\mathcal R$;
+2. $d(n)=(2p+1)\alpha+|\nu|$ for every $n\in\operatorname{supp}(\alpha,\nu)$;
+3. $(\alpha,p\alpha)\in\operatorname{supp}(\alpha,0)$.
+
+*Proof.* $\bar{\mathcal E}(\Delta)^\alpha=\sum_c(-1)^c\binom\alpha c\,t_1^{\alpha-c}t_2^{\,c}\,\gamma_p(t_1)^c\gamma_p(t_2)^{\alpha-c}$ and $\bar{\mathcal E}(\bar w^\nu)=(-1)^{|\nu|}t^\nu$. In $\Gamma_{\mathbf F_p}$: $t^j=j!\gamma_j$ (zero for $j\ge p$), $\gamma_p^{\,j}=j!\gamma_{pj}$ for $j<p$, and $\gamma_j\gamma_{pj'}=\gamma_{j+pj'}$ for $j<p$; this gives the formula. For $n$ in the support the base-$p$ digits are $n_1=(\nu_1+\alpha-c)+p\,c$, $n_2=(\nu_2+c)+p(\alpha-c)$, so $n$ determines $c=n_1^{(1)}$, $\alpha=n_1^{(1)}+n_2^{(1)}$ and then $\nu$: (1). The cost is $(\nu_1+\alpha-c)+2pc+(\nu_2+c)+2p(\alpha-c)$: (2). (3) is the term $c=0$. The support is nonempty iff $\max(0,\nu_1+\alpha-p+1)\le\min(\alpha,p-1-\nu_2)$, i.e. iff $\alpha+|\nu|\le2p-2$; $\Delta^p=0$ and $\bar w_k^{\,p}=0$, so these elements span $\mathcal R$. $\square$
+
+**Proposition 2.2 (the exception).** Let $1\le\alpha\le p-1$ and $m=(2p+1)\alpha+p$. Then $\lambda^{(m)}_{(\alpha,p\alpha)}(h)=0$ for every $h\in\operatorname{Fil}^m$.
+
+*Proof.* Put $n=(\alpha,p\alpha)$; then $o_m(n)=\big((p-1)(2p+1)\alpha+(p-1)p+(p+1)\alpha\big)/p=2p\alpha+p-1$. By Corollary 1.4(4),
+$$\lambda^{(m)}_n(h)=\sum_{i:\ d(i)\ge m}h_i\,[q^{2p\alpha+p-1}]\big(c_\alpha(x^{i_1})\,c_{p\alpha}(x^{i_2})\big)$$
+(one-variable coefficients on the right). By (F) for the monomial $x^{i_2}$, $c_{p\alpha}(x^{i_2})=c_\alpha(x^{i_2})^p$, which is the series $c_\alpha(x^{i_2})\in\mathbf F_p[[q]]$ evaluated at $q^p$. Hence
+$$[q^{2p\alpha+p-1}]\big(c_\alpha(x^{i_1})\,c_{p\alpha}(x^{i_2})\big)=\sum_{j=0}^{2\alpha}\ [q^{\,p-1+pj}]c_\alpha(x^{i_1})\cdot[q^{\,2\alpha-j}]c_\alpha(x^{i_2}) .$$
+By (0.1) the $j$-th term vanishes unless $p-1+pj\ge i_1$ and $2\alpha-j\ge\max(\alpha,i_2)$. So $j\le\alpha\le p-1$, and since $d$ is increasing,
+$$d(i)\le d(p-1+pj)+d(2\alpha-j)=(p-1+2pj)+(2\alpha-j)+p\,\eta,\qquad\eta=\begin{cases}1&2\alpha-j\ge p\\0&\text{otherwise}\end{cases}$$
+(note $2\alpha-j\le2p-2$). If $\eta=0$: $d(i)\le p-1+2\alpha+(2p-1)j\le p-1+(2p+1)\alpha=m-1$. If $\eta=1$: $j\le2\alpha-p$ and
+$$m-d(i)\ \ge\ (2p+1)\alpha+p-(2p-1)-2\alpha-(2p-1)(2\alpha-p)=(2p-1)(p-\alpha)-(p-1)\ \ge\ p .$$
+In both cases $d(i)<m$. So no $i$ with $d(i)\ge m$ contributes, and $\lambda^{(m)}_n(h)=0$. $\square$
+
+*Example ($\alpha=1$, the first open instance).* $m=3p+1$, $n=(1,p)$, $o_m(n)=3p-1$. The only monomials $x^i$ that pair nontrivially with the functional $h\mapsto[q^{3p-1}]c_{(1,p)}(h)$ have $i\le(p-1,2)$ or $i\le(2p-1,1)$, of cost at most $p+1$ resp. $3p$; an element of $\operatorname{Fil}^{3p+1}$ has no monomial of cost $\le3p$. So $\gamma_{(1,p)}$ does not occur in $\Sigma_{3p+1}$, and $\Delta\notin\Sigma_{3p+1}$. (At the level $2p+1$ the same functional index is fed by $x_1^{\,p}x_2$ and $x_1x_2^{\,p}$, of cost exactly $2p+1$: this is $K'$ of [bd, Proposition 4.1].)
+
+**Theorem 2.3 ((U$'$)).** Let $m\ge1$ and $y=\sum_{\alpha,\nu}\lambda_{\alpha,\nu}\Delta^\alpha\bar w^\nu\in\Sigma_m$, the sum over $0\le\alpha\le p-1$, $\nu\in[0,p)^2$ with $\alpha+|\nu|\le2p-2$, $\lambda_{\alpha,\nu}\in k$. Then $\lambda_{\alpha,\nu}=0$ unless
+$$t:=m-(2p+1)\alpha-|\nu|\in p\,\mathbf Z_{\ge0},$$
+and moreover $\lambda_{\alpha,0}=0$ if $t=p$, and $\lambda_{0,0}=0$.
+
+*Proof.* By Lemma 2.1(1) the coefficient of $\gamma_n$ in $\bar{\mathcal E}(y)$, $n\in\operatorname{supp}(\alpha,\nu)$, is a unit times $\lambda_{\alpha,\nu}$. Let $y=\operatorname{lt}_m(h)$, $h\in\operatorname{Fil}^m$; by (A) this coefficient is $\pm\lambda^{(m)}_n(h)$. If $\lambda_{\alpha,\nu}\ne0$, Corollary 1.4(2) and Lemma 2.1(2) give $(2p+1)\alpha+|\nu|=d(n)\le m$ and $\equiv m\pmod p$. If $\nu=0$, $\alpha\ge1$ and $t=p$, apply Proposition 2.2 to $n=(\alpha,p\alpha)\in\operatorname{supp}(\alpha,0)$. Finally $\operatorname{supp}(0,0)=\{0\}$ and $\lambda^{(m)}_0(h)=[q^{(p-1)m/p}]h(0)=0$ for $m\ge1$, because $c_0(h)=h(0)\in k$. $\square$
+
+**Corollary 2.4 (first assertion of Conjecture 5.4(d)).** For every $m\ge1$, $\Sigma_m\cap\mathcal R$ has the basis $\{\Delta^\alpha\bar w^\nu:(\alpha,\nu)\ne(0,0),\ \alpha+|\nu|\le2p-2,\ t\in p\mathbf Z_{\ge0},\ t\ne p\text{ if }\nu=0\}$.
+
+*Proof.* These elements lie in $\Sigma_m$ by (C). Conversely an element of $\Sigma_m\cap\mathcal R$ is a combination of the basis of Lemma 2.1(1), and Theorem 2.3 kills the other coefficients. $\square$
