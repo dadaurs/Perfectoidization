@@ -8,8 +8,9 @@ Thread note (2026-12-10) on Conjectures 5.3 and 5.5 of [Q5-symbol-image-conjectu
 |---|---|---|
 | 5.3 (all $j$) | **refuted**: $G=\mu^2$, $p=3$, $\bar y=x_1^{2/3}x_2^{2/3}\bar w_1^{\,2}\bar w_2^{\,2}\in S_4\cap S_7\cap S_{22}$ has $e_4(\bar y)=14$, $e_7(\bar y)=e_{22}(\bar y)=16$ | Theorem 2.1 |
 | 5.3 for $j\le 2p$ and $m\not\equiv-1\pmod p$ | **proved**, for every $G$, given Conjecture 5.1(a) (proved in [Q5-proof-5.1.md](Q5-proof-5.1.md), Corollary 1.3) and the first-order symbols $A\bar w^\nu\subseteq S_{k}$ ($\lvert\nu\rvert\equiv k$) at the two levels $k=m+1,m'+1$; for $\mu^g$ the second hypothesis is proved at all levels | Theorem 3.2, Corollary 3.3 |
-| 5.3 for $j\le2p$, $m\equiv-1$ | open; true in all tested pairs | §4 |
-| 5.3 for $j\le 3p+1$ | true in all tested pairs ($\mu^2$, $p=3$ and $p=5$); fails at $j=3p+2$ for $p=3$ | Tables 4.1, 4.2 |
+| 5.3 for $j\le2p$, $m\equiv-1$ | open for $g\ge2$ (the missing step is stated in §6); true in all tested pairs | §3, §6 |
+| 5.3 for $j\le 3p+1$ | true in all tested pairs ($\mu^2$, $p=3$ and $p=5$; $\mu^3$, $p=3$); fails at $j=3p+2$ for $p=3$ and for $p=5$ | Tables 4.1, 4.2 |
+| 5.3 (all $j$, all $m$), 5.4(a),(b) and 5.5 for $g=1$ (every height $h$) | **proved**, with the explicit excess $e_m(b\bar w^{s_0})=\lfloor(p(\lfloor q\operatorname{ord}_xb\rfloor+s_0)-1)/(q-1)\rfloor$, $q=p^h$, $s_0\equiv m$ | Theorem 5.1, Corollary 5.2 |
 | 5.5(a) (monotonicity in $n$) | open; reduced to the weaker Conjecture 4.1 (monotone excess) and 5.4(b); proved for $i\le2$ under the hypotheses of Theorem 3.2 and 5.4(b); true at all tested stage pairs | Proposition 4.2, Corollary 3.4 |
 | 5.5(b) | **refuted** at the stage pair $(p,g,i,n,n')=(3,2,5,3,4)$: $\operatorname{im}\sigma_{3,5}=0$, but $\mathcal M(22,15)\cap S_4\ne0$ | Corollary 2.2 |
 | 5.6(a) | **refuted** as an equality (same pair); the inclusion $\operatorname{im}\sigma_{n,i}\subseteq F^{n-1}_*(S_{p^{n-1}-i}\cap\mathcal J_i)$ holds trivially | Corollary 2.2 |
@@ -156,7 +157,17 @@ For $i=1$ the same holds with $j=p$ by the loss-one theorem alone (Q5, §5). The
 
 All other pairs agree for all $j\le21$ ($28+28+28$ pairs in total). In particular 5.3 holds for $j\le10=3p+1$ in this range, and the first failures are at $j=11,13,15,16,20,21$. The failures for $j\in p\mathbf Z$ are $(4,m')$ at $j=15$, $(10,\cdot)$, $(13,16)$, $(16,\cdot)$ at $j=21$.
 
-**Table 4.2** ($\mu^2$, $p=5$, levels $m\le24$, $j\le16=3p+1$): `python scripts/symbols/p53/pairs.py 5 2 16 r r+5 r+10 r+15 r+20` for $r=1,\dots,5$ (for $r=5$ the levels $5,10,15,20$). No failure in any of the $40$ pairs. For larger $j$, `python scripts/symbols/p53/pairs.py 5 2 27 5 10 15` and `... 5 2 27 6 11 16`: see the log (§5).
+**Table 4.2** ($\mu^2$, $p=5$, levels $m\le24$, $j\le16=3p+1$): `python scripts/symbols/p53/pairs.py 5 2 16 r r+5 r+10 r+15 r+20` for $r=1,\dots,5$ (for $r=5$ the levels $5,10,15,20$). No failure in any of the $46$ pairs. For larger $j$, `python scripts/symbols/p53/pairs.py 5 2 27 5 10 15` and `... 5 2 27 6 11 16` give:
+
+| pair | result for $j\le27$ |
+|---|---|
+| $(5,15)$, $(11,16)$ | agree for all $j\le27$ |
+| $(5,10)$, $(10,15)$ | fail from $j=17=3p+2$ on: $\dim\mathcal M'(10,17)\cap\Sigma'=65$ against $64$; the excess is higher at level $10$ than at levels $5$ and $15$ |
+| $(6,11)$, $(6,16)$ | fail from $j=21=4p+1$ on: $51$ against $49$; the excess is lower at level $6$ |
+
+So for $p=5$, as for $p=3$, Conjecture 5.3 fails first at $j=3p+2$, and the only drop of the excess with growing level is at a step $m'=m+p$ ($10\to15$).
+
+**$\mu^3$, $p=3$.** `python scripts/symbols/p53/pairs.py 3 3 12 1 4 7` and `... 3 3 12 2 5 8`: the six pairs agree for all $j\le12=4p$ (profiles of dimension up to $459$); the second triple is in the residue $m\equiv-1$ excluded from Theorem 3.2.
 
 **Observation.** In every tested pair with $m'\ge m+2p$ the excess does not drop: $\mathcal M(m,j)\cap S_{m'}\subseteq\mathcal M(m',j)$. With $m'=m+p$ it can drop: $(6,9)$ at $j=11$ ($e_6>e_9$ on a class of $\Sigma'_6\subseteq\Sigma'_9$) and $(13,16)$ at $j=20$. This is the same pattern as for the symbol modules themselves (Conjecture 5.4(b): $S_m\subseteq S_{m+tp}$ for $t\ge2$ but not for $t=1$), and the explanation is the same: a level $m$ whose correction modules $S_{m+1},S_{m+2},\dots$ contain Koszul classes ($\Delta$, $\Delta^2$, $\beta_{kl}$) that are missing at level $m+p$.
 
@@ -164,7 +175,7 @@ All other pairs agree for all $j\le21$ ($28+28+28$ pairs in total). In particula
 $$\mathcal M(m,j)\cap S_{m'}\subseteq\mathcal M(m',j),\qquad\text{i.e.}\qquad e_m(\bar y)\le e_{m'}(\bar y)\ \text{ for }\bar y\in S_m\cap S_{m'} .$$
 Together with Conjecture 5.4(b) ($S_m\subseteq S_{m'}$) this says $\mathcal M(m,j)\subseteq\mathcal M(m',j)$ for $m'\ge m+2p$.
 
-Evidence: all $3\cdot21=63$ pairs with $m'\ge m+6$ of Table 4.1, all $24$ such pairs for $p=5$ of Table 4.2, and the stage pairs of Corollary 2.2. Theorem 3.2 proves it for $j\le2p$, $m\not\equiv-1$ (with equality), under (H1), (H2$_{m+1}$), (H2$_{m'+1}$).
+Evidence: all $3\cdot21=63$ pairs with $m'\ge m+6$ of Table 4.1, all $27$ such pairs for $p=5$ of Table 4.2 (for $j\le16$) and the pairs $(5,15)$, $(6,16)$ for $j\le27$, the stage pairs of Corollary 2.2, and every one-dimensional $G$ (Corollary 5.2, a theorem). Theorem 3.2 proves it for $j\le2p$, $m\not\equiv-1$ (with equality), under (H1), (H2$_{m+1}$), (H2$_{m'+1}$).
 
 **Proposition 4.2 (the dependence on $n$, corrected).** Let $i\ge1$, $m_n=p^{n-1}-i$, let $n_0$ be least with $m_{n_0}\ge1$, and assume Conjecture 4.1 and Conjecture 5.4(b) for all pairs of levels $m<m'$ in the residue class of $-i$ with $m\ge1$, $m'\ge m+2p$. Put $\mathcal J_i^+=\bigcup_{m\ge1,\ m\equiv-i}\mathcal M(m,pi)$ (so $\mathcal J_i=\mathcal J_i^+\cup\mathcal M(0,pi)$ in the notation of Q5, §6; the two agree unless $p\mid i$). Then:
 
@@ -176,3 +187,82 @@ $$\operatorname{im}\sigma_{n,i}=F^{n-1}_*\mathcal M(m_n,pi)\subseteq F^{n-1}_*\b
 *Proof.* (1) $m_{n'}-m_n=p^{n-1}(p^{n'-n}-1)\ge p(p-1)\ge2p$ for $n'>n\ge2$ (as $p\ge3$), and $m_n\ge1$. By 5.4(b), $\mathcal M(m_n,pi)\subseteq S_{m_n}\subseteq S_{m_{n'}}$, and Conjecture 4.1 gives $\mathcal M(m_n,pi)=\mathcal M(m_n,pi)\cap S_{m_{n'}}\subseteq\mathcal M(m_{n'},pi)$. (2) Every $m\equiv-i$ with $m\ge1$ satisfies $m+2p\le m_n$ for $n$ large, so $\mathcal M(m,pi)\subseteq\mathcal M(m_n,pi)$ by the same argument; hence $\mathcal J_i^+$ is the union of the chain $\mathcal M(m_{n_0},pi)\subseteq\mathcal M(m_{n_0+1},pi)\subseteq\cdots$ of $A$-modules. The inclusion is $\mathcal M(m_n,pi)\subseteq S_{m_n}\cap\mathcal J_i^+$. (3) For $i=1$: if $\bar y\in S_{m_n}\cap\mathcal M(m,p)$ then $\bar y\in\bar N_p$, and $\bar y\in\mathcal M(m_n,p)$ by the loss-one theorem. For $i=2$ use Theorem 3.2 with $j=2p$ instead. $\square$
 
 So the corrected form of Conjecture 5.6(a) is the inclusion in (2), with $\mathcal J_i$ an increasing union of the untwisted images; Conjecture 5.6(b)–(d) concern $i=1$, where (3) gives equality, and are not affected by Theorem 2.1.
+
+## 5. One-dimensional groups: Conjecture 5.3 holds, with an explicit excess
+
+For $g=1$ the filtration $\operatorname{Fil}^\bullet$ has a monomial basis whose leading terms are independent, and the excess of a monomial only depends on its leading coefficient. This gives a closed formula for $e_m$, from which level independence is read off. The Koszul classes that cause Theorem 2.1 do not exist for $g=1$.
+
+**5.0 Setting.** Let $G$ be connected of dimension $1$ and height $h$, $q=p^h$, $r=q/p$, with the chart of Q1-proofs, §4: $A=k[x^{1/p^\infty}]/(x)$, $A^\flat$ the $T$-adic completion of $k[T^{1/p^\infty}]$, $s(T^e)=T^e$ (symbol-image.md, Lemma 1.1), and $\bar f=-T^{1/q}\varepsilon$ with $\varepsilon=\varepsilon(T^{1/q})$, $\varepsilon(0)\ne0$, so that $\bar w^{\,p}=-x^{1/r}\bar\varepsilon^{\,p}$ in $B/u$ (Q1-proofs, proof of Theorem 4.2). Every element of $A$ is a finite sum $\sum_{\sigma}c_\sigma x^\sigma$ over $\sigma\in[0,1)\cap\mathbf Z[1/p]$; write $\operatorname{ord}_x$ for the least exponent. For $e\in\mathbf Z[1/p]_{\ge0}$ let $J_e=\lfloor re\rfloor$ and
+$$L(e)=\begin{cases}0,&J_e=0,\\ \lfloor(pJ_e-1)/(q-1)\rfloor,&J_e\ge1,\end{cases}\qquad \varphi(N)=\begin{cases}0,&N=0,\\ \lfloor(pN-1)/(q-1)\rfloor,&N\ge1.\end{cases}$$
+So $L(e)=\varphi(J_e)$, and $\varphi$ is nondecreasing. For $h=1$ ($q=p$), $\varphi=\beta$ is the function of Lemma 1.2.
+
+We use the following two facts, proved in [the Lubin–Tate note](../lubin-tate-diagonal-ideals.md), "Orders of fractional powers", for $\varepsilon=1$, and for every one-dimensional $G$ in the proof of Q1-proofs, Theorem 4.2 (the units $\varepsilon$ only change leading coefficients by units). Write $e=M+t/r+\rho$ with $M=\lfloor e\rfloor$, $0\le t<r$ an integer and $0\le\rho<1/r$ (the Lubin–Tate note calls $t$ "$b$"), and for $L(e)=m$ put $s=pJ_e-(q-1)m\in[0,q-1]$ and $s=pc+s_0$ with $0\le s_0<p$; note $s_0\equiv m\pmod p$ since $p\mid pJ_e$ and $q-1\equiv-1$.
+
+* **(F1)** $v(T^e)=L(e)$, and $v\big(\sum_ea_eT^e\big)=\min_{a_e\ne0}L(e)$ for every $a=\sum_ea_eT^e\in A^\flat$. (For finite sums this is the cited statement. In general $L(e)\to\infty$ with $e$ and only finitely many $a_e\ne0$ have $e$ below a given bound, so modulo $u^N$ only a finite subsum matters.)
+* **(F2)** If $L(e)=m$, then $\operatorname{lt}_m(T^e)=\pm\eta_e\,x^{\sigma_e}\,\bar w^{\,s_0}$ with $\sigma_e=\rho+c/r<1$ and $\eta_e$ an integral power of $\bar\varepsilon=\varepsilon(x^{1/q})$, a unit of $A$. The map $e\mapsto\sigma_e$ is injective on $\{L(e)=m\}$, and $b\mapsto b\,\bar w^{\,s_0}$ is injective on $A$ (in the crystalline test prism $D$ of the Lubin–Tate note, $x^\sigma\mapsto U^\sigma$ and $\bar w\mapsto-z-U^{1/q}\varepsilon(U^{1/q})$, so the $z^{s_0}$-coefficient of the image of $b\bar w^{s_0}$ is $\pm$ the image of $b$, and $A\to D/p$ is injective).
+
+(F2) is the computation "$w^s=w^{s_0}(w^p)^c$" of the Lubin–Tate note, with $\bar w^{\,p}=-x^{1/r}\bar\varepsilon^{\,p}$: the leading term of $T^e$ is $\pm(\text{unit})\,x^\rho\bar w^{\,s}$. For $J_e=0$ one has $m=s=s_0=c=0$ and $\sigma_e=\rho=e$.
+
+**Theorem 5.1.** Let $G$ be connected of dimension $1$ and height $h$, $q=p^h$, $m\ge0$, and $s_0\in[0,p)$, $s_0\equiv m\pmod p$.
+
+1. $S_m=A\,\bar w^{\,s_0}$ if $p\nmid m$ or $m=0$, and $S_m=x^{p/q}A$ if $p\mid m\ge p$. The map $b\mapsto b\bar w^{s_0}$ is injective on $A$.
+2. For $0\ne\bar y=b\,\bar w^{\,s_0}\in S_m$,
+$$e_m(\bar y)=\varphi\big(\lfloor q\operatorname{ord}_xb\rfloor+s_0\big)=\Big\lfloor\frac{p\,(\lfloor q\operatorname{ord}_xb\rfloor+s_0)-1}{q-1}\Big\rfloor\quad(\text{read as }0\text{ if }\lfloor q\operatorname{ord}_xb\rfloor+s_0=0).$$
+3. Consequently, for $j\ge1$ and $N_j=\lceil(j(q-1)+1)/p\rceil$,
+$$\mathcal M(m,j)=\big\{b\bar w^{\,s_0}\in S_m:\ \lfloor q\operatorname{ord}_xb\rfloor\ge N_j-s_0\big\}=x^{\max(0,(N_j-s_0)/q)}A\,\bar w^{\,s_0}\cap S_m ,$$
+and $e_m\le p$ on $S_m$ if $h\ge2$, $e_m\le2p-1$ if $h=1$. In particular $\mathcal M(m,j)=0$ for $j\ge2p$.
+
+*Proof.* Let $a=\sum a_eT^e\in\operatorname{Fil}^m$ and $E(a)=\{e:a_e\ne0,\ L(e)=m\}$. By (F1) every $e$ with $a_e\ne0$ has $L(e)\ge m$, and $E(a)$ is finite ($L(e)=m$ bounds $J_e$, hence $e$). Put $a^{(0)}=\sum_{e\in E(a)}a_eT^e$; then $v(a-a^{(0)})\ge m+1$ by (F1), so
+$$\operatorname{lt}_m(a)=\operatorname{lt}_m(a^{(0)})=\Big(\sum_{e\in E(a)}\pm a_e\eta_e\,x^{\sigma_e}\Big)\bar w^{\,s_0}.\tag{5.1}$$
+By (F2) the $x^{\sigma_e}$, $e\in E(a)$, have distinct exponents and the $\eta_e$ are units, so the coefficient $b$ in (5.1) satisfies $\operatorname{ord}_xb=\min_{e\in E(a)}\sigma_e$, and $b=0$ only if $E(a)=\emptyset$. In particular the elements $\operatorname{lt}_m(T^e)$, $L(e)=m$, are linearly independent, so $a^{(0)}$ depends only on $\bar y=\operatorname{lt}_m(a)$, not on the lift $a$.
+
+(2) Let $\bar y=\operatorname{lt}_m(a)\ne0$. Since $F$ is the $p$-th power map of $A^\flat$, $Fa=\sum a_e^pT^{pe}$, and (F1) gives $v(Fa)=\min_{a_e\ne0}L(pe)\le\min_{e\in E(a)}L(pe)=v(Fa^{(0)})$. As $a^{(0)}$ is itself a lift of $\bar y$ and only depends on $\bar y$,
+$$e_m(\bar y)=\min_{e\in E(a^{(0)})}\big(L(pe)-pm\big).$$
+Fix $e$ with $L(e)=m$ and let $\delta=\lfloor p\{re\}\rfloor\in[0,p-1]$. Since $re=rM+t+r\rho$ with $0\le r\rho<1$, $\{re\}=r\rho$ and $\delta=\lfloor q\rho\rfloor$; and $J_{pe}=\lfloor pre\rfloor=pJ_e+\delta$. If $J_e\ge1$, then $pJ_e=(q-1)m+s$ with $s\ge1$, and
+$$L(pe)=\Big\lfloor\frac{p(pJ_e+\delta)-1}{q-1}\Big\rfloor=\Big\lfloor\frac{p(q-1)m+p(s+\delta)-1}{q-1}\Big\rfloor=pm+\varphi(s+\delta).$$
+If $J_e=0$, then $m=s=0$ and $L(pe)=\varphi(J_{pe})=\varphi(\delta)=pm+\varphi(s+\delta)$ as well. Finally $s+\delta=pc+s_0+\lfloor q\rho\rfloor=\lfloor q(\rho+c/r)\rfloor+s_0=\lfloor q\sigma_e\rfloor+s_0$, because $qc/r=pc$ is an integer. Hence $L(pe)-pm=\varphi(\lfloor q\sigma_e\rfloor+s_0)$, which is nondecreasing in $\sigma_e$, and the minimum over $E(a^{(0)})$ is attained at the least $\sigma_e$, which is $\operatorname{ord}_xb$.
+
+(1) By (5.1), $S_m$ is the $k$-span of the $\pm\eta_ex^{\sigma_e}\bar w^{s_0}$, $L(e)=m$. It is an $A$-submodule of $B/u$: for $\bar c\in A$ choose $c\in A^\flat$ with $\theta_0(c)=\bar c$; then $s(c)\equiv\bar c\pmod u$ (symbol-image.md, Lemma 1.1, $k=0$), so $ca\in\operatorname{Fil}^m$ and $\operatorname{lt}_m(ca)=\bar c\operatorname{lt}_m(a)$. Hence $S_m=x^{\sigma_{\min}}A\,\bar w^{s_0}$, where $\sigma_{\min}$ is the least $\sigma_e$ with $L(e)=m$ (the module contains $\eta x^{\sigma_{\min}}\bar w^{s_0}$ with $\eta$ a unit, and every element has $\operatorname{ord}_x b\ge\sigma_{\min}$). The $e$ with $L(e)=m\ge1$ are the $e=J/r+\rho$ with $0\le\rho<1/r$ and $pJ=(q-1)m+s$, $1\le s\le q-1$, $s\equiv m\pmod p$; their $\sigma_e=\rho+c/r$ with $s=pc+s_0$. If $s_0\ge1$, $c=0$ is allowed, so $\sigma_{\min}=0$. If $s_0=0$ and $m\ge1$, then $c\ge1$ and $\sigma_{\min}=1/r=p/q$ (for $h=1$ there is no such $e$ at all, and $S_m=0=x^{p/q}A$). If $m=0$, $e=0$ gives $\sigma_{\min}=0$. Injectivity is (F2).
+
+(3) For $N\ge1$, $\varphi(N)\ge j$ iff $pN-1\ge j(q-1)$ iff $N\ge N_j$; $\varphi(0)=0<j$; and $N_j\ge1$. With $N=\lfloor q\sigma\rfloor+s_0$, $N\ge N_j$ iff $\sigma\ge(N_j-s_0)/q$. The largest value of $\lfloor q\sigma\rfloor+s_0$ is $q-1+p-1$, and $\varphi(q+p-2)=p+\lfloor(p^2-p-1)/(q-1)\rfloor$, which is $p$ for $h\ge2$ and $2p-1$ for $h=1$. $\square$
+
+**Corollary 5.2.** For every connected one-dimensional $G$:
+
+1. Conjecture 5.3 holds for all $m\equiv m'\pmod p$ (including $m\equiv-1$) and all $j$: on $S_m\cap S_{m'}$ the excess $e_m=e_{m'}$ is given by Theorem 5.1(2), which only depends on $m\bmod p$. Conjecture 4.1 holds with equality.
+2. Conjecture 5.4(a),(b) hold: $S_m=A\bar w^{\,m\bmod p}$ for $p\nmid m$, $S_m=\mathfrak j=(x^{p/q})$ for $p\mid m\ge p$ (and $S_m=S_{m'}$ for $m\equiv m'$, $m,m'\ge1$).
+3. Conjecture 5.5(a),(b) hold: $\mathcal M(m_n,pi)=0$ for $i\ge2$, and for $i=1$, $m_n\equiv-1$, Theorem 5.1(3) with $j=p$, $N_p=q$, gives $\mathcal M(m_n,p)=x^{1-(p-1)/q}A\,\bar w^{\,p-1}=\operatorname{Ann}_A(\mathfrak p^{p-1})\bar w^{\,p-1}$ for every $n\ge2$, which is Theorem 4.2 of Q1-proofs. $\square$
+
+For $h=1$ ($G=\mu_{p^\infty}$) Theorem 5.1(2) reads $e_m(b\bar w^{s_0})=\beta(\lfloor p\operatorname{ord}_xb\rfloor+s_0)$; e.g. for $p=3$, $m\equiv1$, the classes $x^{\sigma}\bar w$ with $\sigma\in[0,\frac13),[\frac13,\frac23),[\frac23,1)$ have excess $1,2,4$, and for $m\equiv2$ the classes $x^\sigma\bar w^2$ have excess $2,4,5$, at every level. This is what `python scripts/symbols/p53/excess_profile.py 3 1 m 8` returns for $m=1,4,7,10$ (dimensions $3,3,2,1,1,0$) and $m=2,5,8,11$ ($3,3,3,2,2,1,0$); for $p=5$ the commands `... 5 1 m 12` with $m=6$ and $m=4,9,14$ give the excess multisets $\{1,2,3,4,6\}$ and $\{4,6,7,8,9\}=\{\beta(4),\dots,\beta(8)\}$; and $S_m=0$ for $p\mid m$ ($m=3,6$; $m=10$), as $\mathfrak j=(x)=0$ for $h=1$. In particular for $h=1$ and $m\equiv-1$ the excess reaches $2p-1$; the range $p<j<2p$ is not empty for $g=1$, but it is periodic in $m$.
+
+The proof also shows why the argument does not extend to $g\ge2$: there $\operatorname{Fil}^m$ is not spanned by monomials with independent leading terms, the optimal lift of a symbol is not its monomial part, and the corrections are elements of $\operatorname{Fil}^{m+1},\operatorname{Fil}^{m+2},\dots$ with non-monomial symbols such as the $\Delta$-classes of §2.
+
+## 6. Log
+
+**Proved.**
+
+* Lemma 1.1 (correction criterion: the difference of two lifts at levels $m\equiv m'$ has Sen weight $-(m+1)$, and for $j=p+j'\le2p$ the excess at the second level is $\ge j$ iff $\bar z\in S_{m'+1}+\bar N_{j'}$).
+* Lemma 1.2 (one-variable $\mu$ valuations $v(T^M)=\beta(M)=M+\lfloor(M-1)/(p-1)\rfloor$, and $A\bar w^\nu\subseteq S_{|\nu|+pt}$ for $\mu^g$, all $t\ge0$). The formula $\beta(M)=\sum_j\lfloor M/p^j\rfloor$ of Q5, 0.7, is a misprint.
+* Lemma 3.1, Theorem 3.2, Corollaries 3.3 and 3.4: Conjecture 5.3 for $j\le2p$ and $m\equiv m'\not\equiv-1\pmod p$, for every $G$, given (H1) (= Conjecture 5.1(a), proved in Q5-proof-5.1.md) and the first-order symbols (H2$_{m+1}$), (H2$_{m'+1}$); unconditionally for $\mu^g$, and for $m,m'\le p^2-2$ when $\mathfrak b\supseteq\mathfrak a$. Consequence: 5.5(a),(b) at $i=2$, given 5.4(b) at the pair.
+* Proposition 4.2: Conjecture 5.5(a) and the corrected 5.6(a) (an inclusion, with $\mathcal J_i^+$ an increasing union of untwisted images) follow from Conjecture 4.1 and Conjecture 5.4(b).
+* Theorem 5.1, Corollary 5.2: for every one-dimensional $G$ of height $h$, $S_m=A\bar w^{m\bmod p}$ ($p\nmid m$), $S_m=(x^{p/q})$ ($p\mid m\ge p$), and $e_m(b\bar w^{s_0})=\varphi(\lfloor q\operatorname{ord}_xb\rfloor+s_0)$, $\varphi(N)=\lfloor(pN-1)/(q-1)\rfloor$. Hence 5.3 (all $j$, all residues), 5.4(a),(b), 5.5 and Conjecture 4.1 hold for $g=1$; $e_m\le p$ for $h\ge2$ and $e_m\le2p-1$ for $h=1$.
+
+**Refuted.**
+
+* Conjecture 5.3: Theorem 2.1, $G=\mu^2$, $p=3$, $\bar y=x_1^{2/3}x_2^{2/3}\bar w_1^{\,2}\bar w_2^{\,2}$: $e_4(\bar y)=14$, $e_7(\bar y)=e_{22}(\bar y)=16$. Commands: `python scripts/symbols/p53/verify_exact.py 3 4 15 2,2:2,2` (no lift at level $4$ with excess $15$), `... 3 4 14 2,2:2,2`, `... 3 7 16 2,2:2,2` (explicit lifts), `... 3 7 17 2,2:2,2` (none); certificates `python scripts/symbols/p53/check_element.py scripts/symbols/p53/certificates.json` (levels $4$, $7$, $22$). The first failures are at $j=3p+2$ ($p=3$: pairs $(3,6)$, $(6,9)$ etc.; $p=5$: pairs $(5,10)$, $(10,15)$), Tables 4.1, 4.2.
+* Conjecture 5.5(b) and the equality in 5.6(a): Corollary 2.2, stage pair $(p,g,i,n,n')=(3,2,5,3,4)$: $\mathcal M(4,15)=0$ but $\mathcal M(22,15)\cap S_4\ne0$ (`python scripts/symbols/p53/stage_pairs.py 3 2 3 4 5`).
+
+**Reduced.** Conjecture 5.5(a) to Conjecture 4.1 (monotone excess, $m'\ge m+2p$) plus 5.4(b) (Proposition 4.2). Conjecture 4.1 is supported by every tested pair (Tables 4.1, 4.2, $\mu^3$), it is a theorem for $g=1$, and for $j\le2p$, $m\not\equiv-1$ it is Theorem 3.2. For $m'=m+p$ it is false: $(6,9)$ at $j=11$ and $(13,16)$ at $j=20$ for $p=3$, $(10,15)$ at $j=17$ for $p=5$.
+
+**Blocked: the residue $m\equiv-1$ for $j\le2p$.** Theorem 3.2 does not cover $m\equiv-1\pmod p$, and I could not prove it. The missing step, in the notation of Lemma 1.1, is:
+
+> *Let $m\equiv m'\equiv-1\pmod p$, $1\le j'\le p$, $\bar y\in S_m\cap S_{m'}$, $a\in\operatorname{Fil}^m$ with $\operatorname{lt}_m(a)=\bar y$ and $y=s(a)/u^m\in N^{p+j'}B$, and $a'\in\operatorname{Fil}^{m'}$ with $\operatorname{lt}_{m'}(a')=\bar y$, $y'=s(a')/u^{m'}$. Then $z=(y'-y)/u\in B_0$ satisfies $\bar z\in S_{m'+1}+\bar N_{j'}$.*
+
+Equivalently, the class $\kappa(\bar y)=[\bar z]\in(B/u)_0/(S_{m'+1}+\bar N_{j'})$, which is independent of the choices (changing $a'$ moves $\bar z$ by $S_{m'+1}$; changing $a$ within excess $\ge p+j'$ moves it by $S_{m+1}\cap\bar N_{j'}$), vanishes. By (H1) one may replace $\bar z$ by an element $c\in A$ with $\bar z-c\in\bar N_p$, and the statement becomes $c\in S_{m'+1}+\bar N_{j'}$. For $p\nmid m+1$ this is automatic (Lemma 3.1: the target $(B/u)_{-(m+1)}/(S_{m'+1}+\bar N_p)$ is $0$); for $m\equiv-1$ the target contains $A/\big(A\cap(S_{m'+1}+\bar N_{j'})\big)\ne0$, so the step needs a genuine comparison of the lifts at the two levels. It holds for $g=1$ (Theorem 5.1) and in every tested $\mu^g$ pair: $p=3$, $g=2$, $m\equiv2$, $m\le23$; $p=5$, $g=2$, $m\equiv4$, $m\le24$; $p=3$, $g=3$, $m=2,5,8$.
+
+**Other routes tried.**
+
+* *Periodicity operator* (Q5, Lemma 0.6(1)): it would give $\mathcal M(m,j)\cap(\text{its domain})\subseteq\mathcal M(m+p,j)$, but it is not defined on the Koszul syzygies, and Theorem 2.1 together with the drops at $m'=m+p$ show that no such inclusion holds in general for $j\ge3p+2$.
+* *Obstruction class through $\tilde F$ / the Bockstein character $\Psi$*: for $j\le2p$ only $\bar z\bmod\bar N_p$ matters, and $\Psi$ detects $\bar N_p$ on $A[\bar w]$; this is the route of Theorem 3.2. For $j>2p$ the class $\bar z$ must be controlled modulo $\bar N_{j-p}$ with $j-p>p$, which depends on $z$ modulo $u$ and not only on $\bar z$, and the corrections from $\operatorname{Fil}^{m+2}$ enter; the counterexample shows that the answer then does depend on $m$.
+* *Special cases suggested in the task:* $j\le2p$ (Theorem 3.2, except $m\equiv-1$); $\mu^g$ (counterexample, and Corollary 3.3 for $j\le2p$); stage pairs (Corollaries 2.2, 3.4); $g=1$ (Theorem 5.1, complete).
+
+**Scripts** (all in `scripts/symbols/p53/`, using `scripts/symbols/mu_engine.py`): `excess_profile.py` (excess filtration of one slot family), `pairs.py` and `monotone.py` (comparison of levels; cache via `$P53_CACHE`), `witness.py` (classes on which two levels differ), `stage_pairs.py` (5.5 and 5.4(b) at stage levels), `explicit.py` (an explicit lift with given symbol and excess), `verify_exact.py` (independent exact solver for the existence of a lift with given excess, by Laurent series in $u$), `check_element.py` and `certificates.json` (independent check of the explicit lifts of Theorem 2.1).
