@@ -2,8 +2,9 @@
 
 A vector z=(z_1..z_g) in A^flat with s(z_l) = u^N (w_l + e_l), e_l in u^pi B, is recorded as
 (t, pi) with N = 1+tp.  Start: T = (0, inf).
-  Pi(z)_k  = sum_l c_kl z_l^p          : (t, pi>=1)                -> (1+pt, p-1)
-  G(z^1..z^p)_k = sum_l c_kl prod_i z^i_l : (t_i, pi_i>=2), i=1..p  -> (1+sum t_i, min(p-1, pi_i-1))
+  Pi(z)_k  = sum_l gamma_kl z_l^p      : (t, pi>=1)                -> (1+pt, p-1)
+  G(z^1..z^p)_k = sum_l gamma_kl prod_i z^i_l : (t_i, pi_i>=2), i=1..p  -> (1+sum t_i, min(p-1, pi_i-1))
+(gamma as in (1.1): T_k = sum_l gamma_kl Y_l.)
 Prints the t <= tmax not reached (for which wbar_k in S_{1+tp} is not obtained this way).
 
     python scripts/symbols/p54ac/reachable.py p tmax

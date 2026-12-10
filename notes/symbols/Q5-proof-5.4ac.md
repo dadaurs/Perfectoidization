@@ -225,3 +225,36 @@ Hence (P) holds at $m=2p^2$ if and only if $\sum_l\bar c_{l,1}\theta_0(a_{l^p})\
 *Proof.* Apply Lemma 2.2 repeatedly to every term $s(b)$ that occurs, stopping at $u$-order $>2p^2$. This writes $s(a)$ modulo $u^{2p^2+1}$ as a finite sum of terms $u^{e(\omega)}w_1^{\,\mu(\omega)}s(c_0(a_\omega))$, over words $\omega$ in the letters $\mathcal T,1,\dots,g$, with $a_\omega$ defined letter by letter ($b\mapsto\mathcal Tb$, $b\mapsto b_l$), $e(\omega)=p\cdot\#\{\mathcal T\}+2p\cdot\#\{\text{other letters}\}\le2p^2$ and $\mu(\omega)_l=\#\{l\text{ in }\omega\}$. If all $\mu_l<p$, the term is in basis form (Lemma 2.1) and contributes to $\pi_0\beta_{2p^2}$ only if $\mu=0$ and $e(\omega)=2p^2$, i.e. $\omega=\mathcal T^{2p}$, with contribution $\theta_0(\mathcal T^{2p}a)$. If some $\mu_l\ge p$, then $e(\omega)\ge2p^2$ forces $\omega=l^p$, and $u^{2p^2}w_{l,1}^{\,p}s(c_0(a_{l^p}))\equiv u^{2p^2}\bar c_{l,1}\theta_0(a_{l^p})\pmod{u^{2p^2+1}}$, which is pure since $\bar c_{l,1}\in A$. The membership $\theta_0(\mathcal T^{2p}a)\in\mathfrak j$ is as in Proposition 2.4(2). $\square$
 
 For $g=1$ the condition of Proposition 5.5 holds by Theorem 5.4, so membership $a\in\operatorname{Fil}^{2p^2}$ must force $\theta_0(a_{1^p})\in(\mathfrak j:\bar c_1)$; we have no argument for this that does not go through the explicit valuations of Q5-proof-5.3, §5, and none for $g\ge2$.
+
+## 6. Numerical checks
+
+All statements above are proved; the computations below are consistency checks with the Lubin–Tate dual engine, beyond the range $m<p^2$ of Q5, §4 (exact by Remark 2.5).
+
+| command | result |
+|---|---|
+| `python scripts/symbols/p54ac/lt_beyond.py 3 3 1 13` | $(p,d)=(3,3)$, exact mod $u^{14}$: $\dim S_m=18,27,24,27,27,30,42,51,48,54,51,54,66$ ($m=1,\dots,13$); first-order part $=$ prediction of (a) at every $m$ ($24$ for $3\mid m$, $27$ otherwise from $m=2$ on); $\dim S_6-24=6=\dim x_1^{1/3}A\,\bar v_1$, i.e. (c) |
+| `python scripts/symbols/p54ac/lt_beyond.py 3 4 1 12` | $(3,4)$, exact mod $u^{13}$: first-order part $81,162,207,243,243,234,243,243,234,243,243,234$ $=$ prediction; $\dim S_6=270=234+36$ ($36=\dim(A\beta_{01}+A\beta_{02})$) |
+| `python scripts/symbols/p54ac/lt_beyond.py 3 5 1 11` (47 s) | $(3,5)$, exact mod $u^{12}$: first-order part $324,810,1350,1863,2106,2160,2187,2187,2160,2187,2187$ $=$ prediction; $\dim S_6=2322=2160+162$ |
+| `python scripts/symbols/p54ac/find_preimage.py 3 4 1 10 0,0,0 1,0,0` | $\bar w_0\in S_{10}$ is the symbol of the single monomial $2T_1T_2^{\,6}$, i.e. of $z^{[3]}_0$ (Remark 4.4) |
+| `python scripts/symbols/p54ac/monomial_lt.py 3 d 1 0,3,18[,0..]`, $d=4,5,6$ | $v=10$, $\operatorname{lt}=2\bar w_0$ |
+| `python scripts/symbols/p54ac/monomial_lt.py 3 d 1 0,6,6,9[,0..]`, $d=5,6$ | $v=10$, $\operatorname{lt}=2\bar w_0+\bar w_1^2\bar w_2^2\bar v_3$ |
+| `python scripts/symbols/p54ac/reachable.py p 400`, $p=3,5,7$ | every $t\le400$ is reached by the recursion of Theorem 4.2 |
+
+No run raised `VPowerError`. The engine needs $K\ge1$: with $K=0$ it replaces $T_{g-1}^{1/p}$ by $1$ and returns wrong answers (for instance $1\in S_3$).
+
+## 7. Log
+
+* **Proved (every connected $G$, $p$ odd).**
+  * Theorem 1.1: $\mathfrak b=\mathfrak p\supseteq\mathfrak a$, $\mathfrak j=F_A(\mathfrak p)A$. Key point: $[p]=F\circ V$ gives $\mathfrak a\subseteq\ker[p]^*=\mathfrak p$; writing $[p](Y)=\tilde V(Y^p)+p(Y+B(Y))$ and $U_k^p\equiv\tilde V_k(Y^p)$, the elements $U_k(X^{(1)})\in\mathfrak a$ have Bockstein $\equiv-Y^{(1)}_k\pmod{\mathfrak p^2}$. Hence $L\subseteq J$ and Lemma 0.6(2) of Q5 hold unconditionally (Corollary 1.2). This settles item B6 of Q5.
+  * Lemma 1.3: $Y_1,\dots,Y_g$ is Koszul-regular on $A^\flat$ (system of parameters in each $k[[T^{1/p^M}]]$, slotwise).
+  * Proposition 2.4: the exact first-order part of $s(a)$ below $u^{2p^2}$, $\sum_ju^{pj}[c_0(\mathcal T^ja)]$, with pure part $\theta_0(\mathcal T^{i/p}a)\in\mathfrak j$; only digits of level $\le1$ occur below $u^{2p^2}$.
+  * Theorem 3.1 / Corollary 3.2: $S_m$ for all $m\le2p$; **Conjecture 5.4(c)**. The $\bar W$-part of $\operatorname{lt}_{2p}$ is $\sum_l\theta_0(a_l)\bar W_l$ with $\sum Y_la_l\in L^p$, and regularity leaves only the Koszul classes $\beta_{kl}$.
+  * Theorem 4.2 / 4.3: **Conjecture 5.4(a) "$\supseteq$" at every level**, via the operators $\Pi(z)_k=\sum_l\gamma_{kl}z_l^p$ (precision restored to $p-1$) and $G(z^{(1)},\dots,z^{(p)})_k=\sum_l\gamma_{kl}\prod_iz^{(i)}_l$, where $T_k=\sum_l\gamma_{kl}Y_l$.
+  * Theorem 5.1: **Conjecture 5.4(a) "$\subseteq$" for $m<2p^2$**; hence (a) holds for $m<2p^2$.
+* **Proved for special $G$.** Theorem 5.4: (a) at all levels for $\mu^g$ (the ideal $\mathfrak i$ of Proposition 5.3 vanishes, via the augmentation $Z\mapsto1$ of the prismatic envelope) and for $g=1$ (from Q5-proof-5.3, Theorem 5.1).
+* **Reduced / open.** (a) "$\subseteq$" for $m\ge2p^2$, $p\mid m$, general $G$: statement (P) of §5.3, i.e. $\pi_0(S_m)\subseteq\mathfrak j$. Its first instance $m=2p^2$ is equivalent (Proposition 5.5) to: *for every $a\in\operatorname{Fil}^{2p^2}$, $\sum_l\bar c_{l,1}\,\theta_0(a_{l^p})\in\mathfrak j$*, where $\bar c_{l,1}=\bar W_l^{\,p}=F_A(\delta(f_l)\bmod p)$ and $a_{l^p}$ is the $p$-fold iterated $T_l^{\,p}$-coefficient of (0.2). This holds when all $\bar c_{l,1}\in\mathfrak j$ (e.g. $\mu^g$), and for $g=1$; I have no general argument.
+* **Refuted guesses / blocked routes.**
+  * Iterating Q5, Lemma 0.6(1) (equivalently $Q(z)_k=\sum_l\gamma_{kl}T_l^{p-1}z_l$) beyond $t=p-1$: the leading term stops being pure; for the LT dual, $p=3$, $Q^3(T)_0=-T_1^2T_2^2T_3^3$ has $\operatorname{lt}_{10}=2\bar w_0+\bar w_1^2\bar w_2^2\bar v_3$ (Remark 4.4). Replaced by $\Pi$, $G$.
+  * Bounding $\pi_0(S_m)$ by the quotient $B/W$ (kill all $w_{k,l}$; Proposition 5.3): the resulting ideal $\mathfrak i$ contains all $\bar c_{k,l}$ and is not sharp; for the Lubin–Tate group of height $2$, $\bar c_1=-x^{1/p^2}\notin\mathfrak j=(x^{1/p})$ (§5.3), although (a) holds there. Killing only the $w_{k,0}$ instead gives $B/(w_{k,0})$, whose reduction mod $u$ has base $A/\mathfrak j$, but $B/(w_{k,0})$ has $u$-torsion (e.g. $u^{p^2}(c_{1}+u^{p^2}w_{2})=0$ for $\mathrm{LT}_2$, from $(u^pw_1)^p=(-\bar r^p)^p=0$), so $u^m\bar y=0$ does not force $\bar y=0$: this route gives nothing beyond $\mathfrak i$.
+  * Using a "canonical" chart with $\tilde f_k\in\Lambda_1$: not needed; all arguments use only (0.1).
+* **Corrections to Q5.** Lemma 0.6(2) holds without the hypothesis $\mathfrak b\supseteq\mathfrak a$ (Theorem 1.1). The sentence "What is proved" of Q5, §4 can be replaced by: (a) "$\supseteq$" for all $m$, (a) "$\subseteq$" for $m<2p^2$ (all $G$) and for all $m$ ($\mu^g$, $g=1$), (c) for all $G$.
