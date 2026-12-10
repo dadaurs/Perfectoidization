@@ -73,3 +73,71 @@ $$\tilde F(c)=s(b)^p\bmod u^p=s(Fb)\bmod u^p .\tag{1.2}$$
 Let $y\in B$. By (F3) there is $Q\in\mathfrak P\{Z\}$ with $\pi(Q)\equiv y\pmod{(p,E)}$, i.e. $\bar y=\overline{\pi(Q)}$ in $B/u$. By Theorem A and (F4),
 $$\tilde F(\bar y)=\tilde F\big(\overline{\operatorname{ev}_f(Q)}\big)=\tilde F\big(\kappa(\operatorname{ev}_f(Q))\big),$$
 and (1.2) with $c=\kappa(\operatorname{ev}_fQ)$ gives the first claim, hence the displayed inclusion. Conversely, if $y^p=s(a)+u^pb'$ with $a\in A^\flat$, then $s(a)=s(F^{-1}a)^p$ and $\tilde F(\bar y)=\tilde F(\theta_0(F^{-1}a))$ by (1.2); so the inclusion is equivalent to $\tilde F(B/u)\subseteq\tilde F(A)$. Finally $\tilde F(B/u)=\tilde F(A)$ iff every $\bar y$ differs from some $c\in A$ by an element of $\ker\tilde F=\bar N_p$. $\square$
+
+## 2. The Bockstein character on all of $B/u$ (Conjecture 5.1(b))
+
+**Theorem 2.1.** Let $G$ be any connected $p$-divisible group over $W(k)$, $p$ odd.
+
+1. $\tilde F|_A$ induces an injective ring map $\iota\colon A/\mathfrak a^p\hookrightarrow B/u^p$, and $\iota(c)=s(F\tilde c)\bmod u^p$ for every $\tilde c\in A^\flat$ with $\theta_0(\tilde c)=c$.
+2. There is a unique map $\Psi\colon B/u\to A/\mathfrak a^p$ with $\tilde F=\iota\circ\Psi$. It is a ring homomorphism, and
+$$\Psi(\bar y)=\theta_0(b)\bmod\mathfrak a^p\qquad\text{for every }b\in A^\flat\text{ with }y^p\equiv s(Fb)\pmod{u^pB};$$
+such $b$ exist for every $y\in B$ (Corollary 1.3), and the right-hand side does not depend on the choice of $b$ or of the lift $y$.
+3. $\Psi(c)=c\bmod\mathfrak a^p$ for $c\in A$, so $\Psi$ is a retraction of $A\to B/u$ modulo $\mathfrak a^p$; $\ker\Psi=\bar N_p$, and $\Psi$ induces $(B/u)/\bar N_p\cong A/\mathfrak a^p$.
+4. For $0\le j\le p$,
+$$\bar N_j=\Psi^{-1}\big(\mathfrak a^j/\mathfrak a^p\big)=\mathfrak a^j+\bar N_p .$$
+5. On the first-order part $A[\bar w]$, $\Psi$ is the Bockstein character of symbol-image.md, Proposition 1.6.
+
+*Proof.* (1) $\tilde F|_A$ is a ring map with kernel $A\cap\bar N_p=\mathfrak a^p$ by (F5); the formula is (1.2).
+
+(2) By Corollary 1.3, $\tilde F(B/u)=\tilde F(A)=\iota(A/\mathfrak a^p)$. As $\iota$ is injective, $\Psi=\iota^{-1}\circ\tilde F$ is the unique map with $\tilde F=\iota\circ\Psi$, and it is a ring map because $\tilde F$ and $\iota$ are. If $y^p\equiv s(Fb)\pmod{u^p}$ then $\tilde F(\bar y)=s(Fb)\bmod u^p=\iota(\theta_0(b))$ by (1.2), so $\Psi(\bar y)=\theta_0(b)\bmod\mathfrak a^p$. Independence of the choices is now automatic; directly: if $s(Fb)\equiv s(Fb')\pmod{u^p}$ then $s(b-b')^p\in u^pB$ and $s(b-b')$ lifts $\theta_0(b-b')$, so $\theta_0(b-b')\in A\cap\bar N_p=\mathfrak a^p$.
+
+(3) For $c\in A$, $\tilde F(c)=\iota(c\bmod\mathfrak a^p)$ by definition of $\iota$. Since $\iota$ is injective, $\ker\Psi=\ker\tilde F=\bar N_p$; $\Psi$ is onto because it is a retraction.
+
+(4) Let $\bar y\in B/u$ and write $\bar y=c+\bar n$ with $c\in A$, $\bar n\in\bar N_p$ (Corollary 1.3). Then $\Psi(\bar y)=c\bmod\mathfrak a^p$ by (3). Since $\bar N_p\subseteq\bar N_j$ and $\bar N_j$ is an ideal, $\bar y\in\bar N_j$ iff $c\in\bar N_j$, iff $c\in\mathfrak a^j$ by (F5), iff $\Psi(\bar y)\in\mathfrak a^j/\mathfrak a^p$ (here $j\le p$, so $\mathfrak a^j\supseteq\mathfrak a^p$). The same computation shows $\bar N_j=\mathfrak a^j+\bar N_p$.
+
+(5) Proposition 1.6 of symbol-image.md characterises its $\Psi$ on $A[\bar w]$ by the same formula as in (2). $\square$
+
+**Corollary 2.2 (the symbol of loss one).** For every connected $G$ and every $n\ge2$,
+$$\operatorname{im}\sigma_{n,1}=F^{n-1}_*\big(S_{p^{n-1}-1}\cap\ker\Psi\big)=F^{n-1}_*\big\{\operatorname{lt}_m(a)\ :\ a\in\operatorname{Fil}^mA^\flat,\ \Psi(\operatorname{lt}_ma)=0\big\},\qquad m=p^{n-1}-1 .$$
+*Proof.* (F6) and $\bar N_p=\ker\Psi$ (Theorem 2.1(3)). $\square$
+
+The special cases recorded in the Q5 file, §1, follow as stated there: for $g=1$, $S_{p^{n-1}-1}=A\bar w^{p-1}$ and $\Psi(a\bar w^{p-1})=a\bar r^{\,p-1}$, which is Theorem 4.2 of Q1-proofs; for $n=2$, $S_{p-1}=\bigoplus_{|\nu|=p-1}A\bar w^\nu$ and the condition is $\sum_\nu a_\nu\bar r^\nu\in\mathfrak a^p$, which is Theorem 2.4 of Q1-proofs with $i=1$.
+
+## 3. The values on the generators (Conjecture 5.1(c))
+
+Write $\bar\pi\colon\mathfrak P\{Z\}\to B/u$ for $\pi$ followed by reduction modulo $(p,E)$; it is surjective by (F3), and $\bar\pi(\delta^lZ_k)=\bar w_{k,l}$.
+
+**Theorem 3.1.** The square
+$$\begin{array}{ccc}\mathfrak P\{Z\}&\xrightarrow{\ \bar\pi\ }&B/u\\ {\scriptstyle\operatorname{ev}_f}\downarrow&&\downarrow{\scriptstyle\Psi}\\ \mathfrak P&\xrightarrow{\ \kappa\bmod\mathfrak a^p\ }&A/\mathfrak a^p\end{array}$$
+commutes. In particular, for all $k$ and all $l\ge0$,
+$$\Psi(\bar w_{k,l})=\rho_{k,l}\bmod\mathfrak a^p,\qquad\rho_{k,l}=\kappa\big(\delta^l(f_k)\big),$$
+which is Conjecture 5.1(c). Equivalently, $\bar w_{k,l}-\rho_{k,l}\in\bar N_p$, i.e. $w_{k,l}^{\,p}\equiv s(F\tilde\rho_{k,l})\pmod{u^pB}$ for any $\tilde\rho_{k,l}\in\theta_0^{-1}(\rho_{k,l})$.
+
+*Proof.* By Theorem A and (F4), $\tilde F(\bar\pi(Q))=\tilde F(\kappa(\operatorname{ev}_fQ))=\iota(\kappa(\operatorname{ev}_fQ)\bmod\mathfrak a^p)$; now apply $\iota^{-1}$ (Theorem 2.1(2)). The last two forms are Theorem 2.1(3) and (1.2). $\square$
+
+So $\Psi$ is "evaluation of the $\delta$-polynomial at $f$": an element of $B/u$ represented by a $\delta$-polynomial $Q(\zeta_1,\dots,\zeta_g)$ has $\Psi$-value $Q(f_1,\dots,f_g)$ reduced to $A/\mathfrak a^p$. That the right-hand side does not depend on the representative $Q$ is part of the content (it follows from Theorem A).
+
+**Corollary 3.2.** Let $0\le j\le p$.
+
+1. For every digit monomial, $\Psi\big(x^\rho\prod_{k,l}\bar w_{k,l}^{\,e_{kl}}\big)=x^\rho\prod_{k,l}\rho_{k,l}^{\,e_{kl}}\bmod\mathfrak a^p$.
+2. $\bar N_j$ is the ideal of $B/u$ generated by $\mathfrak a^j$ and the elements $\bar w_{k,l}-\rho_{k,l}$ ($1\le k\le g$, $l\ge0$). In particular $\bar N_p$ is generated by $\mathfrak a^p$ and the $\bar w_{k,l}-\rho_{k,l}$.
+
+*Proof.* (1) $\Psi$ is a ring map, $\Psi(x^\rho)=x^\rho$, and Theorem 3.1. (2) Let $I$ be the ideal in question. $\mathfrak a^j\subseteq\bar N_j$ by (F5), and $\bar w_{k,l}-\rho_{k,l}\in\ker\Psi=\bar N_p\subseteq\bar N_j$; so $I\subseteq\bar N_j$. Conversely, $B/u$ is generated as a ring by $A$ and the $\bar w_{k,l}$ ((F3), (F4)), and $\bar w_{k,l}\equiv\rho_{k,l}\in A$ modulo $I$; hence $B/u=A+I$. If $\bar y=c+i\in\bar N_j$ with $c\in A$, $i\in I$, then $c\in\bar N_j\cap A=\mathfrak a^j\subseteq I$ by (F5), so $\bar y\in I$. $\square$
+
+**Proposition 3.3 (change of the lifts $f_k$; refuted guess R8).** Let $f'_k\in P_0$ be other lifts of the $r_k$.
+
+1. $f'_k=f_k-\sum_jh_{kj}F_j$ with $h_{kj}\in P_0$, and $F'_k:=T_k-pf'_k=\sum_j(\delta_{kj}+ph_{kj})F_j$. The prismatic envelope, $B$, $A^\flat$, $s$, $\tilde F$ and $\Psi$ are the same for both choices, and the new generators are $\zeta'_k=\sum_j(\delta_{kj}+ph_{kj})\zeta_j$, $\bar w'_{k,l}=\bar\pi(\delta^lZ'_k)$ with $Z'_k=\sum_j(\delta_{kj}+ph_{kj})Z_j\in\mathfrak P\{Z\}$.
+2. The two instances of Theorem 3.1 are compatible: $\kappa(\delta^lf'_k)=\kappa\big(\operatorname{ev}_f(\delta^lZ'_k)\big)$ for all $l$, so both compute the same element $\Psi(\bar w'_{k,l})$.
+3. For $l=1$: $\bar w'_{k,1}=\bar w_{k,1}+\sum_j\bar h_{kj}^{\,p}\bar r_j^{\,p}$ in $B/u$ and $\rho'_{k,1}=\rho_{k,1}+\sum_j\bar h_{kj}^{\,p}\bar r_j^{\,p}$, where $\bar h_{kj}=\kappa(h_{kj})$. Thus $\Psi(\bar w_{k,1})$ depends on the chart exactly through $\mathfrak j=(\bar r_1^{\,p},\dots,\bar r_g^{\,p})$, while the identity $\Psi(\bar w_{k,1})=\overline{\delta f_k}$ holds in every chart.
+
+*Proof.* (1) The kernel of $P_0\to R$ is $(F_1,\dots,F_g)$ (Q1-proofs, Lemma 0.1), and $f'_k-f_k$ lies in it. The matrix $1+pH$ is invertible over the $p$-complete ring $P_0$, so $(F'_1,\dots,F'_g)=(F_1,\dots,F_g)$, and the prismatic envelope $\mathfrak P\{(F)/E\}^\wedge$ [BS, Prop. 3.13] depends only on this ideal. $E$ is a nonzerodivisor on $\Delta$ (if $Ex=0$ then $u\bar x=0$ in $B$, so $x\in p\Delta$ by (F2), and inductively $x\in\bigcap_np^n\Delta=0$), so $\zeta'_k=F'_k/E$ is the displayed combination. $B$, $A^\flat$, $s$, $\tilde F$, $\iota$ and $\Psi$ are defined from $\Delta$ and $A$ alone.
+
+(2) $\operatorname{ev}_f(\delta^lZ'_k)=\delta^l(\operatorname{ev}_fZ'_k)$ and
+$$\operatorname{ev}_f(Z'_k)-f'_k=\sum_jh_{kj}(pf_j+F_j)=\sum_jh_{kj}T_j\in(T_1,\dots,T_g)\mathfrak P .$$
+Since $\delta(T_j)=0$, the ideal $(T_1,\dots,T_g)\mathfrak P$ is a $\delta$-ideal (Lemma 0.4(1)), and it lies in $\ker\kappa$. By Lemma 0.4(1), $\delta^l(\operatorname{ev}_fZ'_k)\equiv\delta^l(f'_k)$ modulo this ideal, and $\kappa$ kills the difference.
+
+(3) In any $\delta$-ring, $\delta(a+pb)=\delta(a)+\delta(pb)-\sum_{0<m<p}\frac1p\binom pma^m(pb)^{p-m}$ and $\delta(pb)=p^p\delta(b)+(1-p^{p-1})b^p+p(1-p^{p-1})\delta(b)$, so $\delta(a+pb)\equiv\delta(a)+b^p\pmod p$. With $a=Z_k$, $b=\sum_jh_{kj}Z_j$ and $\bar\pi$: $\bar w'_{k,1}=\bar w_{k,1}+\big(\sum_j\bar h_{kj}\bar w_j\big)^p=\bar w_{k,1}+\sum_j\bar h_{kj}^{\,p}\bar r_j^{\,p}$, using $\bar w_j^{\,p}=\bar r_j^{\,p}$ in $B/u$ (Q1-proofs, Lemma 0.2(1), and (F4)). On the other side, $f'_k\equiv f_k+p\sum_jh_{kj}f_j$ modulo the $\delta$-ideal $(T)$ (as in (2)), so $\rho'_{k,1}=\kappa(\delta f_k)+\kappa\big(\sum_jh_{kj}f_j\big)^p=\rho_{k,1}+\sum_j\bar h_{kj}^{\,p}\bar r_j^{\,p}$. $\square$
+
+For a single $k$ and $h_{kk}=h$, (3) is the change $\bar h^{\,p}\bar r_k^{\,p}$ recorded in R8 of the Q5 file. So R8 ("$\Psi(\bar w_{k,l})=\bar r_k$ for all $l$") is not a chart-independent statement when $\mathfrak j\ne0$, whereas Theorem 3.1 is. When $\mathfrak j=0$ (e.g. $\mu^g$, where $\bar r_k\in\mathfrak a$), $\Psi(\bar w_{k,1})=\rho_{k,1}$ does not depend on the choice of $f$; for $l\ge2$ the value $\rho_{k,l}\bmod\mathfrak a^p$ may in principle depend on $f$ even then, but always in the way prescribed by (2).
+
+**Remark 3.4 ($\mu_{p^\infty}$).** For $G=\mu_{p^\infty}$ the scripts use the ambient ring $\mathfrak S\langle Z^{1/p^\infty}\rangle$, $Z$ of rank one, and the generator $Z-1$. This is the chart of 0.1 with $T=[Z-1]$ (the identification $W(k)\langle T^{1/p^\infty}\rangle\cong W(k)\langle Z^{1/p^\infty}\rangle$, $T^\alpha\mapsto[(Z-1)^\alpha]$, is an isomorphism of $\delta$-rings because both are $W$ of the same perfect ring), $F=[1+T]-1$ and $f=(T-F)/p$. Then $\rho_0=\bar r=-\ell(x^{1/p})$, $\ell(X)=\sum_{i=1}^{p-1}(-1)^{i-1}X^i/i$, and the script `delta_f.py` finds $\rho_l=-\ell(x^{1/p})$ for $l\le3$ ($p=3,5$) and $l\le2$ ($p=7$). So in this chart $\Psi(\bar w_l)=\bar r$ for these $l$, which is the value found independently from the envelope (§4). A proof that $\rho_l=\rho_0$ for all $l$ in this chart is not given here.
