@@ -1,18 +1,12 @@
-"""Candidate space from: cost bound d(n) <= m, Sen weight, D_j = 0, M_2(F_p)-stability, restriction to lines.
-Compare with Sigma_m."""
+"""Candidate space cut out by: cost bound d(n) <= m and Sen weight (Corollary 1.4(2) of notes/symbols/Q5-stuck-U.md),
+no gamma_{pn'}, D_j = 0, restriction to lines, M_2(F_p)-stability (Proposition 5.1).  Compared with Sigma_m:
+
+    python3 cand2.py p T        prints, for each m < T:  m, dim Sigma_m, dim of the candidate space
+"""
 import sys, itertools
 import numpy as np
-from dual import Engine, rank_mod, rref
+from dual import Engine, rank_mod, rref, mm
 from gam import *
-
-def dcost(n, p):
-    s = 0
-    for nk in n:
-        while nk:
-            s += nk; nk //= p
-            s += (p - 1) * nk  # sum_l p^l floor(n/p^l): n + p*floor(n/p) + ...
-            # careful: implemented below properly
-    return s
 
 def d1(n, p):
     s, pw = 0, 1
