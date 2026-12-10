@@ -1,4 +1,4 @@
-"""Checks for Theorem 2 of notes/symbols/Q5-stuck-U.md (the Sen equation on the cosets b + p Z_p^2).
+"""Checks for Section 3 of notes/symbols/Q5-stuck-U.md (Proposition 3.3, Theorem 3.4: the Sen equation on the cosets b + p Z_p^2).
 
     python3 check_fiber.py p T [samples]
 

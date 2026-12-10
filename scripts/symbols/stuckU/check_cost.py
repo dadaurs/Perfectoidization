@@ -1,14 +1,14 @@
-"""Checks for Theorem 1 of notes/symbols/Q5-stuck-U.md (Pochhammer basis and the cost function d).
+"""Checks for Section 1 and Proposition 2.2 of notes/symbols/Q5-stuck-U.md (Pochhammer basis, cost function d, exception t = p).
 
     python3 check_cost.py p T
 
-(A) one variable, exact in F_p[[q]] mod q^O:  c_n(pi_j) = A_j h_{n-j}(theta_1..theta_j), theta_l = (1+q)^l - 1,
+(A) Lemma 1.2, one variable, exact in F_p[[q]] mod q^O:  c_n(pi_j) = A_j h_{n-j}(theta_1..theta_j), theta_l = (1+q)^l - 1,
     A_j = (1+q)^{C(j,2)} prod_{l<=j} theta_l, ord_q A_j = omega(j), (p omega(j) - j)/(p-1) = d(j).
-(B) two variables, all levels m < T (engine dual.py):
+(B) Corollary 1.4, two variables, all levels m < T (engine dual.py):
     (i)   every h in Fil^m has c_i(h) = 0 for d(i) < m;
     (ii)  Sigma_m is supported on {n : d(n) <= m, d(n) = m mod p};
     (iii) lambda_n(h) = u_n c_n(h) for h in Fil^m and d(n) = m.
-(C) exception: lambda_{(alpha, p alpha)} vanishes on Fil^m for m = (2p+1) alpha + p  (when m < T).
+(C) Proposition 2.2: lambda_{(alpha, p alpha)} vanishes on Fil^m for m = (2p+1) alpha + p  (when m < T).
 """
 import sys
 import numpy as np

@@ -5,9 +5,9 @@
 For every level 1 <= m < T (mu^2 over F_p), in the divided power basis gamma_n of Gamma(t_1,t_2)
 (E(w_k) = -t_k, E(W_k) = -t_k - gamma_p(t_k), E(Delta) = t_1 gamma_p(t_2) - gamma_p(t_1) t_2):
  (1) the nonzero Delta^a w^nu have pairwise disjoint supports and are cost-homogeneous of cost (2p+1)a + |nu|;
- (2) Sigma_m cap R is spanned by the Delta^a w^nu allowed by the Delta-rule  [(U') and Theorem C];
- (3) for m = p t' - 1:  Sigma_m = R_{t'}  [Theorem 3];
- (4) the solution space of the non-truncated Koszul equations of Theorem 2 is E(R^(-1)), of dimension p(p+1)/2.
+ (2) Sigma_m cap R is spanned by the Delta^a w^nu allowed by the Delta-rule  [Corollary 2.4: (U') and Theorem C of Q5-proof-5.4bd];
+ (3) for m = p t' - 1:  Sigma_m = R_{t'}  [Theorem 4.1];
+ (4) the solution space of the Koszul equations (K1)-(K3) of Theorem 3.4 is E(R^(-1)), of dimension p(p+1)/2.
 """
 import sys, itertools
 import numpy as np
